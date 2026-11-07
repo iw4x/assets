@@ -4,7 +4,7 @@ version: 0.1.0-a.0.z
 type: other
 language: c++
 summary: assets C++ bare
-license: other: proprietary ; Not free/open source.
+license: GPL-3.0-only ; GNU General Public License v3.0 only.
 description-file: README.md
 url: https://example.org/assets
 email: wroy@proton.me
