@@ -12,7 +12,7 @@
 # here.
 #
 localized   =
-patch       =
+patch       = iw4x_code_post_gfx_mp
 dlc         =
 zonebuilder =
 
