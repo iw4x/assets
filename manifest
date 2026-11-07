@@ -2,13 +2,13 @@
 name: assets
 version: 0.1.0-a.0.z
 type: other
-language: c++
-summary: assets C++ bare
+project: assets
+summary: Game assets for IW4x.
 license: other: GPL-3.0-only with IW4x Linking Exception 1.1
+topics: game
 description-file: README.md
-url: https://example.org/assets
+url: https://github.com/iw4x/assets
+src-url: https://github.com/iw4x/assets
 email: wroy@proton.me
-#build-error-email: wroy@proton.me
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
-#depends: libhello ^1.0.0

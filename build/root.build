@@ -1,16 +1,10 @@
-# Uncomment to suppress warnings coming from external libraries.
+# This project contains game data and no source code, so there is no
+# language module to load.
 #
-#cxx.internal.scope = current
-
-cxx.std = latest
-
-using cxx
-
-hxx{*}: extension = hxx
-ixx{*}: extension = ixx
-txx{*}: extension = txx
-cxx{*}: extension = cxx
-
-# The test target for cross-testing (running tests under Wine, etc).
+# The install root is the game directory, which receives only what the
+# game reads. The package's own documentation and metadata stay in the
+# source distribution.
 #
-test.target = $cxx.target
+doc{*}:      install = false
+legal{*}:    install = false
+manifest{*}: install = false
