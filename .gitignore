@@ -36,3 +36,11 @@
 # Compilation database.
 #
 compile_commands.json
+
+# Built fastfiles.
+#
+# For an in-source build these end up under zone/<group>/ next to the
+# buildfile that declares them, and so need to be ignored here. With an
+# out-of-source build they live in the output tree and never appear here.
+#
+*.ff
