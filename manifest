@@ -4,7 +4,7 @@ version: 0.1.0-a.0.z
 type: other
 language: c++
 summary: assets C++ bare
-license: GPL-3.0-only ; GNU General Public License v3.0 only.
+license: other: GPL-3.0-only with IW4x Linking Exception 1.1
 description-file: README.md
 url: https://example.org/assets
 email: wroy@proton.me
