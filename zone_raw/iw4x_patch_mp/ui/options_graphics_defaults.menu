@@ -1,487 +1,487 @@
 {
-    functionDef
+  functionDef
+  {
+    name "FUNC_0"
+    value (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("allieschar"), 14) * (player ("teamname") == "TEAM_ALLIES")) + (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("axischar"), 14) * (player ("teamname") == "TEAM_AXIS"));
+  }
+  functionDef
+  {
+    name "FUNC_1"
+    value (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("allieschar"), 15) * (player ("teamname") == "TEAM_ALLIES")) + (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("axischar"), 15) * (player ("teamname") == "TEAM_AXIS"));
+  }
+  functionDef
+  {
+    name "FUNC_2"
+    value (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("allieschar"), 16) * (player ("teamname") == "TEAM_ALLIES")) + (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("axischar"), 16) * (player ("teamname") == "TEAM_AXIS"));
+  }
+  functionDef
+  {
+    name "FUNC_3"
+    value (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("allieschar"), 14) * (player ("teamname") == "TEAM_AXIS")) + (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("axischar"), 14) * (player ("teamname") == "TEAM_ALLIES"));
+  }
+  functionDef
+  {
+    name "FUNC_4"
+    value (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("allieschar"), 15) * (player ("teamname") == "TEAM_AXIS")) + (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("axischar"), 15) * (player ("teamname") == "TEAM_ALLIES"));
+  }
+  functionDef
+  {
+    name "FUNC_5"
+    value (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("allieschar"), 16) * (player ("teamname") == "TEAM_AXIS")) + (tablelookup ("mp/factionTable.csv", 0, getmapcustom ("axischar"), 16) * (player ("teamname") == "TEAM_ALLIES"));
+  }
+  functionDef
+  {
+    name "FUNC_6"
+    value team ("name") == "TEAM_ALLIES";
+  }
+  functionDef
+  {
+    name "FUNC_7"
+    value team ("name") == "TEAM_AXIS";
+  }
+  functionDef
+  {
+    name "FUNC_8"
+    value ((team ("name") == "TEAM_AXIS") * 1) + ((team ("name") == "TEAM_ALLIES") * 2);
+  }
+  functionDef
+  {
+    name "FUNC_9"
+    value tablelookup ("mp/factionTable.csv", 0, getmapcustom ("allieschar"), 14);
+  }
+  functionDef
+  {
+    name "FUNC_10"
+    value tablelookup ("mp/factionTable.csv", 0, getmapcustom ("allieschar"), 15);
+  }
+  functionDef
+  {
+    name "FUNC_11"
+    value tablelookup ("mp/factionTable.csv", 0, getmapcustom ("allieschar"), 16);
+  }
+  functionDef
+  {
+    name "FUNC_12"
+    value tablelookup ("mp/factionTable.csv", 0, getmapcustom ("axischar"), 14);
+  }
+  functionDef
+  {
+    name "FUNC_13"
+    value tablelookup ("mp/factionTable.csv", 0, getmapcustom ("axischar"), 15);
+  }
+  functionDef
+  {
+    name "FUNC_14"
+    value tablelookup ("mp/factionTable.csv", 0, getmapcustom ("axischar"), 16);
+  }
+  functionDef
+  {
+    name "FUNC_15"
+    value (FUNC_12 () * FUNC_7 ()) + (FUNC_9 () * FUNC_6 ());
+  }
+  functionDef
+  {
+    name "FUNC_16"
+    value (FUNC_13 () * FUNC_7 ()) + (FUNC_10 () * FUNC_6 ());
+  }
+  functionDef
+  {
+    name "FUNC_17"
+    value (FUNC_14 () * FUNC_7 ()) + (FUNC_11 () * FUNC_6 ());
+  }
+  functionDef
+  {
+    name "FUNC_18"
+    value (FUNC_12 () * !(FUNC_7 ())) + (FUNC_9 () * (!FUNC_6 ()));
+  }
+  functionDef
+  {
+    name "FUNC_19"
+    value (FUNC_13 () * !(FUNC_7 ())) + (FUNC_10 () * (!FUNC_6 ()));
+  }
+  functionDef
+  {
+    name "FUNC_20"
+    value (FUNC_14 () * !(FUNC_7 ())) + (FUNC_11 () * (!FUNC_6 ()));
+  }
+  functionDef
+  {
+    name "FUNC_21"
+    value max (0, (localvarint ("ui_ac130timer") - milliseconds ()) / 1000);
+  }
+  functionDef
+  {
+    name "FUNC_22"
+    value (getplayercardinfo (0, 0, 7) != 0) && (getplayercardinfo (6, 0, 7) && getplayercardinfo (6, 0, 7) == FUNC_8 ());
+  }
+  functionDef
+  {
+    name "FUNC_23"
+    value (getplayercardinfo (0, 0, 8) != 0) && (getplayercardinfo (6, 0, 8) && getplayercardinfo (6, 0, 8) == FUNC_8 ());
+  }
+  functionDef
+  {
+    name "FUNC_24"
+    value (getplayercardinfo (0, 0, 5) != 0) && (getplayercardinfo (6, 0, 5) && getplayercardinfo (6, 0, 5) == FUNC_8 ());
+  }
+  functionDef
+  {
+    name "FUNC_25"
+    value (getplayercardinfo (0, 0, 7) != 0) && (!getplayercardinfo (6, 0, 7) || getplayercardinfo (6, 0, 7) != FUNC_8 ());
+  }
+  functionDef
+  {
+    name "FUNC_26"
+    value (getplayercardinfo (0, 0, 8) != 0) && (!getplayercardinfo (6, 0, 8) || getplayercardinfo (6, 0, 8) != FUNC_8 ());
+  }
+  functionDef
+  {
+    name "FUNC_27"
+    value (getplayercardinfo (0, 0, 5) != 0) && (!getplayercardinfo (6, 0, 5) || getplayercardinfo (6, 0, 5) != FUNC_8 ());
+  }
+  functionDef
+  {
+    name "FUNC_28"
+    value getplayerdata ("customClasses", 0, "inUse") || getplayerdata ("customClasses", 1, "inUse") || getplayerdata ("customClasses", 2, "inUse") || getplayerdata ("customClasses", 3, "inUse") || getplayerdata ("customClasses", 4, "inUse") || getplayerdata ("customClasses", 5, "inUse") || getplayerdata ("customClasses", 6, "inUse") || getplayerdata ("customClasses", 7, "inUse") || getplayerdata ("customClasses", 8, "inUse") || getplayerdata ("customClasses", 9, "inUse");
+  }
+  functionDef
+  {
+    name "FUNC_29"
+    value dvarbool (cl_ingame) || dvarbool (sv_running);
+  }
+  functionDef
+  {
+    name "FUNC_30"
+    value dvarbool (cl_ingame) || dvarbool (sv_running) || inlobby ();
+  }
+  functionDef
+  {
+    name "FUNC_31"
+    value (dvarstring (gameMode) == "so" && FUNC_30 ()) || (dvarstring (gameMode) == "mp" && FUNC_30 ());
+  }
+  functionDef
+  {
+    name "FUNC_32"
+    value (milliseconds () % 4000) / 4000;
+  }
+  functionDef
+  {
+    name "FUNC_33"
+    value 1 - FUNC_32 ();
+  }
+  functionDef
+  {
+    name "FUNC_34"
+    value !isempjammed ();
+  }
+  functionDef
+  {
+    name "FUNC_35"
+    value (localvarstring ("ui_attachment1Name") == "silencer") || (localvarstring ("ui_attachment2Name") == "silencer") || (localvarstring ("ui_attachment3Name") == "silencer") || (localvarstring ("ui_attachment4Name") == "silencer") || (localvarstring ("ui_attachment5Name") == "silencer") || (localvarstring ("ui_attachment6Name") == "silencer") || (localvarstring ("ui_attachment8Name") == "silencer") || (localvarstring ("ui_attachment9Name") == "silencer") || (localvarstring ("ui_attachment10Name") == "silencer") || (localvarstring ("ui_attachment11Name") == "silencer") || (localvarstring ("ui_attachment12Name") == "silencer") || (localvarstring ("ui_attachment13Name") == "silencer") || (localvarstring ("ui_attachment14Name") == "silencer") || (localvarstring ("ui_attachment15Name") == "silencer");
+  }
+  menuDef
+  {
+    name "options_graphics_defaults"
+    rect -150 -104 300 104 2 2
+    style 1
+    backcolor 1 1 1 1
+    focuscolor 1 1 1 1
+    background "white"
+    popup
+    legacySplitScreenScale
+    visible 1
+    onOpen
     {
-        name                        "FUNC_0"
-        value                       (tablelookup("mp/factionTable.csv", 0, getmapcustom("allieschar"), 14) * (player("teamname") == "TEAM_ALLIES")) + (tablelookup("mp/factionTable.csv", 0, getmapcustom("axischar"), 14) * (player("teamname") == "TEAM_AXIS"));
+      setLocalVarInt ui_centerPopup 1;
+      setfocus no;
     }
-    functionDef
+    onClose
     {
-        name                        "FUNC_1"
-        value                       (tablelookup("mp/factionTable.csv", 0, getmapcustom("allieschar"), 15) * (player("teamname") == "TEAM_ALLIES")) + (tablelookup("mp/factionTable.csv", 0, getmapcustom("axischar"), 15) * (player("teamname") == "TEAM_AXIS"));
+      setLocalVarInt ui_centerPopup 0;
     }
-    functionDef
+    onESC
     {
-        name                        "FUNC_2"
-        value                       (tablelookup("mp/factionTable.csv", 0, getmapcustom("allieschar"), 16) * (player("teamname") == "TEAM_ALLIES")) + (tablelookup("mp/factionTable.csv", 0, getmapcustom("axischar"), 16) * (player("teamname") == "TEAM_AXIS"));
+      close self;
+      close options_graphics_defaults;
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_3"
-        value                       (tablelookup("mp/factionTable.csv", 0, getmapcustom("allieschar"), 14) * (player("teamname") == "TEAM_AXIS")) + (tablelookup("mp/factionTable.csv", 0, getmapcustom("axischar"), 14) * (player("teamname") == "TEAM_ALLIES"));
+      rect -854 -480 1708 960 0 0
+      style 1
+      decoration
+      visible 1
+      textscale 0.55
+      backcolor 0 0 0 0.35
+      background "white"
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_4"
-        value                       (tablelookup("mp/factionTable.csv", 0, getmapcustom("allieschar"), 15) * (player("teamname") == "TEAM_AXIS")) + (tablelookup("mp/factionTable.csv", 0, getmapcustom("axischar"), 15) * (player("teamname") == "TEAM_ALLIES"));
+      rect -854 -480 1708 960 0 0
+      style 1
+      decoration
+      visible 1
+      textscale 0.55
+      backcolor 1 1 1 1
+      background "xpbar_stencilbase"
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_5"
-        value                       (tablelookup("mp/factionTable.csv", 0, getmapcustom("allieschar"), 16) * (player("teamname") == "TEAM_AXIS")) + (tablelookup("mp/factionTable.csv", 0, getmapcustom("axischar"), 16) * (player("teamname") == "TEAM_ALLIES"));
+      rect 0 0 300 104 0 0
+      style 1
+      decoration
+      visible 1
+      textscale 0.55
+      backcolor 0.5 0.5 0.5 1
+      background "white"
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_6"
-        value                       team("name") == "TEAM_ALLIES";
+      rect 0 0 1708 480 0 0
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 1 1 1 0.75
+      background "mw2_popup_bg_fogstencil"
+      exp rect x 0 - ((float (milliseconds () % 60000) / 60000) * (854));
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_7"
-        value                       team("name") == "TEAM_AXIS";
+      rect 0 0 -1708 -480 0 0
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0.85 0.85 0.85 1
+      background "mw2_popup_bg_fogscroll"
+      exp rect x 0 - ((float (milliseconds () % 60000) / 60000) * (854));
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_8"
-        value                       ((team("name") == "TEAM_AXIS") * 1) + ((team("name") == "TEAM_ALLIES") * 2);
+      rect 0 0 300 0 0 0
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      background "mockup_popup_bg_stencilfill"
+      exp rect h (24 + 4 * 20);
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_9"
-        value                       tablelookup("mp/factionTable.csv", 0, getmapcustom("allieschar"), 14);
+      rect 0 0 -1708 -480 0 0
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 1 1 1 0.75
+      background "mw2_popup_bg_fogstencil"
+      exp rect x (- 854) + ((float (milliseconds () % 50000) / 50000) * (854));
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_10"
-        value                       tablelookup("mp/factionTable.csv", 0, getmapcustom("allieschar"), 15);
+      rect 0 0 -1708 -480 0 0
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0.85 0.85 0.85 1
+      background "mw2_popup_bg_fogscroll"
+      exp rect x (- 854) + ((float (milliseconds () % 50000) / 50000) * (854));
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_11"
-        value                       tablelookup("mp/factionTable.csv", 0, getmapcustom("allieschar"), 16);
+      rect 0 0 300 0 1 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 1 1 1 0
+      background "small_box_lightfx"
+      exp rect h (24 + 4 * 20);
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_12"
-        value                       tablelookup("mp/factionTable.csv", 0, getmapcustom("axischar"), 14);
+      rect -64 -64 64 64 0 0
+      style 3
+      decoration
+      visible when (1);
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_tl"
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_13"
-        value                       tablelookup("mp/factionTable.csv", 0, getmapcustom("axischar"), 15);
+      rect 0 -64 300 64 0 0
+      style 3
+      decoration
+      visible when (1);
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_t"
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_14"
-        value                       tablelookup("mp/factionTable.csv", 0, getmapcustom("axischar"), 16);
+      rect 300 -64 64 64 0 0
+      style 3
+      decoration
+      visible when (1);
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_tr"
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_15"
-        value                       (FUNC_12() * FUNC_7()) + (FUNC_9() * FUNC_6());
+      rect 300 0 64 0 0 0
+      style 3
+      decoration
+      visible when (1);
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_r"
+      exp rect h (24 + 4 * 20);
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_16"
-        value                       (FUNC_13() * FUNC_7()) + (FUNC_10() * FUNC_6());
+      rect 300 0 64 64 0 0
+      style 3
+      decoration
+      visible when (1);
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_br"
+      exp rect y (0 - 0) + ((24 + 4 * 20));
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_17"
-        value                       (FUNC_14() * FUNC_7()) + (FUNC_11() * FUNC_6());
+      rect 0 0 300 64 0 0
+      style 3
+      decoration
+      visible when (1);
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_b"
+      exp rect y (0 - 0) + ((24 + 4 * 20));
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_18"
-        value                       (FUNC_12() * !(FUNC_7())) + (FUNC_9() * (!FUNC_6()));
+      rect -64 0 64 64 0 0
+      style 3
+      decoration
+      visible when (1);
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_bl"
+      exp rect y (0 - 0) + ((24 + 4 * 20));
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_19"
-        value                       (FUNC_13() * !(FUNC_7())) + (FUNC_10() * (!FUNC_6()));
+      rect -64 0 64 0 0 0
+      style 3
+      decoration
+      visible when (1);
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_l"
+      exp rect h (24 + 4 * 20);
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_20"
-        value                       (FUNC_14() * !(FUNC_7())) + (FUNC_11() * (!FUNC_6()));
+      text "@MENU_RESET_SYSTEM_DEFAULTS"
+      rect 0 0 300 24 0 0
+      style 1
+      decoration
+      visible 1
+      textalign 5
+      textalignx -4
+      textscale 0.375
+      textfont 9
+      background "gradient_fadein"
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_21"
-        value                       max(0, (localvarint("ui_ac130timer") - milliseconds()) / 1000);
+      text "@MENU_RESTORE_DEFAULTS"
+      rect 4 20 292 42 0 0
+      style 1
+      decoration
+      autowrapped
+      visible when (1);
+      textalign 5
+      textscale 0.375
+      textfont 3
     }
-    functionDef
+    itemDef
     {
-        name                        "FUNC_22"
-        value                       (getplayercardinfo(0, 0, 7) != 0) && (getplayercardinfo(6, 0, 7) && getplayercardinfo(6, 0, 7) == FUNC_8());
-    }
-    functionDef
-    {
-        name                        "FUNC_23"
-        value                       (getplayercardinfo(0, 0, 8) != 0) && (getplayercardinfo(6, 0, 8) && getplayercardinfo(6, 0, 8) == FUNC_8());
-    }
-    functionDef
-    {
-        name                        "FUNC_24"
-        value                       (getplayercardinfo(0, 0, 5) != 0) && (getplayercardinfo(6, 0, 5) && getplayercardinfo(6, 0, 5) == FUNC_8());
-    }
-    functionDef
-    {
-        name                        "FUNC_25"
-        value                       (getplayercardinfo(0, 0, 7) != 0) && (!getplayercardinfo(6, 0, 7) || getplayercardinfo(6, 0, 7) != FUNC_8());
-    }
-    functionDef
-    {
-        name                        "FUNC_26"
-        value                       (getplayercardinfo(0, 0, 8) != 0) && (!getplayercardinfo(6, 0, 8) || getplayercardinfo(6, 0, 8) != FUNC_8());
-    }
-    functionDef
-    {
-        name                        "FUNC_27"
-        value                       (getplayercardinfo(0, 0, 5) != 0) && (!getplayercardinfo(6, 0, 5) || getplayercardinfo(6, 0, 5) != FUNC_8());
-    }
-    functionDef
-    {
-        name                        "FUNC_28"
-        value                       getplayerdata("customClasses", 0, "inUse") || getplayerdata("customClasses", 1, "inUse") || getplayerdata("customClasses", 2, "inUse") || getplayerdata("customClasses", 3, "inUse") || getplayerdata("customClasses", 4, "inUse") || getplayerdata("customClasses", 5, "inUse") || getplayerdata("customClasses", 6, "inUse") || getplayerdata("customClasses", 7, "inUse") || getplayerdata("customClasses", 8, "inUse") || getplayerdata("customClasses", 9, "inUse");
-    }
-    functionDef
-    {
-        name                        "FUNC_29"
-        value                       dvarbool(cl_ingame) || dvarbool(sv_running);
-    }
-    functionDef
-    {
-        name                        "FUNC_30"
-        value                       dvarbool(cl_ingame) || dvarbool(sv_running) || inlobby();
-    }
-    functionDef
-    {
-        name                        "FUNC_31"
-        value                       (dvarstring(gameMode) == "so" && FUNC_30()) || (dvarstring(gameMode) == "mp" && FUNC_30());
-    }
-    functionDef
-    {
-        name                        "FUNC_32"
-        value                       (milliseconds() % 4000) / 4000;
-    }
-    functionDef
-    {
-        name                        "FUNC_33"
-        value                       1 - FUNC_32();
-    }
-    functionDef
-    {
-        name                        "FUNC_34"
-        value                       !isempjammed();
-    }
-    functionDef
-    {
-        name                        "FUNC_35"
-        value                       (localvarstring("ui_attachment1Name") == "silencer") || (localvarstring("ui_attachment2Name") == "silencer") || (localvarstring("ui_attachment3Name") == "silencer") || (localvarstring("ui_attachment4Name") == "silencer") || (localvarstring("ui_attachment5Name") == "silencer") || (localvarstring("ui_attachment6Name") == "silencer") || (localvarstring("ui_attachment8Name") == "silencer") || (localvarstring("ui_attachment9Name") == "silencer") || (localvarstring("ui_attachment10Name") == "silencer") || (localvarstring("ui_attachment11Name") == "silencer") || (localvarstring("ui_attachment12Name") == "silencer") || (localvarstring("ui_attachment13Name") == "silencer") || (localvarstring("ui_attachment14Name") == "silencer") || (localvarstring("ui_attachment15Name") == "silencer");
-    }
-    menuDef
-    {
-        name                        "options_graphics_defaults"
-        rect                        -150 -104 300 104 2 2
-        style                       1
-        backcolor                   1 1 1 1
-        focuscolor                  1 1 1 1
-        background                  "white"
-        popup                       
-        legacySplitScreenScale      
-        visible                     1
-        onOpen
+      name "yes"
+      text "@MENU_YES"
+      group "mw2_popup_button"
+      rect 4 64 292 20 0 0
+      style 1
+      type 1
+      visible when (1);
+      textalign 6
+      textalignx -24
+      textscale 0.375
+      textfont 3
+      disablecolor 0.6 0.55 0.55 1
+      background "popup_button_selection_bar"
+      onFocus
+      {
+        play mouse_over;
+        if (dvarstring (gameMode) != "mp")
         {
-            setLocalVarInt ui_centerPopup 1;
-            setfocus no;
+          setItemColor mw2_popup_button backcolor 0 0 0 0;
         }
-        onClose
-        {
-            setLocalVarInt ui_centerPopup 0;
-        }
-        onESC
-        {
-            close self;
-            close options_graphics_defaults;
-        }
-        itemDef
-        {
-            rect                        -854 -480 1708 960 0 0
-            style                       1
-            decoration                  
-            visible                     1
-            textscale                   0.55
-            backcolor                   0 0 0 0.35
-            background                  "white"
-        }
-        itemDef
-        {
-            rect                        -854 -480 1708 960 0 0
-            style                       1
-            decoration                  
-            visible                     1
-            textscale                   0.55
-            backcolor                   1 1 1 1
-            background                  "xpbar_stencilbase"
-        }
-        itemDef
-        {
-            rect                        0 0 300 104 0 0
-            style                       1
-            decoration                  
-            visible                     1
-            textscale                   0.55
-            backcolor                   0.5 0.5 0.5 1
-            background                  "white"
-        }
-        itemDef
-        {
-            rect                        0 0 1708 480 0 0
-            style                       3
-            decoration                  
-            visible                     1
-            textscale                   0.55
-            forecolor                   1 1 1 0.75
-            background                  "mw2_popup_bg_fogstencil"
-            exp rect x                  0 - ((float(milliseconds() % 60000) / 60000) * (854));
-        }
-        itemDef
-        {
-            rect                        0 0 -1708 -480 0 0
-            style                       3
-            decoration                  
-            visible                     1
-            textscale                   0.55
-            forecolor                   0.85 0.85 0.85 1
-            background                  "mw2_popup_bg_fogscroll"
-            exp rect x                  0 - ((float(milliseconds() % 60000) / 60000) * (854));
-        }
-        itemDef
-        {
-            rect                        0 0 300 0 0 0
-            style                       3
-            decoration                  
-            visible                     1
-            textscale                   0.55
-            background                  "mockup_popup_bg_stencilfill"
-            exp rect h                  (24 + 4 * 20);
-        }
-        itemDef
-        {
-            rect                        0 0 -1708 -480 0 0
-            style                       3
-            decoration                  
-            visible                     1
-            textscale                   0.55
-            forecolor                   1 1 1 0.75
-            background                  "mw2_popup_bg_fogstencil"
-            exp rect x                  (- 854) + ((float(milliseconds() % 50000) / 50000) * (854));
-        }
-        itemDef
-        {
-            rect                        0 0 -1708 -480 0 0
-            style                       3
-            decoration                  
-            visible                     1
-            textscale                   0.55
-            forecolor                   0.85 0.85 0.85 1
-            background                  "mw2_popup_bg_fogscroll"
-            exp rect x                  (- 854) + ((float(milliseconds() % 50000) / 50000) * (854));
-        }
-        itemDef
-        {
-            rect                        0 0 300 0 1 1
-            style                       3
-            decoration                  
-            visible                     1
-            textscale                   0.55
-            forecolor                   1 1 1 0
-            background                  "small_box_lightfx"
-            exp rect h                  (24 + 4 * 20);
-        }
-        itemDef
-        {
-            rect                        -64 -64 64 64 0 0
-            style                       3
-            decoration                  
-            visible                     when(1);
-            textscale                   0.55
-            forecolor                   0 0 0 1
-            background                  "drop_shadow_tl"
-        }
-        itemDef
-        {
-            rect                        0 -64 300 64 0 0
-            style                       3
-            decoration                  
-            visible                     when(1);
-            textscale                   0.55
-            forecolor                   0 0 0 1
-            background                  "drop_shadow_t"
-        }
-        itemDef
-        {
-            rect                        300 -64 64 64 0 0
-            style                       3
-            decoration                  
-            visible                     when(1);
-            textscale                   0.55
-            forecolor                   0 0 0 1
-            background                  "drop_shadow_tr"
-        }
-        itemDef
-        {
-            rect                        300 0 64 0 0 0
-            style                       3
-            decoration                  
-            visible                     when(1);
-            textscale                   0.55
-            forecolor                   0 0 0 1
-            background                  "drop_shadow_r"
-            exp rect h                  (24 + 4 * 20);
-        }
-        itemDef
-        {
-            rect                        300 0 64 64 0 0
-            style                       3
-            decoration                  
-            visible                     when(1);
-            textscale                   0.55
-            forecolor                   0 0 0 1
-            background                  "drop_shadow_br"
-            exp rect y                  (0 - 0) + ((24 + 4 * 20));
-        }
-        itemDef
-        {
-            rect                        0 0 300 64 0 0
-            style                       3
-            decoration                  
-            visible                     when(1);
-            textscale                   0.55
-            forecolor                   0 0 0 1
-            background                  "drop_shadow_b"
-            exp rect y                  (0 - 0) + ((24 + 4 * 20));
-        }
-        itemDef
-        {
-            rect                        -64 0 64 64 0 0
-            style                       3
-            decoration                  
-            visible                     when(1);
-            textscale                   0.55
-            forecolor                   0 0 0 1
-            background                  "drop_shadow_bl"
-            exp rect y                  (0 - 0) + ((24 + 4 * 20));
-        }
-        itemDef
-        {
-            rect                        -64 0 64 0 0 0
-            style                       3
-            decoration                  
-            visible                     when(1);
-            textscale                   0.55
-            forecolor                   0 0 0 1
-            background                  "drop_shadow_l"
-            exp rect h                  (24 + 4 * 20);
-        }
-        itemDef
-        {
-            text                        "@MENU_RESET_SYSTEM_DEFAULTS"
-            rect                        0 0 300 24 0 0
-            style                       1
-            decoration                  
-            visible                     1
-            textalign                   5
-            textalignx                  -4
-            textscale                   0.375
-            textfont                    9
-            background                  "gradient_fadein"
-        }
-        itemDef
-        {
-            text                        "@MENU_RESTORE_DEFAULTS"
-            rect                        4 20 292 42 0 0
-            style                       1
-            decoration                  
-            autowrapped                 
-            visible                     when(1);
-            textalign                   5
-            textscale                   0.375
-            textfont                    3
-        }
-        itemDef
-        {
-            name                        "yes"
-            text                        "@MENU_YES"
-            group                       "mw2_popup_button"
-            rect                        4 64 292 20 0 0
-            style                       1
-            type                        1
-            visible                     when(1);
-            textalign                   6
-            textalignx                  -24
-            textscale                   0.375
-            textfont                    3
-            disablecolor                0.6 0.55 0.55 1
-            background                  "popup_button_selection_bar"
-            onFocus
-            {
-                play mouse_over;
-                if (dvarstring(gameMode) != "mp")
-                {
-                    setItemColor mw2_popup_button backcolor 0 0 0 0;
-                }
-                setItemColor self backcolor 0 0 0 1;
-                setLocalVarBool ui_popupAButton 1;
-            }
-            leaveFocus
-            {
-                setItemColor self backcolor 1 1 1 0;
-                setLocalVarBool ui_popupAButton 0;
-            }
-            action
-            {
-                play mouse_click;
-                uiScript setRecommended;
-                exec "wait; wait; r_applyPicmip;";
-                close self;
-            }
-        }
-        itemDef
-        {
-            name                        "no"
-            text                        "@MENU_NO"
-            group                       "mw2_popup_button"
-            rect                        4 84 292 20 0 0
-            style                       1
-            type                        1
-            visible                     when(1);
-            textalign                   6
-            textalignx                  -24
-            textscale                   0.375
-            textfont                    3
-            disablecolor                0.6 0.55 0.55 1
-            background                  "popup_button_selection_bar"
-            onFocus
-            {
-                play mouse_over;
-                if (dvarstring(gameMode) != "mp")
-                {
-                    setItemColor mw2_popup_button backcolor 0 0 0 0;
-                }
-                setItemColor self backcolor 0 0 0 1;
-                setLocalVarBool ui_popupAButton 1;
-            }
-            leaveFocus
-            {
-                setItemColor self backcolor 1 1 1 0;
-                setLocalVarBool ui_popupAButton 0;
-            }
-            action
-            {
-                play mouse_click;
-                close self;
-            }
-        }
+        setItemColor self backcolor 0 0 0 1;
+        setLocalVarBool ui_popupAButton 1;
+      }
+      leaveFocus
+      {
+        setItemColor self backcolor 1 1 1 0;
+        setLocalVarBool ui_popupAButton 0;
+      }
+      action
+      {
+        play mouse_click;
+        uiScript setRecommended;
+        exec "wait; wait; r_applyPicmip;";
+        close self;
+      }
     }
+    itemDef
+    {
+      name "no"
+      text "@MENU_NO"
+      group "mw2_popup_button"
+      rect 4 84 292 20 0 0
+      style 1
+      type 1
+      visible when (1);
+      textalign 6
+      textalignx -24
+      textscale 0.375
+      textfont 3
+      disablecolor 0.6 0.55 0.55 1
+      background "popup_button_selection_bar"
+      onFocus
+      {
+        play mouse_over;
+        if (dvarstring (gameMode) != "mp")
+        {
+          setItemColor mw2_popup_button backcolor 0 0 0 0;
+        }
+        setItemColor self backcolor 0 0 0 1;
+        setLocalVarBool ui_popupAButton 1;
+      }
+      leaveFocus
+      {
+        setItemColor self backcolor 1 1 1 0;
+        setLocalVarBool ui_popupAButton 0;
+      }
+      action
+      {
+        play mouse_click;
+        close self;
+      }
+    }
+  }
 }
