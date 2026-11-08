@@ -5,6 +5,13 @@
 # particular order, so putting a fastfile into a group decides when that
 # fastfile can be found.
 #
+# Each zone is built twice, so to speak. The Linker writes it as an IW4MS
+# fastfile under <group>/, as retail ships its zones. The Unlinker then
+# converts that into the x86 layout under x86/<group>/, which is what the
+# IW4x client reads from zone/iw4x/x86/ and so what we install. Note that
+# the client takes anything in that tree to be x86 already and fails to
+# read an IW4MS fastfile placed there.
+#
 # Localized zones are a little special here. There is one source zone
 # and we build it once for each selected language, with the result going
 # into that language's group. The other groups already describe the set
@@ -37,6 +44,8 @@ permissive_menus =
 #
 languages = english french italian spanish
 
+fsdir{x86/}: fsdir{./}
+
 for g: $languages patch dlc zonebuilder
 {
   # fsdir{} creates the directory represented by the target but expects
@@ -44,6 +53,7 @@ for g: $languages patch dlc zonebuilder
   # that, say, french/ can be created in an otherwise empty output tree.
   #
   fsdir{$g/}: fsdir{./}
+  fsdir{x86/$g/}: fsdir{x86/}
 
   # Work out what this group means.
   #
@@ -60,7 +70,7 @@ for g: $languages patch dlc zonebuilder
   {
     names   = $localized
     enabled = $find($config.assets.languages, $g)
-    subdir  = patch/$g/
+    subdir  = $g/
   }
   else
   {
@@ -76,7 +86,7 @@ for g: $languages patch dlc zonebuilder
     # is the other half of keeping the graph independent of
     # config.assets.languages above.
     #
-    ./: $g/ff{$n}: include = $enabled
+    ./: $g/ff{$n} x86/$g/ff{$n}: include = $enabled
 
     # We have to spell out the asset inputs here since the Linker gives
     # us no dependency information after reading a zone.
@@ -119,8 +129,6 @@ for g: $languages patch dlc zonebuilder
       zone_name = $n
 
       menu_permissive = ($config.assets.menu_permissive || $find($permissive_menus, $n))
-
-      install = root/zone/iw4x/x86/$subdir
     }
     {{
       out = $directory($path($>))
@@ -178,7 +186,7 @@ for g: $languages patch dlc zonebuilder
       $args $zone_name
     }}
 
-    # If we have an Unlinker, use it to read the result back.
+    # Use the Unlinker to read the result back.
     #
     # This is a useful check at the boundary between the two tools:
     # producing a file does not by itself tell us that the file can
@@ -186,23 +194,10 @@ for g: $languages patch dlc zonebuilder
     # for its asset list gives us that check without having to extract
     # anything.
     #
-    # Keep this as a test operation. The Unlinker is optional
-    # configuration, so a machine without one can still build the
-    # fastfile and reports this check as skipped.
-    #
     $g/ff{$n}:
     % test
     {{
-      # diag has to be the first command in a recipe. So emit it before
-      # checking whether there is an Unlinker to run.
-      #
       diag test ($>)
-
-      if ("$unlinker_path" == "[null]")
-      {
-        echo "no Unlinker configured, round trip not checked" >&2
-        exit
-      }
 
       # --list starts successful output with a header naming the zone.
       # Require the header for the zone we just built and let grep's
@@ -213,6 +208,24 @@ for g: $languages patch dlc zonebuilder
       #
       $unlinker_path --game IW4MS --no-color --list $path($>) | \
         grep "Zone '$zone_name' " >-
+    }}
+
+    # Convert the IW4MS fastfile to x86. This is the fastfile we install.
+    #
+    # The Unlinker writes the result as <zone>.ff into the output
+    # directory, which is the path of our target.
+    #
+    x86/$g/ff{$n}: $g/ff{$n} fsdir{x86/$g/}
+    {
+      install = root/zone/iw4x/x86/$subdir
+    }
+    {{
+      depdb string "$unlinker_version"
+
+      diag convert ($<[0]) -> ($>)
+
+      $unlinker_path --no-color --game IW4MS --convert-to IW4 \
+        --output-folder $directory($path($>)) $path($<[0]) >-
     }}
   }
 }

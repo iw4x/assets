@@ -94,14 +94,11 @@ else
 #
 linker_version = $regex.replace($process.run($linker_path --version), '\x1b\\[[0-9;]*m', '')
 
-# The Unlinker does the reverse job and reads a fastfile back. We only
-# need it for `b test`, where we use it to check that a fastfile just
-# written by the Linker can in fact be read again.
-#
-# It is intentionally optional. Building the actual fastfiles does not
-# need it, and a missing test helper should not prevent an otherwise
-# usable source tree from being configured. The round-trip test can
-# report the missing tool as a skipped test.
+# The Unlinker does the reverse job and reads a fastfile back. We need
+# it for two things. The install step uses it to convert each IW4MS
+# fastfile into the x86 layout that the IW4x client reads, and `b test`
+# uses it to check that a fastfile just written by the Linker can in
+# fact be read again.
 #
 # open-asset-tools normally places the two programs together, so first
 # look next to the Linker we resolved above. If that does not find it,
@@ -127,7 +124,15 @@ else
 
   if! $file_exists($unlinker_path)
     unlinker_path = [path] $process.search(Unlinker)
+
+  assert ($unlinker_path != [null]) \
+    "unable to find the open-asset-tools Unlinker next to the Linker or on PATH; set config.assets.unlinker to its path"
 }
+
+# As with the Linker, the version goes into the depdb of each converted
+# fastfile. Its --version output has the same SGR escapes.
+#
+unlinker_version = $regex.replace($process.run($unlinker_path --version), '\x1b\\[[0-9;]*m', '')
 
 # The config directive already reports config.assets.*. What we want
 # here are the values that the build actually settled on. Those can
@@ -137,3 +142,4 @@ else
 config [config.report] linker_path
 config [config.report] unlinker_path
 config [config.report] linker_version
+config [config.report] unlinker_version
