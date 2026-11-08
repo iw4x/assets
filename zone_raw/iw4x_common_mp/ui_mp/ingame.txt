@@ -784,7 +784,6 @@
         name                        "FUNC_156"
         value                       dvarint(ui_bomb_timer);
     }
-    loadMenu { "ui_mp/scriptmenus/ingame_controls.menu" }
     loadMenu { "ui_mp/scriptmenus/popup_leavegame.menu" }
     loadMenu { "ui_mp/popup_leavegameandparty.menu" }
     loadMenu { "ui_mp/popup_endgame.menu" }

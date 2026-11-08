@@ -1,11 +1,11 @@
-InitStructs()
+InitStructs ()
 {
-	level.struct = [];
+  level.struct = [];
 }
 
-CreateStruct()
+CreateStruct ()
 {
-	struct = spawnstruct();
-	level.struct[level.struct.size] = struct;
-	return struct;
+  struct = spawnstruct ();
+  level.struct[level.struct.size] = struct;
+  return struct;
 }

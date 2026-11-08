@@ -1,64 +1,61 @@
 #include common_scripts\utility;
 
-#using_animtree( "animated_props" );
-main()
+#using_animtree ("animated_props");
+
+// Animated models are props (targetname animated_model) that loop an
+// animation for the whole match, such as trees swaying in the wind.
+//
+// The map's script fills level.anim_prop_models, mapping a prop model to
+// its animations. Multiplayer needs these precached by the script.
+//
+main ()
 {
-	//level.init_animatedmodels_dump = false;
+  if (!isdefined (level.anim_prop_models))
+    level.anim_prop_models = [];
 
-	if ( !isdefined( level.anim_prop_models ) )
-		level.anim_prop_models = []; // this is what the LD puts in their map
+  model_keys = GetArrayKeys (level.anim_prop_models);
+  foreach (model_key in model_keys)
+  {
+    anim_keys = GetArrayKeys (level.anim_prop_models[model_key]);
+    foreach (anim_key in anim_keys)
+      PrecacheMpAnim (level.anim_prop_models[model_key][anim_key]);
+  }
 
-	// Do special MP anim precaching
-	model_keys = GetArrayKeys( level.anim_prop_models );
-	foreach ( model_key in model_keys )
-	{
-		anim_keys = GetArrayKeys( level.anim_prop_models[model_key] );
-		foreach ( anim_key in anim_keys )
-			PrecacheMpAnim( level.anim_prop_models[model_key][anim_key] );
-			//PrecacheMpAnim( level.anim_prop_models[ "foliage_tree_palm_bushy_1" ][ "strong" ] );
-	}
+  // Wait for the end of the frame, so that a map can also add its props in
+  // its _anim script, which may run after _load.
+  //
+  waittillframeend;
 
-	// wait until the end of the frame so that maps can init their trees
-	// in their _anim instead of only above _load
-	waittillframeend;
+  level.init_animatedmodels = [];
 
-	level.init_animatedmodels = [];
+  animated_models = getentarray ("animated_model", "targetname");
 
-	animated_models = getentarray( "animated_model", "targetname" );
-	//array_thread( animated_models, ::model_init );
+  array_thread (animated_models, ::animateModel);
 
-	// one or more of the models initialized by model_init() was not setup by the map
-	// so print this helpful note so the designer can see how to add it ot their level
-	//if ( level.init_animatedmodels_dump )
-		//assertmsg( "anims not cached for animated prop model, Repackage Zones and Rebuild Precache Script in Launcher:" );
-
-	array_thread( animated_models, ::animateModel );
-
-	level.init_animatedmodels = undefined;
+  level.init_animatedmodels = undefined;
 }
 
-// Disabled for now since we are precaching .animation prefabs in a non-standard way
-/*model_init()
+// Play the prop's animation: its own, if the map gave it one, or else a
+// random one of its model's.
+//
+// @@ A random pick can leave props of one model mostly in step. Taking the
+// animations in turn would spread them evenly.
+//
+animateModel ()
 {
-	if ( !isdefined( level.anim_prop_models[ self.model ] ) )
-		level.init_animatedmodels_dump = true;
-}*/
+  if (IsDefined (self.animation))
+  {
+    animation = self.animation;
+  }
+  else
+  {
+    keys = GetArrayKeys (level.anim_prop_models[self.model]);
+    animkey = keys[RandomInt (keys.size)];
+    animation = level.anim_prop_models[self.model][animkey];
+  }
 
-// TODO: When we have multiple animations, instead of choosing randomly, do round-robin to get an even spread
-animateModel()
-{
-	if ( IsDefined( self.animation ) )
-	{
-		animation = self.animation;
-	}
-	else
-	{
-		keys = GetArrayKeys( level.anim_prop_models[ self.model ] );
-		animkey = keys[ RandomInt( keys.size ) ];
-		animation = level.anim_prop_models[ self.model ][ animkey ];
-	}
-	
-	//wait( RandomFloatRange( 0, 5 ) ); // TODO: get a way to play animations at random starting points
-	self ScriptModelPlayAnim( animation );
-	self willNeverChange();
+  // @@ Every prop starts its animation at the beginning.
+  //
+  self ScriptModelPlayAnim (animation);
+  self willNeverChange ();
 }

@@ -1,555 +1,529 @@
 #include maps\mp\_utility;
 
-init()
+// The team and class menus, and the menu responses that drive team and
+// class changes.
+//
+// Each side has two menus: menu_class_<team> is the side's main menu, from
+// which the player changes their team or class or leaves, and
+// menu_changeclass_<team> is where they pick the class to play.
+//
+init ()
 {
-	if ( !isDefined( game["gamestarted"] ) )
-	{
-		game["menu_team"] = "team_marinesopfor";
-		game["menu_class_allies"] = "class_marines";
-		game["menu_changeclass_allies"] = "changeclass_marines";
-		game["menu_initteam_allies"] = "initteam_marines";
-		game["menu_class_axis"] = "class_opfor";
-		game["menu_changeclass_axis"] = "changeclass_opfor";
-		game["menu_initteam_axis"] = "initteam_opfor";
-		game["menu_class"] = "class";
-		game["menu_changeclass"] = "changeclass";
-		game["menu_onemanarmy"] = "onemanarmy";
-		game["menu_controls"] = "ingame_controls";
-	
-		if ( !level.console )
-		{
-			game["menu_muteplayer"] = "muteplayer";
-			precacheMenu(game["menu_muteplayer"]);			
-		}
-		else
-		{
-			//game["menu_options"] = "ingame_options";
-			game["menu_leavegame"] = "popup_leavegame";
-	
-			if(level.splitscreen)
-			{
-				game["menu_team"] += "_splitscreen";
-				game["menu_class_allies"] += "_splitscreen";
-				game["menu_changeclass_allies"] += "_splitscreen";
-				game["menu_class_axis"] += "_splitscreen";
-				game["menu_changeclass_axis"] += "_splitscreen";
-				game["menu_class"] += "_splitscreen";
-				game["menu_controls"] += "_splitscreen";
-				//game["menu_options"] += "_splitscreen";
-				game["menu_leavegame"] += "_splitscreen";
-				game["menu_onemanarmy"] += "_splitscreen";
+  if (!isDefined (game["gamestarted"]))
+  {
+    game["menu_team"] = "team_marinesopfor";
+    game["menu_class_allies"] = "class_marines";
+    game["menu_changeclass_allies"] = "changeclass_marines";
+    game["menu_initteam_allies"] = "initteam_marines";
+    game["menu_class_axis"] = "class_opfor";
+    game["menu_changeclass_axis"] = "changeclass_opfor";
+    game["menu_initteam_axis"] = "initteam_opfor";
+    game["menu_class"] = "class";
+    game["menu_changeclass"] = "changeclass";
+    game["menu_onemanarmy"] = "onemanarmy";
 
-				game["menu_changeclass_defaults_splitscreen"] = "changeclass_defaults_splitscreen";
-				game["menu_changeclass_custom_splitscreen"] = "changeclass_custom_splitscreen";
-				game["menu_onemanarmy_defaults_splitscreen"] = "onemanarmy_defaults_splitscreen";
-				game["menu_onemanarmy_custom_splitscreen"] = "onemanarmy_custom_splitscreen";
-				
-				precacheMenu(game["menu_changeclass_defaults_splitscreen"]);
-				precacheMenu(game["menu_changeclass_custom_splitscreen"]);
-				precacheMenu(game["menu_onemanarmy_defaults_splitscreen"]);
-				precacheMenu(game["menu_onemanarmy_custom_splitscreen"]);
-			}
-	
-			precacheMenu(game["menu_controls"]);
-			//precacheMenu(game["menu_options"]);
-			precacheMenu(game["menu_leavegame"]);
-			
-			//precacheMenu("status_update");
-		}
-	
-		precacheMenu("scoreboard");
-		precacheMenu(game["menu_team"]);
-		precacheMenu(game["menu_class_allies"]);
-		precacheMenu(game["menu_changeclass_allies"]);
-		precacheMenu(game["menu_initteam_allies"]);
-		precacheMenu(game["menu_class_axis"]);
-		precacheMenu(game["menu_changeclass_axis"]);
-		precacheMenu(game["menu_class"]);
-		precacheMenu(game["menu_changeclass"]);
-		precacheMenu(game["menu_initteam_axis"]);
-		precacheMenu(game["menu_onemanarmy"]);
-		
-		precacheString( &"MP_HOST_ENDED_GAME" );
-		precacheString( &"MP_HOST_ENDGAME_RESPONSE" );
-	}
+    game["menu_muteplayer"] = "muteplayer";
+    precacheMenu (game["menu_muteplayer"]);
 
-	level thread onPlayerConnect();
+    precacheMenu ("scoreboard");
+    precacheMenu (game["menu_team"]);
+    precacheMenu (game["menu_class_allies"]);
+    precacheMenu (game["menu_changeclass_allies"]);
+    precacheMenu (game["menu_initteam_allies"]);
+    precacheMenu (game["menu_class_axis"]);
+    precacheMenu (game["menu_changeclass_axis"]);
+    precacheMenu (game["menu_class"]);
+    precacheMenu (game["menu_changeclass"]);
+    precacheMenu (game["menu_initteam_axis"]);
+    precacheMenu (game["menu_onemanarmy"]);
+
+    precacheString (&"MP_HOST_ENDED_GAME");
+    precacheString (&"MP_HOST_ENDGAME_RESPONSE");
+  }
+
+  level thread onPlayerConnect ();
 }
 
-onPlayerConnect()
+onPlayerConnect ()
 {
-	for(;;)
-	{
-		level waittill("connected", player);
+  for (;;)
+  {
+    level waittill ("connected", player);
 
-		player thread onMenuResponse();
-	}
+    player thread onMenuResponse ();
+  }
 }
 
-
-isOptionsMenu( menu )
+// Return true if menu is one that "back" leaves for the side's main menu.
+//
+isOptionsMenu (menu)
 {
-	if ( menu == game["menu_changeclass"] )
-		return true;
-		
-	if ( menu == game["menu_team"] )
-		return true;
+  if (menu == game["menu_changeclass"])
+    return true;
 
-	if ( menu == game["menu_controls"] )
-		return true;
+  if (menu == game["menu_team"])
+    return true;
 
-	if ( isSubStr( menu, "pc_options" ) )
-		return true;
+  if (isSubStr (menu, "pc_options"))
+    return true;
 
-	return false;
+  return false;
 }
 
-
-onMenuResponse()
+// Act on the player's menu responses for as long as they are connected.
+//
+onMenuResponse ()
 {
-	self endon("disconnect");
-	
-	for(;;)
-	{
-		self waittill("menuresponse", menu, response);
-		
-		if ( response == "back" )
-		{
-			self closepopupMenu();
-			self closeInGameMenu();
+  self endon ("disconnect");
 
-			if ( isOptionsMenu( menu ) )
-			{
-				if( self.pers["team"] == "allies" )
-					self openpopupMenu( game["menu_class_allies"] );
-				if( self.pers["team"] == "axis" )
-					self openpopupMenu( game["menu_class_axis"] );
-			}
-			continue;
-		}
-		
-		if(response == "changeteam")
-		{
-			self closepopupMenu();
-			self closeInGameMenu();
-			self openpopupMenu(game["menu_team"]);
-		}
-	
-		if(response == "changeclass_marines" )
-		{
-			self closepopupMenu();
-			self closeInGameMenu();
-			self openpopupMenu( game["menu_changeclass_allies"] );
-			continue;
-		}
+  for (;;)
+  {
+    self waittill ("menuresponse", menu, response);
 
-		if(response == "changeclass_opfor" )
-		{
-			self closepopupMenu();
-			self closeInGameMenu();
-			self openpopupMenu( game["menu_changeclass_axis"] );
-			continue;
-		}
+    if (response == "back")
+    {
+      self closepopupMenu ();
+      self closeInGameMenu ();
 
-		if(response == "changeclass_marines_splitscreen" )
-			self openpopupMenu( "changeclass_marines_splitscreen" );
+      if (isOptionsMenu (menu))
+      {
+        if (self.pers["team"] == "allies")
+          self openpopupMenu (game["menu_class_allies"]);
+        if (self.pers["team"] == "axis")
+          self openpopupMenu (game["menu_class_axis"]);
+      }
+      continue;
+    }
 
-		if(response == "changeclass_opfor_splitscreen" )
-			self openpopupMenu( "changeclass_opfor_splitscreen" );
-		
-		if(response == "endgame")
-		{
-			if(level.splitscreen)
-			{
-				endparty();
+    if (response == "changeteam")
+    {
+      self closepopupMenu ();
+      self closeInGameMenu ();
+      self openpopupMenu (game["menu_team"]);
+    }
 
-				if ( !level.gameEnded )
-				{
-					level thread maps\mp\gametypes\_gamelogic::forceEnd();
-				}
-			}
-				
-			continue;
-		}
+    if (response == "changeclass_marines")
+    {
+      self closepopupMenu ();
+      self closeInGameMenu ();
+      self openpopupMenu (game["menu_changeclass_allies"]);
+      continue;
+    }
 
-		if ( response == "endround" )
-		{
-			if ( !level.gameEnded )
-			{
-				level thread maps\mp\gametypes\_gamelogic::forceEnd();
-			}
-			else
-			{
-				self closepopupMenu();
-				self closeInGameMenu();
-				self iprintln( &"MP_HOST_ENDGAME_RESPONSE" );
-			}			
-			continue;
-		}
+    if (response == "changeclass_opfor")
+    {
+      self closepopupMenu ();
+      self closeInGameMenu ();
+      self openpopupMenu (game["menu_changeclass_axis"]);
+      continue;
+    }
 
-		if(menu == game["menu_team"])
-		{
-			switch(response)
-			{
-			case "allies":
-				self [[level.allies]]();
-				break;
+    if (response == "changeclass_marines_splitscreen")
+      self openpopupMenu ("changeclass_marines_splitscreen");
 
-			case "axis":
-				self [[level.axis]]();
-				break;
+    if (response == "changeclass_opfor_splitscreen")
+      self openpopupMenu ("changeclass_opfor_splitscreen");
 
-			case "autoassign":
-				self [[level.autoassign]]();
-				break;
+    // @@ Does nothing.
+    //
+    if (response == "endgame")
+    {
+      continue;
+    }
 
-			case "spectator":
-				self [[level.spectator]]();
-				break;
-			}
-		}	// the only responses remain are change class events
-		else if ( menu == game["menu_changeclass"] ||
-				( isDefined( game["menu_changeclass_defaults_splitscreen"] ) && menu == game["menu_changeclass_defaults_splitscreen"] ) ||
-				( isDefined( game["menu_changeclass_custom_splitscreen"] ) && menu == game["menu_changeclass_custom_splitscreen"] ) )
-		{
-			self closepopupMenu();
-			self closeInGameMenu();
+    // The host ends the round from the main menu. Once the match has ended
+    // there is nothing to end, so we tell them.
+    //
+    if (response == "endround")
+    {
+      if (!level.gameEnded)
+      {
+        level thread maps\mp\gametypes\_gamelogic::forceEnd ();
+      }
+      else
+      {
+        self closepopupMenu ();
+        self closeInGameMenu ();
+        self iprintln (&"MP_HOST_ENDGAME_RESPONSE");
+      }
+      continue;
+    }
 
-			self.selectedClass = true;
-			self [[level.class]](response);
-		}
-		else if ( !level.console )
-		{
-			if(menu == game["menu_quickcommands"])
-				maps\mp\gametypes\_quickmessages::quickcommands(response);
-			else if(menu == game["menu_quickstatements"])
-				maps\mp\gametypes\_quickmessages::quickstatements(response);
-			else if(menu == game["menu_quickresponses"])
-				maps\mp\gametypes\_quickmessages::quickresponses(response);
-		}
-	}
+    if (menu == game["menu_team"])
+    {
+      switch (response)
+      {
+        case "allies":
+          self [[level.allies]] ();
+          break;
+
+        case "axis":
+          self [[level.axis]] ();
+          break;
+
+        case "autoassign":
+          self [[level.autoassign]] ();
+          break;
+
+        case "spectator":
+          self [[level.spectator]] ();
+          break;
+      }
+    }
+    else if (menu == game["menu_changeclass"] ||
+             (isDefined (game["menu_changeclass_defaults_splitscreen"]) && menu == game["menu_changeclass_defaults_splitscreen"]) ||
+             (isDefined (game["menu_changeclass_custom_splitscreen"]) && menu == game["menu_changeclass_custom_splitscreen"]))
+    {
+      // What remains of these menus' responses picks a class.
+      //
+      self closepopupMenu ();
+      self closeInGameMenu ();
+
+      self.selectedClass = true;
+      self [[level.class]] (response);
+    }
+    else
+    {
+      if (menu == game["menu_quickcommands"])
+        maps\mp\gametypes\_quickmessages::quickcommands (response);
+      else if (menu == game["menu_quickstatements"])
+        maps\mp\gametypes\_quickmessages::quickstatements (response);
+      else if (menu == game["menu_quickresponses"])
+        maps\mp\gametypes\_quickmessages::quickresponses (response);
+    }
+  }
 }
 
-
-getTeamAssignment()
+// Return the team to put the player on. A player who has a team but hasn't
+// played yet keeps it. Otherwise, the team with fewer players, or on a tie
+// the one with the lower score, or else either at random.
+//
+getTeamAssignment ()
 {
-	teams[0] = "allies";
-	teams[1] = "axis";
-	
-	if ( !level.teamBased )
-		return teams[randomInt(2)];
+  teams[0] = "allies";
+  teams[1] = "axis";
 
-	if ( self.sessionteam != "none" && self.sessionteam != "spectator" && self.sessionstate != "playing" && self.sessionstate != "dead" )
-	{
-		assignment = self.sessionteam;
-	}
-	else
-	{
-		playerCounts = self maps\mp\gametypes\_teams::CountPlayers();
-				
-		// if teams are equal return the team with the lowest score
-		if ( playerCounts["allies"] == playerCounts["axis"] )
-		{
-			if( getTeamScore( "allies" ) == getTeamScore( "axis" ) )
-				assignment = teams[randomInt(2)];
-			else if ( getTeamScore( "allies" ) < getTeamScore( "axis" ) )
-				assignment = "allies";
-			else
-				assignment = "axis";
-		}
-		else if( playerCounts["allies"] < playerCounts["axis"] )
-		{
-			assignment = "allies";
-		}
-		else
-		{
-			assignment = "axis";
-		}
-	}
-	
-	return assignment;
+  if (!level.teamBased)
+    return teams[randomInt (2)];
+
+  if (self.sessionteam != "none" && self.sessionteam != "spectator" && self.sessionstate != "playing" && self.sessionstate != "dead")
+  {
+    assignment = self.sessionteam;
+  }
+  else
+  {
+    playerCounts = self maps\mp\gametypes\_teams::CountPlayers ();
+
+    if (playerCounts["allies"] == playerCounts["axis"])
+    {
+      if (getTeamScore ("allies") == getTeamScore ("axis"))
+        assignment = teams[randomInt (2)];
+      else if (getTeamScore ("allies") < getTeamScore ("axis"))
+        assignment = "allies";
+      else
+        assignment = "axis";
+    }
+    else if (playerCounts["allies"] < playerCounts["axis"])
+    {
+      assignment = "allies";
+    }
+    else
+    {
+      assignment = "axis";
+    }
+  }
+
+  return assignment;
 }
 
-
-menuAutoAssign()
+// Put the player on the assigned team and open the class choice. A player
+// who has to switch teams dies on the way, without the death counting.
+//
+menuAutoAssign ()
 {
-	self closeMenus();
+  self closeMenus ();
 
-	assignment = getTeamAssignment();
-		
-	if ( isDefined( self.pers["team"] ) && (self.sessionstate == "playing" || self.sessionstate == "dead") )
-	{
-		if ( assignment == self.pers["team"] )
-		{
-			self beginClassChoice();
-			return;
-		}
-		else
-		{
-			self.switching_teams = true;
-			self.joining_team = assignment;
-			self.leaving_team = self.pers["team"];
-			self suicide();
-		}
-	}
+  assignment = getTeamAssignment ();
 
-	self addToTeam( assignment );
-	self.pers["class"] = undefined;
-	self.class = undefined;
-	
-	if ( !isAlive( self ) )
-		self.statusicon = "hud_status_dead";
-	
-	self notify("end_respawn");
-	
-	self beginClassChoice();
+  if (isDefined (self.pers["team"]) && (self.sessionstate == "playing" || self.sessionstate == "dead"))
+  {
+    if (assignment == self.pers["team"])
+    {
+      self beginClassChoice ();
+      return;
+    }
+    else
+    {
+      self.switching_teams = true;
+      self.joining_team = assignment;
+      self.leaving_team = self.pers["team"];
+      self suicide ();
+    }
+  }
+
+  self addToTeam (assignment);
+  self.pers["class"] = undefined;
+  self.class = undefined;
+
+  if (!isAlive (self))
+    self.statusicon = "hud_status_dead";
+
+  self notify ("end_respawn");
+
+  self beginClassChoice ();
 }
 
-
-beginClassChoice( forceNewChoice )
+// Open the class choice of the player's side.
+//
+beginClassChoice (forceNewChoice)
 {
-	assert( self.pers["team"] == "axis" || self.pers["team"] == "allies" );
-	
-	team = self.pers["team"];
+  assert (self.pers["team"] == "axis" || self.pers["team"] == "allies");
 
-	// menu_changeclass_team is the one where you choose one of the n classes to play as.
-	// menu_class_team is where you can choose to change your team, class, controls, or leave game.
-	self openpopupMenu( game[ "menu_changeclass_" + team ] );
-	
-	if ( !isAlive( self ) )
-		self thread maps\mp\gametypes\_playerlogic::predictAboutToSpawnPlayerOverTime( 0.1 );
+  team = self.pers["team"];
+
+  self openpopupMenu (game["menu_changeclass_" + team]);
+
+  if (!isAlive (self))
+    self thread maps\mp\gametypes\_playerlogic::predictAboutToSpawnPlayerOverTime (0.1);
 }
 
-
-beginTeamChoice()
+beginTeamChoice ()
 {
-	self openpopupMenu( game["menu_team"] );
+  self openpopupMenu (game["menu_team"]);
 }
 
-
-showMainMenuForTeam()
+showMainMenuForTeam ()
 {
-	assert( self.pers["team"] == "axis" || self.pers["team"] == "allies" );
-	
-	team = self.pers["team"];
-	
-	// menu_changeclass_team is the one where you choose one of the n classes to play as.
-	// menu_class_team is where you can choose to change your team, class, controls, or leave game.	
-	self openpopupMenu( game[ "menu_class_" + team ] );
+  assert (self.pers["team"] == "axis" || self.pers["team"] == "allies");
+
+  team = self.pers["team"];
+
+  self openpopupMenu (game["menu_class_" + team]);
 }
 
-menuAllies()
+// Move the player to the allies, if the team balance allows, and open the
+// class choice.
+//
+menuAllies ()
 {
-	self closeMenus();
-	
-	if(self.pers["team"] != "allies")
-	{
-		if( level.teamBased && !maps\mp\gametypes\_teams::getJoinTeamPermissions( "allies" ) )
-		{
-			self openpopupMenu(game["menu_team"]);
-			return;
-		}
-		
-		// allow respawn when switching teams during grace period.
-		if ( level.inGracePeriod && !self.hasDoneCombat )
-			self.hasSpawned = false;
-			
-		if(self.sessionstate == "playing")
-		{
-			self.switching_teams = true;
-			self.joining_team = "allies";
-			self.leaving_team = self.pers["team"];
-			self suicide();
-		}
+  self closeMenus ();
 
-		self addToTeam( "allies" );
-		self.pers["class"] = undefined;
-		self.class = undefined;
+  if (self.pers["team"] != "allies")
+  {
+    if (level.teamBased && !maps\mp\gametypes\_teams::getJoinTeamPermissions ("allies"))
+    {
+      self openpopupMenu (game["menu_team"]);
+      return;
+    }
 
-		self notify("end_respawn");
-	}
-	
-	self beginClassChoice();
+    // A player who switches during the grace period, without having
+    // fought, may spawn again.
+    //
+    if (level.inGracePeriod && !self.hasDoneCombat)
+      self.hasSpawned = false;
+
+    if (self.sessionstate == "playing")
+    {
+      self.switching_teams = true;
+      self.joining_team = "allies";
+      self.leaving_team = self.pers["team"];
+      self suicide ();
+    }
+
+    self addToTeam ("allies");
+    self.pers["class"] = undefined;
+    self.class = undefined;
+
+    self notify ("end_respawn");
+  }
+
+  self beginClassChoice ();
 }
 
-
-menuAxis()
+// As above, for the axis.
+//
+menuAxis ()
 {
-	self closeMenus();
-	
-	if(self.pers["team"] != "axis")
-	{
-		if( level.teamBased && !maps\mp\gametypes\_teams::getJoinTeamPermissions( "axis" ) )
-		{
-			self openpopupMenu(game["menu_team"]);
-			return;
-		}
+  self closeMenus ();
 
-		// allow respawn when switching teams during grace period.
-		if ( level.inGracePeriod && !self.hasDoneCombat )
-			self.hasSpawned = false;
+  if (self.pers["team"] != "axis")
+  {
+    if (level.teamBased && !maps\mp\gametypes\_teams::getJoinTeamPermissions ("axis"))
+    {
+      self openpopupMenu (game["menu_team"]);
+      return;
+    }
 
-		if(self.sessionstate == "playing")
-		{
-			self.switching_teams = true;
-			self.joining_team = "axis";
-			self.leaving_team = self.pers["team"];
-			self suicide();
-		}
+    if (level.inGracePeriod && !self.hasDoneCombat)
+      self.hasSpawned = false;
 
-		self addToTeam( "axis" );
-		self.pers["class"] = undefined;
-		self.class = undefined;
+    if (self.sessionstate == "playing")
+    {
+      self.switching_teams = true;
+      self.joining_team = "axis";
+      self.leaving_team = self.pers["team"];
+      self suicide ();
+    }
 
-		self notify("end_respawn");
-	}
-	
-	self beginClassChoice();
+    self addToTeam ("axis");
+    self.pers["class"] = undefined;
+    self.class = undefined;
+
+    self notify ("end_respawn");
+  }
+
+  self beginClassChoice ();
 }
 
-
-menuSpectator()
+menuSpectator ()
 {
-	self closeMenus();
-	
-	if( isDefined( self.pers["team"] ) && self.pers["team"] == "spectator" )
-		return;
+  self closeMenus ();
 
-	if( isAlive( self ) )
-	{
-		assert( isDefined( self.pers["team"] ) );
-		self.switching_teams = true;
-		self.joining_team = "spectator";
-		self.leaving_team = self.pers["team"];
-		self suicide();
-	}
+  if (isDefined (self.pers["team"]) && self.pers["team"] == "spectator")
+    return;
 
-	self addToTeam( "spectator" );
-	self.pers["class"] = undefined;
-	self.class = undefined;
+  if (isAlive (self))
+  {
+    assert (isDefined (self.pers["team"]));
+    self.switching_teams = true;
+    self.joining_team = "spectator";
+    self.leaving_team = self.pers["team"];
+    self suicide ();
+  }
 
-	self thread maps\mp\gametypes\_playerlogic::spawnSpectator();
+  self addToTeam ("spectator");
+  self.pers["class"] = undefined;
+  self.class = undefined;
+
+  self thread maps\mp\gametypes\_playerlogic::spawnSpectator ();
 }
 
-
-menuClass( response )
+// Switch the player to the class of the menu response. A living player
+// gets it right away during the grace period, as long as they haven't
+// fought, and on their next spawn otherwise. A player who isn't alive
+// spawns with it.
+//
+menuClass (response)
 {
-	self closeMenus();
-	
-	// clear new status of unlocked classes
-	if ( response == "demolitions_mp,0" && self getPlayerData( "featureNew", "demolitions" ) )
-	{
-		self setPlayerData( "featureNew", "demolitions", false );
-	}
-	if ( response == "sniper_mp,0" && self getPlayerData( "featureNew", "sniper" ) )
-	{
-		self setPlayerData( "featureNew", "sniper", false );
-	}
+  self closeMenus ();
 
-	// this should probably be an assert
-	if(!isDefined(self.pers["team"]) || (self.pers["team"] != "allies" && self.pers["team"] != "axis"))
-		return;
+  // Picking a newly unlocked default class clears its new mark.
+  //
+  if (response == "demolitions_mp,0" && self getPlayerData ("featureNew", "demolitions"))
+  {
+    self setPlayerData ("featureNew", "demolitions", false);
+  }
+  if (response == "sniper_mp,0" && self getPlayerData ("featureNew", "sniper"))
+  {
+    self setPlayerData ("featureNew", "sniper", false);
+  }
 
-	class = self maps\mp\gametypes\_class::getClassChoice( response );
-	primary = self maps\mp\gametypes\_class::getWeaponChoice( response );
+  // @@ Should probably be an assert.
+  //
+  if (!isDefined (self.pers["team"]) || (self.pers["team"] != "allies" && self.pers["team"] != "axis"))
+    return;
 
-	if ( class == "restricted" )
-	{
-		self beginClassChoice();
-		return;
-	}
+  class = self maps\mp\gametypes\_class::getClassChoice (response);
+  primary = self maps\mp\gametypes\_class::getWeaponChoice (response);
 
-	if( (isDefined( self.pers["class"] ) && self.pers["class"] == class) && 
-		(isDefined( self.pers["primary"] ) && self.pers["primary"] == primary) )
-		return;
+  if (class == "restricted")
+  {
+    self beginClassChoice ();
+    return;
+  }
 
-	if ( self.sessionstate == "playing" )
-	{
-		self.pers["class"] = class;
-		self.class = class;
-		self.pers["primary"] = primary;
+  if ((isDefined (self.pers["class"]) && self.pers["class"] == class) &&
+      (isDefined (self.pers["primary"]) && self.pers["primary"] == primary))
+    return;
 
-		if ( game["state"] == "postgame" )
-			return;
+  if (self.sessionstate == "playing")
+  {
+    self.pers["class"] = class;
+    self.class = class;
+    self.pers["primary"] = primary;
 
-		if ( level.inGracePeriod && !self.hasDoneCombat ) // used weapons check?
-		{
-			self maps\mp\gametypes\_class::setClass( self.pers["class"] );
-			self.tag_stowed_back = undefined;
-			self.tag_stowed_hip = undefined;
-			self maps\mp\gametypes\_class::giveLoadout( self.pers["team"], self.pers["class"] );
-		}
-		else
-		{
-			self iPrintLnBold( game["strings"]["change_class"] );
-		}
-	}
-	else
-	{
-		self.pers["class"] = class;
-		self.class = class;
-		self.pers["primary"] = primary;
+    if (game["state"] == "postgame")
+      return;
 
-		if ( game["state"] == "postgame" )
-			return;
+    if (level.inGracePeriod && !self.hasDoneCombat)
+    {
+      self maps\mp\gametypes\_class::setClass (self.pers["class"]);
+      self.tag_stowed_back = undefined;
+      self.tag_stowed_hip = undefined;
+      self maps\mp\gametypes\_class::giveLoadout (self.pers["team"], self.pers["class"]);
+    }
+    else
+    {
+      self iPrintLnBold (game["strings"]["change_class"]);
+    }
+  }
+  else
+  {
+    self.pers["class"] = class;
+    self.class = class;
+    self.pers["primary"] = primary;
 
-		if ( game["state"] == "playing" && !isInKillcam() )
-			self thread maps\mp\gametypes\_playerlogic::spawnClient();
-	}
+    if (game["state"] == "postgame")
+      return;
 
-	self thread maps\mp\gametypes\_spectating::setSpectatePermissions();
+    if (game["state"] == "playing" && !isInKillcam ())
+      self thread maps\mp\gametypes\_playerlogic::spawnClient ();
+  }
+
+  self thread maps\mp\gametypes\_spectating::setSpectatePermissions ();
 }
 
-
-
-addToTeam( team, firstConnect )
+// Put the player on team, which is the only place that sets self.team, and
+// let the handlers know. If firstConnect is true, then the player connected
+// in this frame.
+//
+addToTeam (team, firstConnect)
 {
-	// UTS update playerCount remove from team
-	if ( isDefined( self.team ) )
-		self maps\mp\gametypes\_playerlogic::removeFromTeamCount();
-		
-	self.pers["team"] = team;
-	// this is the only place self.team should ever be set
-	self.team = team;
-	
-	// session team is readonly in ranked matches on console
-	if ( !matchMakingGame() || isDefined( self.pers["isBot"] ) )
-	{
-		if ( level.teamBased )
-		{
-			self.sessionteam = team;
-		}
-		else
-		{
-			if ( team == "spectator" )
-				self.sessionteam = "spectator";
-			else
-				self.sessionteam = "none";
-		}
-	}
+  if (isDefined (self.team))
+    self maps\mp\gametypes\_playerlogic::removeFromTeamCount ();
 
-	// UTS update playerCount add to team
-	if ( game["state"] != "postgame" )
-		self maps\mp\gametypes\_playerlogic::addToTeamCount();	
+  self.pers["team"] = team;
+  self.team = team;
 
-	self updateObjectiveText();
+  // The engine sets the session team of a matchmaking player itself.
+  //
+  if (!matchMakingGame () || isDefined (self.pers["isBot"]))
+  {
+    if (level.teamBased)
+    {
+      self.sessionteam = team;
+    }
+    else
+    {
+      if (team == "spectator")
+        self.sessionteam = "spectator";
+      else
+        self.sessionteam = "none";
+    }
+  }
 
-	// give "joined_team" and "joined_spectators" handlers a chance to start
-	// these are generally triggered from the "connected" notify, which can happen on the same
-	// frame as these notifies
-	if ( isDefined( firstConnect ) && firstConnect )
-		waittillframeend;
+  if (game["state"] != "postgame")
+    self maps\mp\gametypes\_playerlogic::addToTeamCount ();
 
-	self updateMainMenu();
+  self updateObjectiveText ();
 
-	if ( team == "spectator" )
-	{
-		self notify( "joined_spectators" );
-		level notify( "joined_team" );
-	}
-	else
-	{
-		self notify( "joined_team" );
-		level notify( "joined_team" );
-	}
+  // The handlers of joined_team and joined_spectators are started on
+  // connect, which can be in this very frame. So we wait for the end of
+  // the frame, to make sure they are listening.
+  //
+  if (isDefined (firstConnect) && firstConnect)
+    waittillframeend;
+
+  self updateMainMenu ();
+
+  if (team == "spectator")
+  {
+    self notify ("joined_spectators");
+    level notify ("joined_team");
+  }
+  else
+  {
+    self notify ("joined_team");
+    level notify ("joined_team");
+  }
 }

@@ -205,6 +205,9 @@ menu,player_popup_privatematch
 rawfile,maps/mp/mp_afghan.gsc
 rawfile,maps/mp/mp_rust.gsc
 rawfile,maps/mp/mp_derail.gsc
+rawfile,maps/mp/mp_boneyard.gsc
+rawfile,maps/mp/mp_estate.gsc
+rawfile,maps/mp/mp_underpass.gsc
 rawfile,maps/mp/_utility.gsc
 rawfile,maps/mp/_animatedmodels.gsc
 rawfile,maps/mp/gametypes/_missions.gsc

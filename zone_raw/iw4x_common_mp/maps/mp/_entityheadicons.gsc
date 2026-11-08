@@ -2,291 +2,307 @@
 #include common_scripts\utility;
 #include maps\mp\gametypes\_hud_util;
 
-init()
+// Entity head icons are the icons drawn over an entity, such as a sentry
+// gun, for a team or a single player.
+//
+init ()
 {
-	if (isdefined(level.initedEntityHeadIcons))
-		return;
-	level.initedEntityHeadIcons = true;
-	
-	game["entity_headicon_allies"] = maps\mp\gametypes\_teams::getTeamHeadIcon( "allies" );
-	game["entity_headicon_axis"] = maps\mp\gametypes\_teams::getTeamHeadIcon( "axis" );
+  if (isdefined (level.initedEntityHeadIcons))
+    return;
+  level.initedEntityHeadIcons = true;
 
-	precacheShader( game["entity_headicon_allies"] );
-	precacheShader( game["entity_headicon_axis"] );
-	
-	if (!level.teamBased)
-		return;
+  game["entity_headicon_allies"] = maps\mp\gametypes\_teams::getTeamHeadIcon ("allies");
+  game["entity_headicon_axis"] = maps\mp\gametypes\_teams::getTeamHeadIcon ("axis");
+
+  precacheShader (game["entity_headicon_allies"]);
+  precacheShader (game["entity_headicon_axis"]);
+
+  if (!level.teamBased)
+    return;
 }
 
-// This can show to single players or to teams.  Showing to a single player destroys instances of 
-// the icon that are shown to their team.  Showing to a team destroys instances of the icon that 
-// are shown to players on that team
-setHeadIcon( showTo, icon, offset, width, height )
+// Show the icon over the entity to showTo, a player or a team, at offset
+// from its origin, or remove every icon of it if showTo is "none". An empty
+// icon removes the one shown to showTo.
+//
+// The entity's icons don't overlap: showing to a player removes the icon
+// of their team, and showing to a team removes those of its players.
+//
+setHeadIcon (showTo, icon, offset, width, height)
 {
-	if ( !isDefined( self.entityHeadIcons ) )
-		self.entityHeadIcons = [];
+  if (!isDefined (self.entityHeadIcons))
+    self.entityHeadIcons = [];
 
-	if ( !isPlayer( showTo ) && showTo == "none" )
-	{
-		foreach ( key, headIcon in self.entityHeadIcons )
-		{
-			// TODO: remove and fix properly after ship
-			if ( isDefined( headIcon ) )
-				headIcon destroy();
-				
-			self.entityHeadIcons[ key ] = undefined;
-		}
-		
-		return;
-	}
+  if (!isPlayer (showTo) && showTo == "none")
+  {
+    foreach (key, headIcon in self.entityHeadIcons)
+    {
+      // @@ An icon can be gone already, so we check for now.
+      //
+      if (isDefined (headIcon))
+        headIcon destroy ();
 
-	if ( isPlayer( showTo ) )
-	{
-		if ( isDefined( self.entityHeadIcons[ showTo.guid ] ) )
-		{		
-			self.entityHeadIcons[ showTo.guid ] destroy();
-			self.entityHeadIcons[ showTo.guid ] = undefined;
-		}
+      self.entityHeadIcons[key] = undefined;
+    }
 
-		if ( icon == "" )
-			return;
+    return;
+  }
 
-		// remove from team or we'd have two icons
-		if ( isDefined( self.entityHeadIcons[ showTo.team ] ) )
-		{
-			self.entityHeadIcons[ showTo.team ] destroy();
-			self.entityHeadIcons[ showTo.team ] = undefined;
-		}
+  if (isPlayer (showTo))
+  {
+    if (isDefined (self.entityHeadIcons[showTo.guid]))
+    {
+      self.entityHeadIcons[showTo.guid] destroy ();
+      self.entityHeadIcons[showTo.guid] = undefined;
+    }
 
-		headIcon = newClientHudElem( showTo );
-		self.entityHeadIcons[ showTo.guid ] = headIcon;
-	}
-	else
-	{
-		assert( showTo == "axis" || showTo == "allies" );
-		assert( level.teamBased );
-		
-		if ( isDefined( self.entityHeadIcons[ showTo ] ) )
-		{
-			self.entityHeadIcons[ showTo ] destroy();
-			self.entityHeadIcons[ showTo ] = undefined;
-		}
+    if (icon == "")
+      return;
 
-		if ( icon == "" )
-			return;
+    if (isDefined (self.entityHeadIcons[showTo.team]))
+    {
+      self.entityHeadIcons[showTo.team] destroy ();
+      self.entityHeadIcons[showTo.team] = undefined;
+    }
 
-		foreach ( key, hudIcon in self.entityHeadIcons )
-		{
-			if ( key == "axis" || key == "allies" )
-				continue;
-			
-			player = getPlayerForGuid( key );
-			if ( player.team == showTo )
-			{
-				self.entityHeadIcons[ key ] destroy();
-				self.entityHeadIcons[ key ] = undefined;
-			}
-		}
+    headIcon = newClientHudElem (showTo);
+    self.entityHeadIcons[showTo.guid] = headIcon;
+  }
+  else
+  {
+    assert (showTo == "axis" || showTo == "allies");
+    assert (level.teamBased);
 
-		headIcon = newTeamHudElem( showTo );
-		self.entityHeadIcons[ showTo ] = headIcon;
-	}
+    if (isDefined (self.entityHeadIcons[showTo]))
+    {
+      self.entityHeadIcons[showTo] destroy ();
+      self.entityHeadIcons[showTo] = undefined;
+    }
 
-	if ( !isDefined( width ) || !isDefined( height ) )
-	{
-		width = 10;
-		height = 10;
-	}
+    if (icon == "")
+      return;
 
-	headIcon.archived = true;
-	headIcon.x = self.origin[0] + offset[0];
-	headIcon.y = self.origin[1] + offset[1];
-	headIcon.z = self.origin[2] + offset[2];
-	headIcon.alpha = 0.85;
-	headIcon setShader( icon, width, height );
-	if ( isPlayer( showTo ) )
-		headIcon setWaypoint( true, true, false );
-	else
-		headIcon setWaypoint( true, true, false );
-	
-	headIcon thread keepPositioned( self, offset );
-	self thread destroyIconsOnDeath();
-	if ( isPlayer( showTo ) )
-		headIcon thread destroyOnOwnerDisconnect( showTo );
+    foreach (key, hudIcon in self.entityHeadIcons)
+    {
+      if (key == "axis" || key == "allies")
+        continue;
+
+      player = getPlayerForGuid (key);
+      if (player.team == showTo)
+      {
+        self.entityHeadIcons[key] destroy ();
+        self.entityHeadIcons[key] = undefined;
+      }
+    }
+
+    headIcon = newTeamHudElem (showTo);
+    self.entityHeadIcons[showTo] = headIcon;
+  }
+
+  if (!isDefined (width) || !isDefined (height))
+  {
+    width = 10;
+    height = 10;
+  }
+
+  headIcon.archived = true;
+  headIcon.x = self.origin[0] + offset[0];
+  headIcon.y = self.origin[1] + offset[1];
+  headIcon.z = self.origin[2] + offset[2];
+  headIcon.alpha = 0.85;
+  headIcon setShader (icon, width, height);
+  if (isPlayer (showTo))
+    headIcon setWaypoint (true, true, false);
+  else
+    headIcon setWaypoint (true, true, false);
+
+  headIcon thread keepPositioned (self, offset);
+  self thread destroyIconsOnDeath ();
+  if (isPlayer (showTo))
+    headIcon thread destroyOnOwnerDisconnect (showTo);
 }
 
-
-destroyOnOwnerDisconnect( owner )
+// Destroy the icon when the player it is shown to leaves.
+//
+destroyOnOwnerDisconnect (owner)
 {
-	self endon ( "death" );
-	
-	owner waittill ( "disconnect" );
-	
-	self destroy();
+  self endon ("death");
+
+  owner waittill ("disconnect");
+
+  self destroy ();
 }
 
-
-destroyIconsOnDeath()
+destroyIconsOnDeath ()
 {
-	self notify ( "destroyIconsOnDeath" );
-	self endon ( "destroyIconsOnDeath" );
-	
-	self waittill ( "death" );
-	
-	foreach ( key, headIcon in self.entityHeadIcons )
-	{	
-		// TODO: remove and fix properly after ship
-		if( !isDefined(headIcon) ) //needed for FFA host migration (when host has active head icons)
-			continue;
-		
-		headIcon destroy();
-	}
+  self notify ("destroyIconsOnDeath");
+  self endon ("destroyIconsOnDeath");
+
+  self waittill ("death");
+
+  foreach (key, headIcon in self.entityHeadIcons)
+  {
+    // @@ After a free-for-all host migration, the icons of the host can be
+    // gone already.
+    //
+    if (!isDefined (headIcon))
+      continue;
+
+    headIcon destroy ();
+  }
 }
 
-
-keepPositioned( owner, offset )
+// Move the icon with its entity.
+//
+// @@ The y and z coordinates are set from x.
+//
+keepPositioned (owner, offset)
 {
-	self endon ( "death" );
-	owner endon ( "death" );
-	
-	pos = owner.origin;
+  self endon ("death");
+  owner endon ("death");
 
-	for ( ;; )
-	{
-		if ( pos != owner.origin ) 
-		{
-			pos = owner.origin;
+  pos = owner.origin;
 
-			self.x = pos[0] + offset[0];
-			self.y = pos[0] + offset[0];
-			self.z = pos[0] + offset[0];
-		}
-		wait .05;
-	}	
+  for (;;)
+  {
+    if (pos != owner.origin)
+    {
+      pos = owner.origin;
+
+      self.x = pos[0] + offset[0];
+      self.y = pos[0] + offset[0];
+      self.z = pos[0] + offset[0];
+    }
+    wait .05;
+  }
 }
 
-
-
-setTeamHeadIcon( team, offset ) // "allies", "axis", "all", "none"
+// Show the team's own icon over the entity to team, or remove it if team
+// is "none". In team games only.
+//
+setTeamHeadIcon (team, offset)
 {
-	if ( !level.teamBased )
-		return;
+  if (!level.teamBased)
+    return;
 
-	if ( !isDefined( self.entityHeadIconTeam ) ) 
-	{
-		self.entityHeadIconTeam = "none";
-		self.entityHeadIcon = undefined;
-	}
+  if (!isDefined (self.entityHeadIconTeam))
+  {
+    self.entityHeadIconTeam = "none";
+    self.entityHeadIcon = undefined;
+  }
 
-	shader = game["entity_headicon_" + team];	
+  shader = game["entity_headicon_" + team];
 
-	self.entityHeadIconTeam = team;
-	
-	if ( isDefined( offset ) )
-		self.entityHeadIconOffset = offset;
-	else
-		self.entityHeadIconOffset = (0,0,0);
+  self.entityHeadIconTeam = team;
 
-	self notify( "kill_entity_headicon_thread" );
+  if (isDefined (offset))
+    self.entityHeadIconOffset = offset;
+  else
+    self.entityHeadIconOffset = (0, 0, 0);
 
-	if ( team == "none" )
-	{
-		if ( isDefined( self.entityHeadIcon ) )
-			self.entityHeadIcon destroy();
-		return;
-	}
-	
-	headIcon = newTeamHudElem( team );
-	headIcon.archived = true;
-	headIcon.x = self.origin[0] + self.entityHeadIconOffset[0];
-	headIcon.y = self.origin[1] + self.entityHeadIconOffset[1];
-	headIcon.z = self.origin[2] + self.entityHeadIconOffset[2];
-	headIcon.alpha = .8;
-	headIcon setShader( shader, 10, 10 );
-	headIcon setWaypoint( false, false );
-	self.entityHeadIcon = headIcon; 
+  self notify ("kill_entity_headicon_thread");
 
-	self thread keepIconPositioned();
-	self thread destroyHeadIconsOnDeath();
+  if (team == "none")
+  {
+    if (isDefined (self.entityHeadIcon))
+      self.entityHeadIcon destroy ();
+    return;
+  }
+
+  headIcon = newTeamHudElem (team);
+  headIcon.archived = true;
+  headIcon.x = self.origin[0] + self.entityHeadIconOffset[0];
+  headIcon.y = self.origin[1] + self.entityHeadIconOffset[1];
+  headIcon.z = self.origin[2] + self.entityHeadIconOffset[2];
+  headIcon.alpha = .8;
+  headIcon setShader (shader, 10, 10);
+  headIcon setWaypoint (false, false);
+  self.entityHeadIcon = headIcon;
+
+  self thread keepIconPositioned ();
+  self thread destroyHeadIconsOnDeath ();
 }
 
-setPlayerHeadIcon( player, offset ) // "allies", "axis", "all", "none"
+// As above, for the free-for-all games: show the icon to player only, or
+// remove it if player is undefined.
+//
+setPlayerHeadIcon (player, offset)
 {
-	if ( level.teamBased )
-		return;
-	
-	if ( !isDefined( self.entityHeadIconTeam ) ) 
-	{
-		self.entityHeadIconTeam = "none";
-		self.entityHeadIcon = undefined;
-	}
+  if (level.teamBased)
+    return;
 
-	self notify( "kill_entity_headicon_thread" );
+  if (!isDefined (self.entityHeadIconTeam))
+  {
+    self.entityHeadIconTeam = "none";
+    self.entityHeadIcon = undefined;
+  }
 
-	if ( !isDefined( player ) )
-	{
-		if ( isDefined( self.entityHeadIcon ) )
-			self.entityHeadIcon destroy();
-		return;
-	}
+  self notify ("kill_entity_headicon_thread");
 
-	team = player.team;		
-	self.entityHeadIconTeam = team;
-	
-	if ( isDefined( offset ) )
-		self.entityHeadIconOffset = offset;
-	else
-		self.entityHeadIconOffset = (0,0,0);
+  if (!isDefined (player))
+  {
+    if (isDefined (self.entityHeadIcon))
+      self.entityHeadIcon destroy ();
+    return;
+  }
 
-	shader = game["entity_headicon_" + team];	
-	
-	headIcon = newClientHudElem( player );
-	headIcon.archived = true;
-	headIcon.x = self.origin[0] + self.entityHeadIconOffset[0];
-	headIcon.y = self.origin[1] + self.entityHeadIconOffset[1];
-	headIcon.z = self.origin[2] + self.entityHeadIconOffset[2];
-	headIcon.alpha = .8;
-	headIcon setShader( shader, 10, 10 );
-	headIcon setWaypoint( false, false );
-	self.entityHeadIcon = headIcon; 
+  team = player.team;
+  self.entityHeadIconTeam = team;
 
-	self thread keepIconPositioned();
-	self thread destroyHeadIconsOnDeath();
+  if (isDefined (offset))
+    self.entityHeadIconOffset = offset;
+  else
+    self.entityHeadIconOffset = (0, 0, 0);
+
+  shader = game["entity_headicon_" + team];
+
+  headIcon = newClientHudElem (player);
+  headIcon.archived = true;
+  headIcon.x = self.origin[0] + self.entityHeadIconOffset[0];
+  headIcon.y = self.origin[1] + self.entityHeadIconOffset[1];
+  headIcon.z = self.origin[2] + self.entityHeadIconOffset[2];
+  headIcon.alpha = .8;
+  headIcon setShader (shader, 10, 10);
+  headIcon setWaypoint (false, false);
+  self.entityHeadIcon = headIcon;
+
+  self thread keepIconPositioned ();
+  self thread destroyHeadIconsOnDeath ();
 }
 
-keepIconPositioned()
+keepIconPositioned ()
 {
-	self endon( "kill_entity_headicon_thread" );
-	self endon( "death" );
-	
-	pos = self.origin;
-	while(1)
-	{
-		if ( pos != self.origin ) 
-		{
-			self updateHeadIconOrigin();
-			pos = self.origin;
-		}
-		wait .05;
-	}
+  self endon ("kill_entity_headicon_thread");
+  self endon ("death");
+
+  pos = self.origin;
+  while (1)
+  {
+    if (pos != self.origin)
+    {
+      self updateHeadIconOrigin ();
+      pos = self.origin;
+    }
+    wait .05;
+  }
 }
 
-destroyHeadIconsOnDeath()
+destroyHeadIconsOnDeath ()
 {
-	self endon( "kill_entity_headicon_thread" );
-	self waittill ( "death" );
+  self endon ("kill_entity_headicon_thread");
+  self waittill ("death");
 
-	// TODO: remove and fix properly after ship
-	if( !isDefined(self.entityHeadIcon) )
-		return;
+  // @@ As in destroyIconsOnDeath().
+  //
+  if (!isDefined (self.entityHeadIcon))
+    return;
 
-	self.entityHeadIcon destroy();
+  self.entityHeadIcon destroy ();
 }
 
-
-updateHeadIconOrigin()
+updateHeadIconOrigin ()
 {
-	self.entityHeadIcon.x = self.origin[0] + self.entityHeadIconOffset[0];
-	self.entityHeadIcon.y = self.origin[1] + self.entityHeadIconOffset[1];
-	self.entityHeadIcon.z = self.origin[2] + self.entityHeadIconOffset[2];
+  self.entityHeadIcon.x = self.origin[0] + self.entityHeadIconOffset[0];
+  self.entityHeadIcon.y = self.origin[1] + self.entityHeadIconOffset[1];
+  self.entityHeadIcon.z = self.origin[2] + self.entityHeadIconOffset[2];
 }

@@ -2,70 +2,71 @@
 #include maps\mp\gametypes\_hud_util;
 #include common_scripts\utility;
 
-init()
+// Skill rating. The kill rating update is all there is: the trackers below
+// were meant to tag the likely targets of a player's shots and never got
+// past the waiting.
+//
+init ()
 {
-	level thread onPlayerConnect();
-	level thread onPlayerDisconnect();
+  level thread onPlayerConnect ();
+  level thread onPlayerDisconnect ();
 }
 
-onPlayerConnect()
+onPlayerConnect ()
 {
-	for(;;)
-	{
-		level waittill( "connected", player );
+  for (;;)
+  {
+    level waittill ("connected", player);
 
-		// look at how spawning works
-		player.connectTime = getTime();
-		player.targets = [];
-		
-		player thread onWeaponFired();		
-		player thread onDeath();
-	}
+    player.connectTime = getTime ();
+    player.targets = [];
+
+    player thread onWeaponFired ();
+    player thread onDeath ();
+  }
 }
 
-onPlayerDisconnect()
+onPlayerDisconnect ()
 {
-	for(;;)
-	{
-		level waittill( "disconnected", player );
+  for (;;)
+  {
+    level waittill ("disconnected", player);
 
-		player.targets = [];		
-	}
+    player.targets = [];
+  }
 }
 
-
-onWeaponFired()
+// @@ Waits for shots and does nothing. Note also that the player never
+// notifies "disconnected", so this runs until the game ends.
+//
+onWeaponFired ()
 {
-	level endon( "game_ended" );
-	self endon( "disconnected" );
+  level endon ("game_ended");
+  self endon ("disconnected");
 
-	for ( ;; )
-	{
-		self waittill( "weapon_fired" );
-
-		// find likely target
-		// find target and tag when they shot me.
-		//self.target 
-	}
+  for (;;)
+  {
+    self waittill ("weapon_fired");
+  }
 }
 
-onDeath()
+// @@ As above, for deaths.
+//
+onDeath ()
 {
-	level endon( "game_ended" );
-	self endon( "disconnected" );
+  level endon ("game_ended");
+  self endon ("disconnected");
 
-	for ( ;; )
-	{
-		self waittill( "death" );
-
-		//
-		// find target and tag when they shot me.
-		//self.target 
-	}
+  for (;;)
+  {
+    self waittill ("death");
+  }
 }
 
-
-processKill( attacker, defender )
+// Update the skill ratings of both players for the kill. Every game type
+// is rated as team deathmatch.
+//
+processKill (attacker, defender)
 {
-	updateSkill( attacker, defender, "tdm", 1.0 );
+  updateSkill (attacker, defender, "tdm", 1.0);
 }
