@@ -16,8 +16,8 @@
 // Infinity Ward's tree).
 //
 // We add our strings next to the stock ones they are used with (for
-// example, MENU_LOAD_MOD is after MENU_SERVER_INFO), which keeps related
-// strings together.
+// example, MENU_SERVER_INFO_CAPS is after MENU_SERVER_INFO), which keeps
+// related strings together.
 //
 // @@ This is only the English column. When our localized zone is there,
 //    the client keeps IW4's strings from localized_code_post_gfx_mp out of
@@ -11693,6 +11693,9 @@ LANG_ENGLISH        "New Jack"
 REFERENCE           MENU_PASSWORD
 LANG_ENGLISH        "Password"
 
+REFERENCE           MENU_PASSWORD_CAPS
+LANG_ENGLISH        "PASSWORD"
+
 REFERENCE           KEY_MOUSE2
 LANG_ENGLISH        "Right Mouse"
 
@@ -13396,6 +13399,9 @@ LANG_ENGLISH        "Defuse Time:"
 
 REFERENCE           MENU_ADD_TO_FAVORITES
 LANG_ENGLISH        "Add To Favorites"
+
+REFERENCE           MENU_ADD_FAVORITE_CAPS
+LANG_ENGLISH        "ADD FAVORITE"
 
 REFERENCE           WEAPON_FAL_BLING
 LANG_ENGLISH        "FAL Bling"
@@ -18410,11 +18416,17 @@ LANG_ENGLISH        "Kill/Death"
 REFERENCE           MENU_DEL_FAVORITE
 LANG_ENGLISH        "Del. Favorite"
 
+REFERENCE           MENU_REMOVE_FAVORITE_CAPS
+LANG_ENGLISH        "REMOVE FAVORITE"
+
 REFERENCE           MENU_SERVER_INFO
 LANG_ENGLISH        "Server Info"
 
-REFERENCE           MENU_LOAD_MOD
-LANG_ENGLISH        "Load Mod"
+REFERENCE           MENU_SERVER_INFO_CAPS
+LANG_ENGLISH        "SERVER INFO"
+
+REFERENCE           MENU_LOAD_MOD_CAPS
+LANG_ENGLISH        "LOAD MOD"
 
 REFERENCE           MENU_SECURITY_LEVEL
 LANG_ENGLISH        "Security Level"
@@ -18445,6 +18457,9 @@ LANG_ENGLISH        "Defender"
 
 REFERENCE           MENU_JOIN_SERVER
 LANG_ENGLISH        "Join Server"
+
+REFERENCE           MENU_JOIN_CAPS
+LANG_ENGLISH        "JOIN"
 
 REFERENCE           MPUI_FIND_MATCH
 LANG_ENGLISH        "Find Match"
