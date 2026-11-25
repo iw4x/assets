@@ -483,5 +483,4 @@
   loadMenu { "ui_mp/createfavorite_popmenu.menu" }
   loadMenu { "ui_mp/password_popmenu.menu" }
   loadMenu { "ui_mp/serverinfo_popmenu.menu" }
-  loadMenu { "ui_mp/popup_unlock_all.menu" }
 }

@@ -3,6 +3,7 @@
 menulist,ui_mp/menus.txt
 menulist,ui_mp/patch_mp_menus.txt
 menulist,ui/test_menus.txt
+menulist,ui_mp/iw4x_localized_ui_mp.txt
 material,,white
 material,,xpbar_stencilbase
 material,,mw2_popup_bg_fogstencil
