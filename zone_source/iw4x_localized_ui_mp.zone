@@ -275,4 +275,5 @@ menu,filter_popmenu
 menu,createfavorite_popmenu
 menu,password_popmenu
 menu,serverinfo_popmenu
+menu,popup_unlock_all
 localize,localized_code_post_gfx_mp
