@@ -273,3 +273,11 @@ material,,mod_header
 material,,server_hardware_header
 material,,voice_on
 menu,pc_join_unranked
+material,,button_highlight_end
+material,,gradient_bottom
+menu,filter_popmenu
+menu,createfavorite_popmenu
+menu,fav_message_popmenu
+menu,del_fav_popmenu
+menu,password_popmenu
+menu,serverinfo_popmenu
