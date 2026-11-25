@@ -2,6 +2,7 @@
 
 structureddatadef,mp/playerdata.def
 rawfile,playlists_default.info
+stringtable,mp/fonticons.csv
 image,3_cursor3
 menulist,ui/default.menu
 menulist,ui_mp/code.txt
