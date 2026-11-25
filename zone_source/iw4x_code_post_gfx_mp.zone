@@ -1,5 +1,6 @@
 >game,IW4MS
 
+structureddatadef,mp/playerdata.def
 rawfile,playlists_default.info
 menulist,ui/default.menu
 menulist,ui_mp/code.txt
