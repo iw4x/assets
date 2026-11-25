@@ -1,5 +1,6 @@
 >game,IW4MS
 
+rawfile,playlists_default.info
 menulist,ui/default.menu
 menulist,ui_mp/code.txt
 menu,default_menu
