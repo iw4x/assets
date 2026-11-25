@@ -1,5 +1,30 @@
-// Dumped from fastfile "localized_code_post_gfx_mp".
-// In their original format the strings might have been separated in multiple files.
+// IW4's strings from the localized_code_post_gfx_mp fastfile, as dumped by
+// OAT.
+//
+// A fastfile doesn't store the .str files it was built from. Instead, each
+// string is a separate localize entry with just the key and the value, so
+// everything else that was in the source files is lost. In particular, we
+// don't know how Infinity Ward split the strings between files. Judging by
+// the keys, there was probably one file per prefix (say, menu.str for
+// MENU_*) but this is a guess, so we keep them all in one file and name it
+// after the zone, the same as OAT does. For the same reason the strings are
+// in the order the fastfile has them, which doesn't seem to follow anything
+// in particular.
+//
+// Note also that the fastfile doesn't have the VERSION and CONFIG lines
+// below either. OAT writes them (the StringEd.cfg path is presumably from
+// Infinity Ward's tree).
+//
+// We add our strings next to the stock ones they are used with (for
+// example, MENU_LOAD_MOD is after MENU_SERVER_INFO), which keeps related
+// strings together.
+//
+// @@ This is only the English column. When our localized zone is there,
+//    the client keeps IW4's strings from localized_code_post_gfx_mp out of
+//    the database in every language, so for now the other languages end up
+//    with English. We will need a dump of each language's fastfile under
+//    lang/<language>/ (see lang/buildfile).
+//
 VERSION             "1"
 CONFIG              "C:/trees/cod3/cod3/bin/StringEd.cfg"
 FILENOTES           ""
@@ -18387,6 +18412,12 @@ LANG_ENGLISH        "Del. Favorite"
 
 REFERENCE           MENU_SERVER_INFO
 LANG_ENGLISH        "Server Info"
+
+REFERENCE           MENU_LOAD_MOD
+LANG_ENGLISH        "Load Mod"
+
+REFERENCE           MENU_SECURITY_LEVEL
+LANG_ENGLISH        "Security Level"
 
 REFERENCE           MENU_FIND_FRIEND
 LANG_ENGLISH        "Find Friend"
