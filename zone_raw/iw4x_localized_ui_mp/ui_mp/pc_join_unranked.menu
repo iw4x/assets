@@ -296,6 +296,24 @@
     }
     itemDef
     {
+      rect 564 9 93 62 0 0
+      style 1
+      decoration
+      visible when (dvarbool ("ui_serverSelected") && dvarbool ("wideScreen"));
+      backcolor 0 0 0 0.5
+      background "black"
+    }
+    itemDef
+    {
+      rect 565 10 91 60 0 0
+      style 3
+      decoration
+      visible when (dvarbool ("ui_serverSelected") && dvarbool ("wideScreen"));
+      background "black"
+      exp material ("preview_" + dvarstring ("ui_serverSelectedMap"));
+    }
+    itemDef
+    {
       name "window"
       rect 0 42 698 338 4 1
       style 1
@@ -553,7 +571,7 @@
     itemDef
     {
       name "server"
-      text "@EXE_SV_INFO_SERVERNAME"
+      text "@MENU_SERVER NAME"
       group "grpTabs"
       rect 98 44 185 16 0 1
       style 1
@@ -773,7 +791,7 @@
       action
       {
         play mouse_click;
-        open del_fav_popmenu;
+        uiScript DeleteFavorite;
       }
     }
     itemDef
@@ -826,6 +844,32 @@
       {
         play mouse_click;
         open serverinfo_popmenu;
+      }
+    }
+    itemDef
+    {
+      name "loadMod"
+      text "@MENU_LOAD_MOD"
+      rect 117 -10 100 20 2 3
+      style 1
+      type 1
+      visible 1
+      textalign 9
+      textscale 0.275
+      textfont 9
+      onFocus
+      {
+        play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+      }
+      leaveFocus
+      {
+        setItemColor self backcolor 0 0 0 0;
+      }
+      action
+      {
+        play mouse_click;
+        uiScript DownloadServerMod;
       }
     }
     itemDef
