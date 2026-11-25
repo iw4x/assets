@@ -267,7 +267,7 @@
         play mouse_click;
         exec xcheckezpatch;
         exec "xblive_privatematch 0";
-        open popup_findgame;
+        open pc_join_unranked;
       }
       execKeyInt 28
       {
