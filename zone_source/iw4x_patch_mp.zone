@@ -1,5 +1,6 @@
 >game,IW4MS
 
+image,mockup_bgglow
 menulist,ui_mp/main.menu
 menulist,ui/pc_options_audio.menu
 menulist,ui/options_graphics_defaults.menu
