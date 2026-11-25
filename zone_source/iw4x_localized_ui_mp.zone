@@ -267,14 +267,9 @@ menu,player_popup_publiclobby
 menu,player_popup_privatematch
 menu,popup_serverpassword
 menu,popup_joinpassword
-material,,animbg_blur_back
-material,,animbg_blur_fogscroll
-material,,animbg_blur_front
-material,,button_highlight_end
+material,,cardicon_headshot
 material,,hud_server_locked
-material,,hud_server_pure
 material,,mod_header
-material,,punkbusterlogo
 material,,server_hardware_header
 material,,voice_on
 menu,pc_join_unranked
