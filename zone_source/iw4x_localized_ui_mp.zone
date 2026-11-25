@@ -268,10 +268,8 @@ menu,player_popup_privatematch
 menu,popup_serverpassword
 menu,popup_joinpassword
 material,,cardicon_headshot
-material,,hud_server_locked
-material,,mod_header
 material,,server_hardware_header
-material,,voice_on
+material,,talkingicon
 menu,pc_join_unranked
 menu,filter_popmenu
 menu,createfavorite_popmenu
