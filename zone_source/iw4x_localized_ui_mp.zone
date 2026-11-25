@@ -275,8 +275,6 @@ material,,voice_on
 menu,pc_join_unranked
 menu,filter_popmenu
 menu,createfavorite_popmenu
-menu,fav_message_popmenu
-menu,del_fav_popmenu
 menu,password_popmenu
 menu,serverinfo_popmenu
 localize,localized_code_post_gfx_mp

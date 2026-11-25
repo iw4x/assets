@@ -481,8 +481,6 @@
   loadMenu { "ui_mp/pc_join_unranked.menu" }
   loadMenu { "ui_mp/filter_popmenu.menu" }
   loadMenu { "ui_mp/createfavorite_popmenu.menu" }
-  loadMenu { "ui_mp/fav_message_popmenu.menu" }
-  loadMenu { "ui_mp/del_fav_popmenu.menu" }
   loadMenu { "ui_mp/password_popmenu.menu" }
   loadMenu { "ui_mp/serverinfo_popmenu.menu" }
 }

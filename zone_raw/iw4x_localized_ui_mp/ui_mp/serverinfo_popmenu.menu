@@ -2,9 +2,11 @@
   menuDef
   {
     name "serverinfo_popmenu"
-    rect -219 -180 438 360 2 2
+    rect -260 -222 520 444 2 2
     style 1
+    backcolor 1 1 1 1
     focuscolor 1 1 1 1
+    background "white"
     popup
     legacySplitScreenScale
     visible 1
@@ -12,7 +14,7 @@
     {
       setLocalVarInt ui_centerPopup 1;
       uiScript ServerStatus;
-      focusFirst;
+      setFocus join_button;
     }
     onClose
     {
@@ -22,12 +24,17 @@
     {
       close self;
     }
+    execKeyInt 171
+    {
+      uiScript ServerStatus;
+    }
     itemDef
     {
       rect -854 -480 1708 960 0 0
       style 1
       decoration
       visible 1
+      textscale 0.55
       backcolor 0 0 0 0.35
       background "white"
     }
@@ -37,15 +44,17 @@
       style 1
       decoration
       visible 1
+      textscale 0.55
       backcolor 1 1 1 1
       background "xpbar_stencilbase"
     }
     itemDef
     {
-      rect 0 0 438 360 0 0
+      rect 0 0 520 444 0 0
       style 1
       decoration
       visible 1
+      textscale 0.55
       backcolor 0.5 0.5 0.5 1
       background "white"
     }
@@ -55,6 +64,7 @@
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 1 1 1 0.75
       background "mw2_popup_bg_fogstencil"
       exp rect x 0 - ((float (milliseconds () % 60000) / 60000) * (854));
@@ -65,16 +75,18 @@
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0.85 0.85 0.85 1
       background "mw2_popup_bg_fogscroll"
       exp rect x 0 - ((float (milliseconds () % 60000) / 60000) * (854));
     }
     itemDef
     {
-      rect 0 0 438 360 0 0
+      rect 0 0 520 444 0 0
       style 3
       decoration
       visible 1
+      textscale 0.55
       background "mockup_popup_bg_stencilfill"
     }
     itemDef
@@ -83,6 +95,7 @@
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 1 1 1 0.75
       background "mw2_popup_bg_fogstencil"
       exp rect x (- 854) + ((float (milliseconds () % 50000) / 50000) * (854));
@@ -93,16 +106,18 @@
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0.85 0.85 0.85 1
       background "mw2_popup_bg_fogscroll"
       exp rect x (- 854) + ((float (milliseconds () % 50000) / 50000) * (854));
     }
     itemDef
     {
-      rect 0 0 438 360 1 1
+      rect 0 0 520 444 1 1
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 1 1 1 0
       background "small_box_lightfx"
     }
@@ -112,75 +127,83 @@
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0 0 0 1
       background "drop_shadow_tl"
     }
     itemDef
     {
-      rect 0 -64 438 64 0 0
+      rect 0 -64 520 64 0 0
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0 0 0 1
       background "drop_shadow_t"
     }
     itemDef
     {
-      rect 438 -64 64 64 0 0
+      rect 520 -64 64 64 0 0
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0 0 0 1
       background "drop_shadow_tr"
     }
     itemDef
     {
-      rect 438 0 64 360 0 0
+      rect 520 0 64 444 0 0
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0 0 0 1
       background "drop_shadow_r"
     }
     itemDef
     {
-      rect 438 360 64 64 0 0
+      rect 520 444 64 64 0 0
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0 0 0 1
       background "drop_shadow_br"
     }
     itemDef
     {
-      rect 0 360 438 64 0 0
+      rect 0 444 520 64 0 0
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0 0 0 1
       background "drop_shadow_b"
     }
     itemDef
     {
-      rect -64 360 64 64 0 0
+      rect -64 444 64 64 0 0
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0 0 0 1
       background "drop_shadow_bl"
     }
     itemDef
     {
-      rect -64 0 64 360 0 0
+      rect -64 0 64 444 0 0
       style 3
       decoration
       visible 1
+      textscale 0.55
       forecolor 0 0 0 1
       background "drop_shadow_l"
     }
     itemDef
     {
-      rect 0 0 438 24 0 0
+      rect 0 0 520 24 0 0
       style 1
       decoration
       visible 1
@@ -189,40 +212,340 @@
       textscale 0.375
       textfont 9
       background "gradient_fadein"
-      exp text "@MENU_SERVER_INFO";
+      exp text (dvarstring ("uiSi_ServerName"));
     }
     itemDef
     {
-      rect 4 28 430 280 0 0
+      text "@MENU_MAXIMUM_PLAYERS"
+      rect 4 24 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 24 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_MaxClients"));
+    }
+    itemDef
+    {
+      text "@EXE_SV_INFO_PASSWORD"
+      rect 4 44 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 44 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_isPrivate"));
+    }
+    itemDef
+    {
+      text "@EXE_SV_INFO_HARDCORE"
+      rect 4 64 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 64 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_Hardcore"));
+    }
+    itemDef
+    {
+      text "@EXE_SV_INFO_KILLCAM"
+      rect 4 84 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 84 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_KillCam"));
+    }
+    itemDef
+    {
+      text "@EXE_SV_INFO_FRIENDLY_FIRE"
+      rect 4 104 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 104 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_ffType"));
+    }
+    itemDef
+    {
+      text "@MENU_AIM_ASSIST"
+      rect 4 124 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 124 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_aimAssist"));
+    }
+    itemDef
+    {
+      text "@MENU_VOICE_CHAT"
+      rect 4 144 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 144 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_voiceChat"));
+    }
+    itemDef
+    {
+      text "@EXE_SV_INFO_MOD"
+      rect 4 164 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 164 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_ModName"));
+    }
+    itemDef
+    {
+      text "@MENU_SECURITY_LEVEL"
+      rect 4 184 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 184 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_SecurityLevel"));
+    }
+    itemDef
+    {
+      text "@EXE_SV_INFO_VERSION"
+      rect 4 204 320 20 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.3
+      textfont 3
+    }
+    itemDef
+    {
+      rect 4 204 320 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx -8
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_Version"));
+    }
+    itemDef
+    {
+      rect 332 28 184 104 0 0
       style 1
       decoration
       visible 1
-      backcolor 1 1 1 0.15
+      backcolor 0 0 0 0.5
+      background "white"
     }
     itemDef
     {
-      name "serverinfo"
-      rect 4 28 430 280 0 0
+      rect 332 28 184 104 0 0
+      style 3
+      decoration
+      visible when (dvarstring ("uiSi_MapName") != "");
+      exp material ("preview_" + dvarstring ("uiSi_MapName"));
+    }
+    itemDef
+    {
+      rect 332 136 184 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx 0
+      textscale 0.3
+      textfont 3
+      exp text (dvarstring ("uiSi_MapNameLoc"));
+    }
+    itemDef
+    {
+      rect 332 156 184 20 0 0
+      decoration
+      visible 1
+      textalign 6
+      textalignx 0
+      textscale 0.3
+      textfont 3
+      forecolor 1 1 1 0.65
+      exp text (dvarstring ("uiSi_GameType"));
+    }
+    itemDef
+    {
+      text "#"
+      rect 4 232 32 16 0 0
+      decoration
+      visible 1
+      textalign 4
+      textalignx 8
+      textscale 0.25
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      text "@EXE_SV_INFO_NAME"
+      rect 40 232 280 16 0 0
+      decoration
+      visible 1
+      textalign 4
+      textscale 0.25
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      text "@EXE_SV_INFO_SCORE"
+      rect 340 232 72 16 0 0
+      decoration
+      visible 1
+      textalign 4
+      textscale 0.25
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      text "@MENU_PING"
+      rect 420 232 72 16 0 0
+      decoration
+      visible 1
+      textalign 4
+      textscale 0.25
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      name "player_list"
+      rect 4 248 512 128 0 0
       style 1
       type 6
       visible 1
       textscale 0.25
-      textstyle 3
-      textfont 1
-      outlinecolor 0 0 0 0.6
-      notselectable
-      elementwidth 120
+      textfont 3
+      backcolor 0 0 0 0.3
+      outlinecolor 1 1 1 0.1
+      elementwidth 512
       elementheight 16
       feeder 13
+      notselectable
       columns 4
-        6 24 4 0
-        34 280 32 0
-        318 50 8 0
-        372 50 8 0
+        8 24 3 0
+        36 300 32 0
+        336 72 6 0
+        416 72 4 0
     }
     itemDef
     {
-      rect 4 316 430 20 0 0
+      name "refresh_button"
+      text "@MENU_REFRESH"
+      group "mw2_popup_button"
+      rect 4 384 512 20 0 0
       style 1
       type 1
       visible 1
@@ -230,26 +553,31 @@
       textalignx -24
       textscale 0.375
       textfont 3
+      disablecolor 0.6 0.55 0.55 1
       background "popup_button_selection_bar"
       onFocus
       {
         play mouse_over;
         setItemColor self backcolor 0 0 0 1;
+        setLocalVarBool ui_popupAButton 1;
       }
       leaveFocus
       {
         setItemColor self backcolor 1 1 1 0;
+        setLocalVarBool ui_popupAButton 0;
       }
       action
       {
         play mouse_click;
         uiScript ServerStatus;
       }
-      exp text "@MENU_REFRESH";
     }
     itemDef
     {
-      rect 4 336 430 20 0 0
+      name "join_button"
+      text "@MENU_JOIN_SERVER"
+      group "mw2_popup_button"
+      rect 4 404 512 20 0 0
       style 1
       type 1
       visible 1
@@ -257,22 +585,57 @@
       textalignx -24
       textscale 0.375
       textfont 3
+      disablecolor 0.6 0.55 0.55 1
       background "popup_button_selection_bar"
       onFocus
       {
         play mouse_over;
         setItemColor self backcolor 0 0 0 1;
+        setLocalVarBool ui_popupAButton 1;
       }
       leaveFocus
       {
         setItemColor self backcolor 1 1 1 0;
+        setLocalVarBool ui_popupAButton 0;
+      }
+      action
+      {
+        play mouse_click;
+        close self;
+        uiScript JoinServer;
+      }
+    }
+    itemDef
+    {
+      name "close_button"
+      text "@MENU_CLOSE"
+      group "mw2_popup_button"
+      rect 4 424 512 20 0 0
+      style 1
+      type 1
+      visible 1
+      textalign 6
+      textalignx -24
+      textscale 0.375
+      textfont 3
+      disablecolor 0.6 0.55 0.55 1
+      background "popup_button_selection_bar"
+      onFocus
+      {
+        play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        setLocalVarBool ui_popupAButton 1;
+      }
+      leaveFocus
+      {
+        setItemColor self backcolor 1 1 1 0;
+        setLocalVarBool ui_popupAButton 0;
       }
       action
       {
         play mouse_click;
         close self;
       }
-      exp text "@MENU_CLOSE";
     }
   }
 }
