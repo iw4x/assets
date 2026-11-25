@@ -3644,6 +3644,15 @@ LANG_ENGLISH        "Your flag was captured by &&1!"
 REFERENCE           MENU_PRESTIGE_RESET_TITLE1
 LANG_ENGLISH        "Do it all again?"
 
+REFERENCE           MENU_UNLOCK_ALL_TITLE
+LANG_ENGLISH        "Unlock all?"
+
+REFERENCE           MENU_UNLOCK_ALL_TEXT
+LANG_ENGLISH        "Raises your rank and prestige to the highest level and completes all challenges."
+
+REFERENCE           MENU_UNLOCK_ALL_WARNING
+LANG_ENGLISH        "Your current progress cannot be recovered."
+
 REFERENCE           MPUI_OVERKILL
 LANG_ENGLISH        "Overkill"
 
@@ -4657,6 +4666,9 @@ LANG_ENGLISH        "[{+frag}] Safe Spawn"
 
 REFERENCE           MPUI_DESC_PRESTIGE
 LANG_ENGLISH        "Continue your advancement."
+
+REFERENCE           MPUI_DESC_UNLOCK_ALL
+LANG_ENGLISH        "Unlock all weapons, perks, titles and emblems."
 
 REFERENCE           MPUI_MISSES
 LANG_ENGLISH        "Misses"
@@ -7375,6 +7387,9 @@ LANG_ENGLISH        "Gain points by stealing the enemy flag and then touching th
 
 REFERENCE           MPUI_PRESTIGE_MODE_CAPS
 LANG_ENGLISH        "PRESTIGE MODE"
+
+REFERENCE           MPUI_UNLOCK_ALL_CAPS
+LANG_ENGLISH        "UNLOCK ALL"
 
 REFERENCE           MP_BOMB_HAS_BEEN_RECOVERED
 LANG_ENGLISH        "The bomb has been recovered."
