@@ -478,4 +478,5 @@
   loadMenu { "ui_mp/page_highlights.menu" }
   loadMenu { "ui_mp/page_scoreboard.menu" }
   loadMenu { "ui_mp/playerdataread.menu" }
+  loadMenu { "ui_mp/pc_join_unranked.menu" }
 }

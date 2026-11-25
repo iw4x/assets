@@ -25,7 +25,7 @@ zonebuilder =
 
 # Zones built with permissive menu parsing.
 #
-permissive_menus =
+permissive_menus = iw4x_localized_ui_mp
 
 # Keep the complete set of language groups in the build graph.
 #
