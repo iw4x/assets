@@ -1047,7 +1047,7 @@ toy_light_ceiling_round (destructibleType)
 
 toy_light_ceiling_fluorescent (destructibleType)
 {
-  println ("Ceiling light fluorescent being destroyedﬂ");
+  println ("Ceiling light fluorescent being destroyed√ü");
   destructible_create (destructibleType, "tag_origin", 150, undefined, 32, "no_melee");
   destructible_splash_damage_scaler (15);
   destructible_fx ("tag_fx", "misc/light_fluorescent_blowout_runner");
@@ -1066,7 +1066,7 @@ toy_light_ceiling_fluorescent (destructibleType)
 
 toy_light_ceiling_fluorescent_spotlight (destructibleType)
 {
-  println ("Ceiling light fluorescent being destroyedﬂ");
+  println ("Ceiling light fluorescent being destroyed√ü");
   destructible_create (destructibleType, "tag_origin", 150, undefined, 32, "no_melee");
   destructible_splash_damage_scaler (15);
   destructible_sound ("fluorescent_light_bulb");
@@ -1084,7 +1084,7 @@ toy_light_ceiling_fluorescent_spotlight (destructibleType)
 
 toy_light_ceiling_fluorescent_single (destructibleType)
 {
-  println ("Ceiling light fluorescent single being destroyedﬂ");
+  println ("Ceiling light fluorescent single being destroyed√ü");
   destructible_create (destructibleType, "tag_origin", 150, undefined, 32, "no_melee");
   destructible_splash_damage_scaler (15);
   destructible_fx ("tag_fx", "misc/light_fluorescent_single_blowout_runner");
@@ -1106,7 +1106,7 @@ toy_light_ceiling_fluorescent_single (destructibleType)
 
 toy_light_ceiling_fluorescent_single_spotlight (destructibleType)
 {
-  println ("Ceiling light fluorescent single being destroyedﬂ");
+  println ("Ceiling light fluorescent single being destroyed√ü");
   destructible_create (destructibleType, "tag_origin", 150, undefined, 32, "no_melee");
   destructible_splash_damage_scaler (15);
   destructible_lights_out (16);

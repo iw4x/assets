@@ -14,6 +14,14 @@
 #
 *.sh text eol=lf
 
+# IW4 reads these as Windows-1252 (the accents in the playlist names, for
+# example), so that's what they have to be in the working tree. In the
+# repository we keep them as UTF-8, which is what GitHub expects when it
+# shows them.
+#
+*.info text working-tree-encoding=CP1252
+*.gsc text working-tree-encoding=CP1252
+
 # Use `binary` to make sure certain files are never auto-detected as text.
 #
 *.str binary

@@ -55,7 +55,7 @@ rule scr_game_Allowkillcam 1
 
 gametype tdm
 name english "Team Deathmatch"
-name french "Match à mort par équipe"
+name french "Match Ã  mort par Ã©quipe"
 name italian "Deathmatch a squadre"
 name german "Team-Deathmatch"
 name spanish "Duelo por equipos"
@@ -694,15 +694,15 @@ rule scr_airdrop_mega_nuke 0
 
 playlist 1
 name english "Team Deathmatch"
-name french "Match à mort par équipe"
+name french "Match Ã  mort par Ã©quipe"
 name italian "Deathmatch a squadre"
 name german "Team-Deathmatch"
 name spanish "Duelo por equipos"
 description english "Straight up Team Deathmatch.  Use teamwork to kill enemy players and reach the score limit.\n\n__________\nPlayers:8-12."
-description french "Un Match à mort par équipe classique. Progressez avec vos coéquipiers pour exterminer vos ennemis et atteindre la limite de score.\n\n__________\nJoueurs : 8-12"
+description french "Un Match Ã  mort par Ã©quipe classique. Progressez avec vos coÃ©quipiers pour exterminer vos ennemis et atteindre la limite de score.\n\n__________\nJoueurs : 8-12"
 description italian "Deathmatch a squadre, nudo e crudo. Coordina il lavoro di squadra per eliminare i giocatori nemici e realizzare il punteggio stabilito.\n\n__________\nGiocatori: 8-12"
 description german "Ganz normales Team-Deathmatch. Schalten Sie mit Teamwork gegnerische Spieler aus und erreichen Sie das Punktlimit.\n\n__________\nSpieler: 8-12"
-description spanish "Duelo por equipos clásico. Colabora con tus compañeros para acabar con los enemigos y alcanza el límite de puntos.\n\n__________\nJugadores: 8-12"
+description spanish "Duelo por equipos clÃ¡sico. Colabora con tus compaÃ±eros para acabar con los enemigos y alcanza el lÃ­mite de puntos.\n\n__________\nJugadores: 8-12"
 
 rule party_minplayers 4
 rule party_maxplayers 12
@@ -742,15 +742,15 @@ mp_firingrange,tdm,4
 
 playlist 2
 name english "Free-for-all"
-name french "Mêlée générale"
+name french "MÃªlÃ©e gÃ©nÃ©rale"
 name italian "Tutti contro tutti"
-name german "Frei für alle"
+name german "Frei fÃ¼r alle"
 name spanish "Duelo a muerte"
 description english "Straight up Deathmatch.  Every man for himself.  Kill everyone.\n\n__________\nPlayers:4-8"
-description french "Match à mort classique. Une règle : chacun pour soi. N'épargnez personne.\n\n__________\nJoueurs : 4-8"
-description italian "Deathmatch, nudo e crudo. Ognuno per sé. Uccidi tutti.\n\n__________\nGiocatori: 4-8"
-description german "Ganz normales Deathmatch. Jeder kämpft hier für sich allein und gegen jeden.\n\n__________\nSpieler: 4-8"
-description spanish "Duelo clásico. Sálvese quien pueda. Mata a todo el mundo.\n\n__________\nJugadores: 4-8"
+description french "Match Ã  mort classique. Une rÃ¨gle : chacun pour soi. N'Ã©pargnez personne.\n\n__________\nJoueurs : 4-8"
+description italian "Deathmatch, nudo e crudo. Ognuno per sÃ©. Uccidi tutti.\n\n__________\nGiocatori: 4-8"
+description german "Ganz normales Deathmatch. Jeder kÃ¤mpft hier fÃ¼r sich allein und gegen jeden.\n\n__________\nSpieler: 4-8"
+description spanish "Duelo clÃ¡sico. SÃ¡lvese quien pueda. Mata a todo el mundo.\n\n__________\nJugadores: 4-8"
 
 rule party_minplayers 2
 rule party_maxplayers 8
@@ -796,10 +796,10 @@ name italian "Dominio"
 name german "Herrschaft"
 name spanish "Dominio"
 description english "3 flags in the level must be captured.  Your team gets points for having control of a flag.  The more flags your team holds, the more points you gain.\n__________\nPlayers:8-12"
-description french "3 drapeaux doivent être capturés dans le niveau. Votre équipe gagne des points lorsqu'elle contrôle un drapeau. Plus votre équipe contrôle de drapeaux, plus vous gagnez de points.\n__________\nJoueurs : 8-12"
-description italian "Lo scopo è prendere possesso delle 3 bandiere presenti nel livello. La tua squadra ottiene un punto per ogni bandiera conquistata. Più saranno le bandiere possedute dalla squadra e più punti otterrete.\n__________\nGiocatori: 8-12"
-description german "3 Flaggen im Level müssen erobert werden. Ihr Team punktet für die Kontrolle einer Flagge. Je mehr Flaggen Ihr Team hält, desto mehr Punkte bekommt es.\n__________\nSpieler: 8-12"
-description spanish "Hay que tomar 3 banderas en el nivel. Tu equipo recibirá puntos cada vez que controle una bandera. Cuantas más banderas controléis, más puntos obtendréis.\n__________\nJugadores: 8-12"
+description french "3 drapeaux doivent Ãªtre capturÃ©s dans le niveau. Votre Ã©quipe gagne des points lorsqu'elle contrÃ´le un drapeau. Plus votre Ã©quipe contrÃ´le de drapeaux, plus vous gagnez de points.\n__________\nJoueurs : 8-12"
+description italian "Lo scopo Ã¨ prendere possesso delle 3 bandiere presenti nel livello. La tua squadra ottiene un punto per ogni bandiera conquistata. PiÃ¹ saranno le bandiere possedute dalla squadra e piÃ¹ punti otterrete.\n__________\nGiocatori: 8-12"
+description german "3 Flaggen im Level mÃ¼ssen erobert werden. Ihr Team punktet fÃ¼r die Kontrolle einer Flagge. Je mehr Flaggen Ihr Team hÃ¤lt, desto mehr Punkte bekommt es.\n__________\nSpieler: 8-12"
+description spanish "Hay que tomar 3 banderas en el nivel. Tu equipo recibirÃ¡ puntos cada vez que controle una bandera. Cuantas mÃ¡s banderas controlÃ©is, mÃ¡s puntos obtendrÃ©is.\n__________\nJugadores: 8-12"
 
 rule party_minplayers 4
 rule party_maxplayers 12
@@ -838,14 +838,14 @@ mp_firingrange,dom,1
 
 playlist 4
 name english "Demolition"
-name french "Démolition"
+name french "DÃ©molition"
 name italian "Demolizione"
 name german "Sprengkommando"
-name spanish "Demolición"
+name spanish "DemoliciÃ³n"
 description english "Attackers must destroy the 2 bomb sites within the time limit.\n\n__________\nPlayers:8-12\nRespawning is ON"
-description french "Les assaillants doivent détruire les 2 sites où se trouvent les bombes dans le temps imparti.\n\n__________\nJoueurs : 8-12\n La réapparition est activée."
+description french "Les assaillants doivent dÃ©truire les 2 sites oÃ¹ se trouvent les bombes dans le temps imparti.\n\n__________\nJoueurs : 8-12\n La rÃ©apparition est activÃ©e."
 description italian "Gli attaccanti devono distruggere le 2 bombe entro il limite di tempo.\n\n__________\nGiocatori: 8-12\nRientri attivi"
-description german "Die Angreifer müssen die beiden Bombenplätze innerhalb des Zeitlimits zerstören.\n\n__________\nSpieler: 8-12\nWiedereinstieg ist aktiviert."
+description german "Die Angreifer mÃ¼ssen die beiden BombenplÃ¤tze innerhalb des Zeitlimits zerstÃ¶ren.\n\n__________\nSpieler: 8-12\nWiedereinstieg ist aktiviert."
 description spanish "Los atacantes deben destruir 2 zonas de bombas antes de que acabe el tiempo.\n\n__________\nJugadores: 8-12\nSe permiten las reapariciones"
 
 rule party_minplayers 4
@@ -889,10 +889,10 @@ name italian "Sabotaggio"
 name german "Sabotage"
 name spanish "Sabotaje"
 description english "Grab the neutral bomb and plant it on the enemy's bomb site.  First to detonate wins!\n\n__________\nPlayers:8-12"
-description french "Récupérez la bombe neutre et placez-la sur le site ennemi. Le premier à faire exploser la bombe gagne !\n\n__________\nJoueurs : 8-12"
+description french "RÃ©cupÃ©rez la bombe neutre et placez-la sur le site ennemi. Le premier Ã  faire exploser la bombe gagne !\n\n__________\nJoueurs : 8-12"
 description italian "Prendi la bomba neutrale e piazzala sulla postazione bomba nemica. Il primo a farla detonare vince!\n\n__________\nGiocatori: 8-12"
-description german "Schnappen Sie sich die neutrale Bombe und platzieren Sie sie auf dem feindlichen Bombenplatz. Das Team, das die Bombe zuerst explodieren lässt, gewinnt.\n\n__________\nSpieler: 8-12"
-description spanish "Coloca la bomba neutral en la zona enemiga. ¡Gana quien detone primero!\n\n__________\nJugadores: 8-12"
+description german "Schnappen Sie sich die neutrale Bombe und platzieren Sie sie auf dem feindlichen Bombenplatz. Das Team, das die Bombe zuerst explodieren lÃ¤sst, gewinnt.\n\n__________\nSpieler: 8-12"
+description spanish "Coloca la bomba neutral en la zona enemiga. Â¡Gana quien detone primero!\n\n__________\nJugadores: 8-12"
 
 rule party_minplayers 4
 rule party_maxplayers 12
@@ -931,14 +931,14 @@ mp_firingrange,sab,1
 
 playlist 6
 name english "Headquarters Pro"
-name french "Quartier général Pro"
+name french "Quartier gÃ©nÃ©ral Pro"
 name italian "QG Pro"
 name german "Hauptquartier Pro"
 name spanish "Cuarteles (Pro)"
 description english "A target HQ is marked and activates in 30 seconds.  Capture it and defend it.  You gain points the longer you hold it.\n__________\nPlayers:8-12"
-description french "Capturez et défendez le QG cible indiqué et activé dans les 30 secondes. Plus vous le tenez, plus vous marquez de points.\n__________\nJoueurs :8-12"
-description italian "Un QG bersaglio viene indicato e attivato in 30 secondi. Catturalo e difendilo. Più a lungo lo difendi, più punti ottieni.\n__________\nGiocatori: 8-12"
-description german "Ein Hauptquartier wird als Ziel markiert und nach 30 Sekunden aktiviert. Erobern und halten Sie es. Je länger sie es halten, desto mehr Punkte bekommen Sie.\n__________\nSpieler: 8-12"
+description french "Capturez et dÃ©fendez le QG cible indiquÃ© et activÃ© dans les 30 secondes. Plus vous le tenez, plus vous marquez de points.\n__________\nJoueurs :8-12"
+description italian "Un QG bersaglio viene indicato e attivato in 30 secondi. Catturalo e difendilo. PiÃ¹ a lungo lo difendi, piÃ¹ punti ottieni.\n__________\nGiocatori: 8-12"
+description german "Ein Hauptquartier wird als Ziel markiert und nach 30 Sekunden aktiviert. Erobern und halten Sie es. Je lÃ¤nger sie es halten, desto mehr Punkte bekommen Sie.\n__________\nSpieler: 8-12"
 description spanish "Cuarteles marcados y activados en 30 seg. Tomar y defender. Retenlos.\n__________\nJugadores: 8-12"
 
 rule party_minplayers 8
@@ -980,12 +980,12 @@ playlist 7
 name english "Search and Destroy"
 name french "Recherche et destruction"
 name italian "Cerca e distruggi"
-name german "Suchen und Zerstören"
+name german "Suchen und ZerstÃ¶ren"
 name spanish "Buscar y destruir"
 description english "No respawning, defend and destroy the objective.\n\n__________\nPlayers:8-12\nRespawning is OFF"
-description french "Pas de réapparition. Cherchez et détruisez l'objectif.\n\n__________\nJoueurs : 8-12\nLa réapparition est DÉSACTIVÉE."
+description french "Pas de rÃ©apparition. Cherchez et dÃ©truisez l'objectif.\n\n__________\nJoueurs : 8-12\nLa rÃ©apparition est DÃ‰SACTIVÃ‰E."
 description italian "Niente rientri, difendi e distruggi l'obiettivo.\n\n__________\nGiocatori: 8-12\nRientri disattivi"
-description german "Kein Wiedereinstieg; verteidigen oder zerstören Sie das Ziel.\n\n__________\nSpieler: 8-12\nWiedereinstieg ist deaktiviert."
+description german "Kein Wiedereinstieg; verteidigen oder zerstÃ¶ren Sie das Ziel.\n\n__________\nSpieler: 8-12\nWiedereinstieg ist deaktiviert."
 description spanish "Defiende o destruye el objetivo sin reapariciones.\n\n__________\nJugadores: 8-12\nNo se permiten las reapariciones"
 
 rule party_minplayers 4
@@ -1025,15 +1025,15 @@ mp_firingrange,sd,1
 
 playlist 8
 name english "Hardcore Team Deathmatch"
-name french "Match à mort par équipe Hardcore."
+name french "Match Ã  mort par Ã©quipe Hardcore."
 name italian "Deathmatch a squadre - veterano"
 name german "Hardcore-Team-Deathmatch"
 name spanish "Duelo por equipos extremo"
 description english "Team Deathmatch with:\n\n\n__________\nPlayers:8-12\nLimited HUD\nExtra bullet damage\nFriendly Fire is ON"
-description french "Match à mort en équipe.\n\n\n__________\nJoueurs : 8-12\nATH limité.\nDégâts supplémentaires des balles.\nTir allié activé."
+description french "Match Ã  mort en Ã©quipe.\n\n\n__________\nJoueurs : 8-12\nATH limitÃ©.\nDÃ©gÃ¢ts supplÃ©mentaires des balles.\nTir alliÃ© activÃ©."
 description italian "Deathmatch a squadre con:\n\n\n__________\nGiocatori: 8-12\nInterfaccia ridotta\nDanno proiettili aumentato\nFuoco amico ATTIVO"
-description german "Team-Deathmatch mit:\n\n\n__________\nSpieler: 8-12\nEingeschränktes HUD\nErhöhter Patronenschaden\nTeambeschuss ist aktiviert."
-description spanish "Duelo por equipos con:\n\n\n__________\nJugadores: 8-12\nHUD limitado\nBalas más dañinas\nFuego amigo activado"
+description german "Team-Deathmatch mit:\n\n\n__________\nSpieler: 8-12\nEingeschrÃ¤nktes HUD\nErhÃ¶hter Patronenschaden\nTeambeschuss ist aktiviert."
+description spanish "Duelo por equipos con:\n\n\n__________\nJugadores: 8-12\nHUD limitado\nBalas mÃ¡s daÃ±inas\nFuego amigo activado"
 
 rule party_minplayers 4
 rule party_maxplayers 12
@@ -1078,10 +1078,10 @@ name italian "Cattura la bandiera"
 name german "Capture the Flag"
 name spanish "Tomar la bandera"
 description english "Bring the enemy flag back to your team's base while your flag is there to score points.\n\n__________\nPlayers:8-12"
-description french "Apportez le drapeau ennemi à votre base alors que le vôtre s'y trouve aussi pour marquer des points.\n__________\nJoueurs : 8-12"
-description italian "Porta alla tua base la bandiera nemica mentre la tua bandiera si trova lì per ottenere punti.\n\n__________\nGiocatori: 8-12"
-description german "Bringen Sie die feindliche Flagge in Ihre Basis zum Punkten, während die eigene Flagge dort ist.\n\n__________\nSpieler: 8-12"
-description spanish "Lleva la bandera enemiga a la base de tu equipo mientras conserváis la vuestra para ganar puntos.\n\n__________\nJugadores: 8-12"
+description french "Apportez le drapeau ennemi Ã  votre base alors que le vÃ´tre s'y trouve aussi pour marquer des points.\n__________\nJoueurs : 8-12"
+description italian "Porta alla tua base la bandiera nemica mentre la tua bandiera si trova lÃ¬ per ottenere punti.\n\n__________\nGiocatori: 8-12"
+description german "Bringen Sie die feindliche Flagge in Ihre Basis zum Punkten, wÃ¤hrend die eigene Flagge dort ist.\n\n__________\nSpieler: 8-12"
+description spanish "Lleva la bandera enemiga a la base de tu equipo mientras conservÃ¡is la vuestra para ganar puntos.\n\n__________\nJugadores: 8-12"
 
 rule party_minplayers 4
 rule party_maxplayers 12
