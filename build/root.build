@@ -32,6 +32,16 @@ ff{*}: extension = ff
 #
 ff{*}: install = false
 
+# Some zones also come with an iwd, which is the archive that IW4 reads
+# an image's pixels from when the fastfile only describes the image. The
+# Linker writes it next to the fastfile and the same reasoning applies:
+# its place in the game directory is spelled out where the zone is.
+#
+define iwd: file
+iwd{*}: extension = iwd
+
+iwd{*}: install = false
+
 # The bots' heatmaps are not built at all. The client reads them as plain
 # files, so they are installed as they are checked in. They get a type of
 # their own for the same reason as ff{}: like a fastfile, a heatmap has a

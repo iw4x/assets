@@ -27,6 +27,16 @@ zonebuilder =
 #
 permissive_menus =
 
+# Zones that come with an iwd.
+#
+# The Linker writes an iwd for every >iwd line in the zone definition and
+# names it after that line, not after the zone. We have no way to find out
+# about these from here, so the convention is one >iwd line per zone that
+# names the zone itself, which lets us declare the iwd as <zone>.iwd next
+# to the fastfile.
+#
+iwds = iw4x_code_post_gfx_mp iw4x_patch_mp
+
 # Keep the complete set of language groups in the build graph.
 #
 # It may be tempting to use config.assets.languages here and simply omit
@@ -110,12 +120,22 @@ for g: $languages patch dlc zonebuilder
     # disagree. Depending on the search trees keeps the rule simple and,
     # more importantly, keeps the failure mode on the safe side.
     #
-    $g/ff{$n}: $src_root/zone_source/zone{$n}              \
-               $src_root/zone_raw/$n/file{** -buildfile}   \
-               $src_root/raw/file{** -buildfile}           \
-               $src_root/lang/$g/file{** -buildfile}       \
-               $src_root/source_data/file{** -buildfile}   \
-               fsdir{$g/}
+    # The same run also writes the zone's iwd, if it has one, and so we
+    # declare the two as an ad hoc group with the fastfile as the primary
+    # member. Listing the fastfile above is then enough for the iwd to be
+    # updated, installed, and cleaned along with it.
+    #
+    t = $g/ff{$n}
+
+    if $find($iwds, $n)
+      t += $g/iwd{$n}
+
+    <$t>: $src_root/zone_source/zone{$n}              \
+          $src_root/zone_raw/$n/file{** -buildfile}   \
+          $src_root/raw/file{** -buildfile}           \
+          $src_root/lang/$g/file{** -buildfile}       \
+          $src_root/source_data/file{** -buildfile}   \
+          fsdir{$g/}
     {
       # Save the loop values on the target.
       #
@@ -123,7 +143,7 @@ for g: $languages patch dlc zonebuilder
       # the recipe is evaluated later, after these loops have run.
       # Referring to the loop variables from there would give us their
       # later values. Target variables capture the values that belong to
-      # this particular ff{} target.
+      # this particular zone.
       #
       group     = $g
       zone_name = $n
@@ -131,11 +151,11 @@ for g: $languages patch dlc zonebuilder
       menu_permissive = ($config.assets.menu_permissive || $find($permissive_menus, $n))
     }
     {{
-      out = $directory($path($>))
+      out = $directory($path($>[0]))
 
-      # Start with the arguments common to every invocation. $> is the
+      # Start with the arguments common to every invocation. $>[0] is the
       # output fastfile, so its directory is where we ask the Linker to
-      # write the result.
+      # write the result (the iwd, if any, lands in the same place).
       #
       args = $linker_path --no-color --base-folder $src_root --output-folder $out
 
@@ -206,7 +226,11 @@ for g: $languages patch dlc zonebuilder
       # In particular, an unreadable fastfile never produces this line,
       # so a failed parse cannot accidentally pass the check.
       #
-      $unlinker_path --game IW4MS --no-color --list $path($>) | \
+      # Note that $> is the whole group here, so we pick the fastfile
+      # out of it with $>[0]. The iwd is a plain zip archive that the
+      # Unlinker has nothing to say about.
+      #
+      $unlinker_path --game IW4MS --no-color --list $path($>[0]) | \
         grep "Zone '$zone_name' " >-
     }}
 
@@ -227,5 +251,13 @@ for g: $languages patch dlc zonebuilder
       $unlinker_path --no-color --game IW4MS --convert-to IW4 \
         --output-folder $directory($path($>)) $path($<[0]) >-
     }}
+
+    # The iwd needs no conversion since an image file is the same for x86
+    # and x64. We install it into main/iw4x/x86/, which is where the x86
+    # client reads IW4x's loose files and where the x64 client copies them
+    # from into its basegame.
+    #
+    if $find($iwds, $n)
+      $g/iwd{$n}: install = root/main/iw4x/x86/
   }
 }
