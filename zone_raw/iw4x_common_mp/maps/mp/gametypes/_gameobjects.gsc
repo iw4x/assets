@@ -1064,11 +1064,21 @@ proxTriggerThink ()
         self.claimPlayer = player;
 
         relativeTeam = self getRelativeTeam (player.pers["team"]);
-        // @@ Once a team time replaces useTime, nothing restores
-        // the base one.
+
+        // A team time replaces useTime, so we save the base time the first
+        // time that happens and restore it for a team without a team time.
+        // The stock game types (ctf, oneflag) set both team times, but a
+        // mod's game type might only set one.
         //
         if (isDefined (self.teamUseTimes[relativeTeam]))
+        {
+          if (!isDefined (self.baseUseTime))
+            self.baseUseTime = self.useTime;
+
           self.useTime = self.teamUseTimes[relativeTeam];
+        }
+        else if (isDefined (self.baseUseTime))
+          self.useTime = self.baseUseTime;
 
         if (self.useTime && isDefined (self.onBeginUse))
           self [[self.onBeginUse]] (self.claimPlayer);
@@ -1720,6 +1730,11 @@ getOwnerTeam ()
 setUseTime (time)
 {
   self.useTime = int (time * 1000);
+
+  // This is the new base time, which a team time saves again the next
+  // time it replaces it (see proxTriggerThink()).
+  //
+  self.baseUseTime = undefined;
 }
 
 setUseText (text)
