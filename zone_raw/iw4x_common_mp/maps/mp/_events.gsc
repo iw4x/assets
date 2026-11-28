@@ -227,11 +227,11 @@ killedPlayer (killId, victim, weapon, meansOfDeath)
 
   self.killedPlayers[victimGuid]++;
 
-  // @@ Nothing raises greatestUniquePlayerKills from 0, so we set the
-  // killedsameplayer stat on every kill.
-  //
   if (self.killedPlayers[victimGuid] > self.greatestUniquePlayerKills)
-    self setPlayerStat ("killedsameplayer", self.killedPlayers[victimGuid]);
+  {
+    self.greatestUniquePlayerKills = self.killedPlayers[victimGuid];
+    self setPlayerStat ("killedsameplayer", self.greatestUniquePlayerKills);
+  }
 
   self.killedPlayersCurrent[victimGuid]++;
   victim.killedBy[myGuid]++;
