@@ -88,6 +88,7 @@ material,,popup_button_selected_bar_bling
 material,,popup_button_selection_bar_bling
 menu,popup_primary_attachments_bling
 menu,popup_secondary_attachments_bling
+material,,ui_camoskin_woodland
 menu,popup_cac_primary_camo
 menu,popup_cac_extra
 menu,popup_cac_equipment
