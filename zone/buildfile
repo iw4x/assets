@@ -257,7 +257,25 @@ for g: $languages patch dlc zonebuilder
     # client reads IW4x's loose files and where the x64 client copies them
     # from into its basegame.
     #
+    # Note that we cannot simply give the iwd an install location where
+    # the Linker writes it: build2 installs the members of an ad hoc group
+    # only if the primary member is installed, and our IW4MS fastfile is
+    # not. So we copy the iwd next to the x86 fastfile and install the
+    # copy, which also keeps everything that we install under x86/.
+    #
     if $find($iwds, $n)
-      $g/iwd{$n}: install = root/main/iw4x/x86/
+    {
+      ./: x86/$g/iwd{$n}: include = $enabled
+
+      x86/$g/iwd{$n}: $g/iwd{$n} fsdir{x86/$g/}
+      {
+        install = root/main/iw4x/x86/
+      }
+      {{
+        diag cp ($<[0]) -> ($>)
+
+        cp $path($<[0]) $path($>)
+      }}
+    }
   }
 }
