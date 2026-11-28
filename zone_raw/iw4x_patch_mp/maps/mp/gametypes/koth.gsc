@@ -812,8 +812,6 @@ setUpNearbySpawns ()
 // one before. With both teams alive, pick the radio most even between the
 // centers of the teams, the player nearest their teammates.
 //
-// @@ The center of the axis is their first player.
-//
 PickRadioToSpawn ()
 {
   validAllies = [];
@@ -882,7 +880,7 @@ PickRadioToSpawn ()
     if (player.dist < bestPlayer.dist)
       bestPlayer = player;
   }
-  avgpos["axis"] = validAxis[0].origin;
+  avgpos["axis"] = bestPlayer.origin;
 
   bestradio = undefined;
   lowestcost = undefined;
