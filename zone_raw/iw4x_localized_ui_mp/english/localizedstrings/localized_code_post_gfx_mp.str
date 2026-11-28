@@ -2670,7 +2670,7 @@ REFERENCE           KEY_JOY27
 LANG_ENGLISH        "Joystick 27"
 
 REFERENCE           CHALLENGE_BLANK_3
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           MPUI_WHITEHOUSE_CAPS
 LANG_ENGLISH        "WHITEHOUSE"
@@ -7551,7 +7551,7 @@ REFERENCE           MP_CTF_OBJ_TEXT
 LANG_ENGLISH        "Gain points by stealing the enemy flag and then touching your flag at your base. First team with &&1 captures wins."
 
 REFERENCE           CHALLENGE_BLANK_6
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           MENU_OPTIONS_CAPS
 LANG_ENGLISH        "OPTIONS"
@@ -8532,7 +8532,7 @@ REFERENCE           MPUI_RULES_OLDSCHOOL
 LANG_ENGLISH        "Old School Mode:"
 
 REFERENCE           CHALLENGE_BLANK_10
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           WEAPON_FAMAS_THERMAL
 LANG_ENGLISH        "FAMAS Thermal Sight"
@@ -11244,7 +11244,7 @@ REFERENCE           MPUI_DERAIL
 LANG_ENGLISH        "Derail"
 
 REFERENCE           CHALLENGE_BLANK_7
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           MPUI_BROADCAST
 LANG_ENGLISH        "Broadcast"
@@ -12822,7 +12822,7 @@ REFERENCE           MP_PINCER
 LANG_ENGLISH        "Pincer"
 
 REFERENCE           CHALLENGE_BLANK_9
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           WEAPON_MASADA_BLING
 LANG_ENGLISH        "ACR Bling"
@@ -17142,10 +17142,10 @@ REFERENCE           WEAPON_KRISS_ROF
 LANG_ENGLISH        "Vector Rapid Fire"
 
 REFERENCE           CHALLENGE_BLANK_1
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           CHALLENGE_BLANK_2
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           SPLASHES_C4DEATH_DESC
 LANG_ENGLISH        "Pull out C4 before you die."
@@ -17154,16 +17154,16 @@ REFERENCE           PLAYERCARDS_TITLE_HEARTBREAKER
 LANG_ENGLISH        "Heartbreaker"
 
 REFERENCE           CHALLENGE_BLANK_4
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           CHALLENGE_GET_75_MULTIKILLS_WITH
 LANG_ENGLISH        "Get 75 Multi-Kills with this weapon."
 
 REFERENCE           CHALLENGE_BLANK_5
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           CHALLENGE_BLANK_8
-LANG_ENGLISH        " "
+LANG_ENGLISH        ""
 
 REFERENCE           WEAPON_BERETTA393_FMJ
 LANG_ENGLISH        "M93 Raffica FMJ"
