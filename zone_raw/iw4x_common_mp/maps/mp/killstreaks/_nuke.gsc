@@ -113,16 +113,26 @@ doNuke (allowCancel)
 
   // Tick every second until it goes off.
   //
-  // @@ A cancelled nuke leaves its clock entity behind.
+  // Note that a cancelled nuke ends this function mid-loop (see the endon
+  // above), so the clock has to clean up after itself.
   //
   clockObject = spawn ("script_origin", (0, 0, 0));
   clockObject hide ();
+  clockObject thread deleteOnNukeCancel ();
 
   while (!isDefined (level.nukeDetonated))
   {
     clockObject playSound ("ui_mp_nukebomb_timer");
     wait (1.0);
   }
+}
+
+// Delete this entity once the nuke is cancelled.
+//
+deleteOnNukeCancel ()
+{
+  level waittill ("nuke_cancelled");
+  self delete ();
 }
 
 // Cancel the nuke if the caller dies or leaves before it goes off.
