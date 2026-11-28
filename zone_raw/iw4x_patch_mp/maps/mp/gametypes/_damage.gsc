@@ -1054,10 +1054,7 @@ Callback_PlayerDamage_internal (eInflictor, eAttacker, victim, iDamage, iDFlags,
     if (attackerIsHittingTeammate && level.friendlyfire == 0)
       return;
 
-    // @@ The && binds tighter than ||, so the teammate check only applies
-    // to explosive bullets.
-    //
-    if (sMeansOfDeath == "MOD_PISTOL_BULLET" || sMeansOfDeath == "MOD_RIFLE_BULLET" || sMeansOfDeath == "MOD_EXPLOSIVE_BULLET" && !attackerIsHittingTeammate)
+    if ((sMeansOfDeath == "MOD_PISTOL_BULLET" || sMeansOfDeath == "MOD_RIFLE_BULLET" || sMeansOfDeath == "MOD_EXPLOSIVE_BULLET") && !attackerIsHittingTeammate)
     {
       if (isPlayer (eAttacker))
       {
