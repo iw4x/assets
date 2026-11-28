@@ -7397,6 +7397,9 @@ LANG_ENGLISH        "The bomb has been recovered."
 REFERENCE           MENU_FULLSCREEN
 LANG_ENGLISH        "Full Screen"
 
+REFERENCE           MPUI_DESC_FULLSCREEN
+LANG_ENGLISH        "Make the game fill your screen.  Choose No to play in a window the size of your Resolution."
+
 REFERENCE           MPUI_ARENA
 LANG_ENGLISH        "Arena"
 
@@ -12752,6 +12755,9 @@ LANG_ENGLISH        "Stinger Sonic Boom"
 REFERENCE           MENU_ADVANCED_VIDEO
 LANG_ENGLISH        "Advanced Video"
 
+REFERENCE           MPUI_DESC_ADVANCED_VIDEO
+LANG_ENGLISH        "Adjust Anti-aliasing, Shadows, Texture Quality, and other graphics settings."
+
 REFERENCE           MENU_REFRESH_LIST
 LANG_ENGLISH        "Refresh List"
 
@@ -13054,6 +13060,9 @@ LANG_ENGLISH        "Carnival"
 
 REFERENCE           MENU_DISPLAY_MODE
 LANG_ENGLISH        "Display Mode"
+
+REFERENCE           MPUI_DESC_DISPLAY_MODE
+LANG_ENGLISH        "Choose whether the game fills your screen or plays in a window the size of your Resolution."
 
 REFERENCE           WEAPON_KRISS_THERMAL
 LANG_ENGLISH        "Vector Thermal Sight"
@@ -18178,6 +18187,9 @@ LANG_ENGLISH        "Set Recommended"
 
 REFERENCE           MENU_VIDEO_MODE
 LANG_ENGLISH        "Resolution"
+
+REFERENCE           MPUI_DESC_VIDEO_MODE
+LANG_ENGLISH        "Choose how many pixels the game draws, which is also its size when windowed.  Higher resolutions look sharper but lower performance."
 
 REFERENCE           MENU_SCORE_TIED_WITH
 LANG_ENGLISH        "Tied with &&1 of &&2 points."
