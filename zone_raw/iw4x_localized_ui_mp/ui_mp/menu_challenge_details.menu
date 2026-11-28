@@ -3254,7 +3254,7 @@
       textalign 4
       textscale 0.375
       textfont 3
-      exp text locstring ("@" + tablelookup ("mp/allChallengesTable.csv", 0, localvarstring ("ui_selected_ref"), 1)) + locstring ("@" + tablelookup ("mp/allChallengesTable.csv", 0, localvarstring ("ui_selected_ref"), 3) + "_" + int (max (getplayerdata ("challengeState", localvarstring ("ui_selected_ref")), 1)) - 1);
+      exp text locstring ("@" + tablelookup ("mp/allChallengesTable.csv", 0, localvarstring ("ui_selected_ref"), 1)) + locstring ("@" + tablelookup ("mp/allChallengesTable.csv", 0, localvarstring ("ui_selected_ref"), 3) + "_" + (int (max (getplayerdata ("challengeState", localvarstring ("ui_selected_ref")), 1)) - 1));
     }
     itemDef
     {
