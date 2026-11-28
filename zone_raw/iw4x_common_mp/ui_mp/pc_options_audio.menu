@@ -587,7 +587,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
       }
       leaveFocus
       {
@@ -613,7 +614,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
       }
       leaveFocus
       {
@@ -638,7 +640,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
       }
       leaveFocus
       {
@@ -702,7 +705,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
       }
       leaveFocus
       {

@@ -603,7 +603,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         setLocalVarBool ui_hint_display 1;
         setLocalVarString ui_hint_text "@MPUI_DESC_VIDEO_MODE";
       }
@@ -670,7 +671,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         setLocalVarBool ui_hint_display 1;
         setLocalVarString ui_hint_text "@MPUI_DESC_FULLSCREEN";
       }
@@ -715,7 +717,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         setLocalVarBool ui_hint_display 1;
         setLocalVarString ui_hint_text "@MPUI_DESC_DISPLAY_MODE";
       }

@@ -123,7 +123,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -161,7 +162,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -199,7 +201,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -237,7 +240,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -275,7 +279,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -313,7 +318,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -351,7 +357,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -389,7 +396,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -427,7 +435,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -465,7 +474,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -503,7 +513,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -541,7 +552,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -579,7 +591,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
@@ -627,7 +640,8 @@
       background "menu_setting_selection_bar"
       onFocus
       {
-        setItemColor self backcolor 0 0 0 1 play mouse_over;
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
         show keyBindStatus;
       }
       leaveFocus
