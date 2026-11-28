@@ -961,15 +961,12 @@ getEarliestClaimPlayer ()
 
   if (self.touchList[team].size > 0)
   {
-    // @@ The touchList keys are guids, so isReallyAlive() gets a string
-    // here. Should it test touchdata.player?
-    //
     earliestTime = undefined;
     players = getArrayKeys (self.touchList[team]);
     for (index = 0; index < players.size; index++)
     {
       touchdata = self.touchList[team][players[index]];
-      if (isReallyAlive (players[index]) && (!isDefined (earliestTime) || touchdata.starttime < earliestTime))
+      if (isReallyAlive (touchdata.player) && (!isDefined (earliestTime) || touchdata.starttime < earliestTime))
       {
         earliestPlayer = touchdata.player;
         earliestTime = touchdata.starttime;
