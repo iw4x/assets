@@ -123,13 +123,19 @@ applyFlash (duration, rumbleduration)
 
   wait .05;
 
+  // A new shock replaces the one in progress, so we only apply a flash that
+  // ends after the current one. Otherwise a short flash would cut a long
+  // one short.
+  //
   if (isdefined (self.flashDuration))
   {
-    // @@ A new flash restarts the shock even if the one in progress is
-    // longer.
-    //
-    self shellshock ("flashbang_mp", self.flashDuration);
-    self.flashEndTime = getTime () + (self.flashDuration * 1000);
+    endTime = getTime () + (self.flashDuration * 1000);
+
+    if (!self isFlashbanged () || endTime > self.flashEndTime)
+    {
+      self shellshock ("flashbang_mp", self.flashDuration);
+      self.flashEndTime = endTime;
+    }
   }
   if (isdefined (self.flashRumbleDuration))
   {
