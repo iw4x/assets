@@ -133,6 +133,8 @@ material,,hud_scorebar_bottombar_bg
 material,,hud_scorebar_bottomcap_bg
 material,,hud_scorebar_bottombar
 material,,hud_scorebar_bottomcap
+material,,hud_suitcase_bomb
+material,,dpad_killstreak_nuke
 menu,scorebar_hd
 material,,hud_weaponbar
 material,,hud_compass_alpha
