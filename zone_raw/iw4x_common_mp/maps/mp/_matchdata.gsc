@@ -178,9 +178,7 @@ logLoadout (lifeId)
 
   setMatchData ("lives", lifeId, "secondaryWeapon", loadoutSecondary);
   setMatchData ("lives", lifeId, "secondaryAttachments", 0, loadoutSecondaryAttachment);
-  // @@ The second attachment logs the first one again.
-  //
-  setMatchData ("lives", lifeId, "secondaryAttachments", 1, loadoutSecondaryAttachment);
+  setMatchData ("lives", lifeId, "secondaryAttachments", 1, loadoutSecondaryAttachment2);
 
   setMatchData ("lives", lifeId, "offhandWeapon", loadoutOffhand);
 
