@@ -154,8 +154,6 @@ destroyIconsOnDeath ()
 
 // Move the icon with its entity.
 //
-// @@ The y and z coordinates are set from x.
-//
 keepPositioned (owner, offset)
 {
   self endon ("death");
@@ -170,8 +168,8 @@ keepPositioned (owner, offset)
       pos = owner.origin;
 
       self.x = pos[0] + offset[0];
-      self.y = pos[0] + offset[0];
-      self.z = pos[0] + offset[0];
+      self.y = pos[1] + offset[1];
+      self.z = pos[2] + offset[2];
     }
     wait .05;
   }
