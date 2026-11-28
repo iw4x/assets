@@ -479,8 +479,10 @@ weaponLockThink (chopper)
 
     targetsInReticle = [];
 
-    // @@ We add the targets out of sight to targetListLOS after we copied
-    // it, so targetsInReticle never gets them.
+    // Note that an array assignment copies the array, so the targets out of
+    // sight that we add to targetListLOS below never make it into
+    // targetsInReticle. Which is what we want: the gunner should only lock
+    // onto targets they can see, not through walls.
     //
     targetsInReticle = targetListLOS;
     foreach (target in targetListNoLos)
