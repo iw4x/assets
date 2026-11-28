@@ -2000,12 +2000,10 @@ damageEnt (eInflictor, eAttacker, iDamage, sMeansOfDeath, sWeapon, damagepos, da
   }
   else
   {
-    // A destructable takes no damage from artillery and claymores.
+    // A destructable takes no damage from artillery, claymores, and the
+    // stealth bomber.
     //
-    // @@ The || binds looser than &&, so stealth_bomb_mp damages no entity
-    // here at all.
-    //
-    if (self.isADestructable && (sWeapon == "artillery_mp" || sWeapon == "claymore_mp") || sWeapon == "stealth_bomb_mp")
+    if (self.isADestructable && (sWeapon == "artillery_mp" || sWeapon == "claymore_mp" || sWeapon == "stealth_bomb_mp"))
       return;
 
     self.entity notify ("damage", iDamage, eAttacker, (0, 0, 0), (0, 0, 0), "mod_explosive", "", "");
