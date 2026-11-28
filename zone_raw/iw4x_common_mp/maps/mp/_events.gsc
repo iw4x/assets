@@ -673,22 +673,22 @@ monitorCrateJacking ()
 
 // Reward a capture in last stand as heroic.
 //
-// @@ We wait for one objective notification per connection, so only the
-// first objective of the player can count.
-//
 monitorObjectives ()
 {
   level endon ("end_game");
   self endon ("disconnect");
 
-  self waittill ("objective", objType);
-
-  if (objType == "captured")
+  for (;;)
   {
-    if (isDefined (self.lastStand) && self.lastStand)
+    self waittill ("objective", objType);
+
+    if (objType == "captured")
     {
-      self thread maps\mp\gametypes\_hud_message::SplashNotifyDelayed ("heroic", 100);
-      self thread maps\mp\gametypes\_rank::giveRankXP ("reviver", 100);
+      if (isDefined (self.lastStand) && self.lastStand)
+      {
+        self thread maps\mp\gametypes\_hud_message::SplashNotifyDelayed ("heroic", 100);
+        self thread maps\mp\gametypes\_rank::giveRankXP ("reviver", 100);
+      }
     }
   }
 }
