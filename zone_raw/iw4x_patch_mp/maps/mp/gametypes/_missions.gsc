@@ -1665,8 +1665,9 @@ monitorFallDistance ()
   }
 }
 
-// @@ The challenge should need a win as the last one alive, but nothing here
-// checks for the win.
+// Note that the challenge only asks the player to be the last one alive in
+// Search and Destroy (see CHALLENGE_BE_THE_LAST_MAN_STANDING), so we don't
+// check whether their team goes on to win the round.
 //
 lastManSD ()
 {
