@@ -208,7 +208,7 @@
         play mouse_click;
         close pc_options_video;
         close pc_options_voice;
-        close pc_options_adanced_video;
+        close pc_options_advanced_video;
         close options_texture_quality;
         close pc_options_audio;
         close pc_options_movement;
@@ -268,7 +268,7 @@
         play mouse_click;
         close pc_options_video;
         close pc_options_voice;
-        close pc_options_adanced_video;
+        close pc_options_advanced_video;
         close options_texture_quality;
         close pc_options_audio;
         close pc_options_movement;
@@ -328,7 +328,7 @@
         play mouse_click;
         close pc_options_video;
         close pc_options_voice;
-        close pc_options_adanced_video;
+        close pc_options_advanced_video;
         close options_texture_quality;
         close pc_options_audio;
         close pc_options_movement;
@@ -389,7 +389,7 @@
         play mouse_click;
         close pc_options_video;
         close pc_options_voice;
-        close pc_options_adanced_video;
+        close pc_options_advanced_video;
         close options_texture_quality;
         close pc_options_audio;
         close pc_options_movement;
@@ -450,7 +450,7 @@
         play mouse_click;
         close pc_options_video;
         close pc_options_voice;
-        close pc_options_adanced_video;
+        close pc_options_advanced_video;
         close options_texture_quality;
         close pc_options_audio;
         close pc_options_movement;
