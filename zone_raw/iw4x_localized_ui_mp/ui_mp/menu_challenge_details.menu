@@ -350,7 +350,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 0, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 0, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 0, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 0, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -501,7 +501,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 1, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 1, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 1, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 1, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -652,7 +652,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 2, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 2, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 2, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 2, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -803,7 +803,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 3, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 3, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 3, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 3, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -954,7 +954,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 4, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 4, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 4, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 4, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -1105,7 +1105,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 5, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 5, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 5, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 5, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -1256,7 +1256,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 6, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 6, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 6, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 6, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -1407,7 +1407,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 7, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 7, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 7, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 7, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -1558,7 +1558,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 8, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 8, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 8, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 8, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -1709,7 +1709,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 9, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 9, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 9, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 9, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -1860,7 +1860,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 10, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 10, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 10, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 10, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -2011,7 +2011,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 11, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 11, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 11, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 11, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -2162,7 +2162,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 12, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 12, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 12, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 12, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -2313,7 +2313,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 13, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 13, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 13, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 13, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -2464,7 +2464,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 14, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 14, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 14, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 14, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -2615,7 +2615,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 15, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 15, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 15, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 15, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -2766,7 +2766,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 16, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 16, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 16, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 16, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -2917,7 +2917,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 17, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 17, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 17, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 17, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -3068,7 +3068,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 18, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 18, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 18, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 18, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
@@ -3219,7 +3219,7 @@
       decoration
       visible when (tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 19, 0) != "" && (int (tablelookup ("mp/allChallengesTable.csv", 0, tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 19, 0), 6 + ((int (max (getplayerdata ("challengeState", tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 19, 0)), 1)) - 1) * 2))) == "") && !((tablelookupbyrow (localvarstring ("ui_challengeTierTable"), 19, 1) == "tier_prestige") && !isitemunlocked ("tier_prestige")));
       textalign 9
-      textscale 0.3333
+      textscale 0.28
       textfont 10
       backcolor 0 0 0 0.55
       forecolor 1 1 1 0.65
