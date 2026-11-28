@@ -127,10 +127,8 @@ init ()
   game["dialog"]["capturing_b"] = "capturing_b";
   game["dialog"]["capturing_c"] = "capturing_c";
   game["dialog"]["captured_a"] = "capture_a";
-  // @@ The b and c aliases are crossed.
-  //
-  game["dialog"]["captured_b"] = "capture_c";
-  game["dialog"]["captured_c"] = "capture_b";
+  game["dialog"]["captured_b"] = "capture_b";
+  game["dialog"]["captured_c"] = "capture_c";
 
   game["dialog"]["securing_a"] = "securing_a";
   game["dialog"]["securing_b"] = "securing_b";
