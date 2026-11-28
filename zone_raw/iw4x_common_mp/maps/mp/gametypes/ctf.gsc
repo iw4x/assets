@@ -143,8 +143,6 @@ onStartGameType ()
   level.mapCenter = maps\mp\gametypes\_spawnlogic::findBoxCenter (level.spawnMins, level.spawnMaxs);
   setMapCenter (level.mapCenter);
 
-  thread maps\mp\gametypes\_dev::init ();
-
   maps\mp\gametypes\_rank::registerScoreInfo ("kill", 50);
   maps\mp\gametypes\_rank::registerScoreInfo ("headshot", 50);
   maps\mp\gametypes\_rank::registerScoreInfo ("assist", 20);

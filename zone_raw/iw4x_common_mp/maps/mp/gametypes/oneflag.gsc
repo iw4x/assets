@@ -102,8 +102,6 @@ onStartGameType ()
   level.mapCenter = maps\mp\gametypes\_spawnlogic::findBoxCenter (level.spawnMins, level.spawnMaxs);
   setMapCenter (level.mapCenter);
 
-  thread maps\mp\gametypes\_dev::init ();
-
   allowed[0] = "ctf";
   maps\mp\gametypes\_gameobjects::main (allowed);
 
