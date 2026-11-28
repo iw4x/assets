@@ -871,5 +871,4 @@
       exp material getsplashmaterial (0);
     }
   }
-  loadMenu { "ui_mp/playercard_splash.menu" }
 }

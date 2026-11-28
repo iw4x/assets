@@ -1075,9 +1075,4 @@
       }
     }
   }
-  loadMenu { "ui_mp/popup_leavegameandparty.menu" }
-  loadMenu { "ui_mp/popup_endgame.menu" }
-  loadMenu { "ui_mp/popup_leavegame_ranked.menu" }
-  loadMenu { "ui_mp/popup_endgame_ranked.menu" }
-  loadMenu { "ui_mp/popup_leavegameandparty_ranked.menu" }
 }

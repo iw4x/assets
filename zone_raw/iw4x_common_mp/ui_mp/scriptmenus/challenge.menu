@@ -860,6 +860,4 @@
       decodeEffect 100 3000 500
     }
   }
-  loadMenu { "ui_mp/perk_challenge.menu" }
-  loadMenu { "ui_mp/promotion.menu" }
 }

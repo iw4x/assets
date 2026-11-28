@@ -872,5 +872,4 @@
       exp material tablelookup ("mp/killstreakTable.csv", 1, localvarstring ("tempName"), 14);
     }
   }
-  loadMenu { "ui_mp/scriptmenus/killstreak_pickup.menu" }
 }
