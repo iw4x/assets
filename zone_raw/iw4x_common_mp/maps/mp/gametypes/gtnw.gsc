@@ -212,8 +212,6 @@ spawnFxDelay (fxid, pos, forward, right, delay)
 
 // End the match when a team is wiped out, unless a nuke decides it.
 //
-// @@ The point goes to the team that was wiped out.
-//
 onDeadEvent (team)
 {
   if ((isDefined (level.nukeIncoming) && level.nukeIncoming) || (isDefined (level.nukeDetonated) && level.nukeDetonated))
@@ -221,12 +219,12 @@ onDeadEvent (team)
 
   if (team == game["attackers"])
   {
-    maps\mp\gametypes\_gamescore::giveTeamScoreForObjective (team, 1);
+    maps\mp\gametypes\_gamescore::giveTeamScoreForObjective (game["defenders"], 1);
     level thread gtnw_endGame (game["defenders"], game["strings"][game["attackers"] + "_eliminated"]);
   }
   else if (team == game["defenders"])
   {
-    maps\mp\gametypes\_gamescore::giveTeamScoreForObjective (team, 1);
+    maps\mp\gametypes\_gamescore::giveTeamScoreForObjective (game["attackers"], 1);
     level thread gtnw_endGame (game["attackers"], game["strings"][game["defenders"] + "_eliminated"]);
   }
 }
