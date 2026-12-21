@@ -1346,7 +1346,7 @@ Callback_PlayerDamage_internal (eInflictor, eAttacker, victim, iDamage, iDFlags,
       if (isDefined (eAttacker) && isPlayer (eAttacker))
         addAttacker (victim, eAttacker, eInflictor, sWeapon, iDamage, vPoint, vDir, sHitLoc, psOffsetTime, sMeansOfDeath);
 
-      if (sMeansOfDeath == "MOD_EXPLOSIVE" || sMeansOfDeath == "MOD_GRENADE_SPLASH" && iDamage < victim.health)
+      if ((sMeansOfDeath == "MOD_EXPLOSIVE" || sMeansOfDeath == "MOD_GRENADE_SPLASH") && iDamage < victim.health)
         victim notify ("survived_explosion");
 
       if (isdefined (eAttacker))
