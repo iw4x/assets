@@ -374,8 +374,6 @@ Player_CleanupOnTeamChange (rocket)
       self setThirdPersonDOF (true);
   }
   self clearUsingRemote ();
-
-  level.remoteMissileInProgress = undefined;
 }
 
 // Keep the missile in level.rockets while it flies, for the EMP to destroy

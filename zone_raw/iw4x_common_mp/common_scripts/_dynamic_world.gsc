@@ -201,7 +201,10 @@ jet_timer ()
 
   wait level.civilianJetFlyBy_timer;
 
-  while (isDefined (level.airstrikeInProgress) || isDefined (level.ac130player) || isDefined (level.chopper) || isDefined (level.remoteMissileInProgress))
+  // Note that level.rockets holds the remote missiles in flight (see
+  // _remotemissile.gsc).
+  //
+  while (isDefined (level.airstrikeInProgress) || isDefined (level.ac130player) || isDefined (level.chopper) || (isDefined (level.rockets) && level.rockets.size > 0))
     wait 0.05;
 
   self notify ("start_flyby");
