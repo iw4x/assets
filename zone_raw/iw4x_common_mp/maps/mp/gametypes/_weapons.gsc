@@ -296,7 +296,10 @@ createBombSquadModel (modelName, tagName, teamName, owner)
   wait (0.05);
 
   if (!isDefined (self)) // Picked up.
+  {
+    bombSquadModel delete ();
     return;
+  }
 
   bombSquadModel thread bombSquadVisibilityUpdater (teamName, owner);
   bombSquadModel setModel (modelName);
