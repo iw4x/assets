@@ -175,6 +175,12 @@ doAirstrike (lifeId, origin, yaw, owner, team)
     if (airStrikeType == "harrier")
       level.planes--;
 
+    // If we took the turn of the strike in progress above, then pass it on
+    // to the next one in line. Otherwise there is no line and this changes
+    // nothing.
+    //
+    level.airstrikeInProgress = undefined;
+    level notify ("begin_airstrike");
     return;
   }
 
@@ -220,7 +226,8 @@ doAirstrike (lifeId, origin, yaw, owner, team)
 
   wait (1.0);
   level.airstrikeInProgress = undefined;
-  owner notify ("begin_airstrike");
+  if (isDefined (owner))
+    owner notify ("begin_airstrike");
   level notify ("begin_airstrike");
 
   wait 7.5;
@@ -829,14 +836,23 @@ playPlaneFx ()
   playfxontag (level.fx_airstrike_contrail, self, "tag_left_wingtip");
 }
 
+// Note that we keep going if the owner disconnects: we are called from
+// doAirstrike(), which has to get to its cleanup either way. The jets that
+// would follow then see that the owner is gone and never take off (see
+// doPlaneStrike()).
+//
 callStrike (lifeId, owner, team, coord, yaw)
 {
+  // Read it while self, the owner, is still there.
+  //
+  airStrikeType = self.airStrikeType;
+
   heightEnt = undefined;
   planeBombExplodeDistance = 0;
   direction = (0, yaw, 0);
   heightEnt = GetEnt ("airstrikeheight", "targetname");
 
-  if (self.airStrikeType == "stealth")
+  if (airStrikeType == "stealth")
   {
     thread teamPlayerCardSplash ("used_stealth_airstrike", owner, owner.team);
 
@@ -886,7 +902,7 @@ callStrike (lifeId, owner, team, coord, yaw)
 
   startPoint += (0, 0, planeFlyHeight);
 
-  if (self.airStrikeType == "stealth")
+  if (airStrikeType == "stealth")
     endPoint = coord + vector_multiply (anglestoforward (direction), planeHalfDistance * 4);
   else
     endPoint = coord + vector_multiply (anglestoforward (direction), planeHalfDistance);
@@ -906,28 +922,26 @@ callStrike (lifeId, owner, team, coord, yaw)
 
   assert (flyTime > bombTime);
 
-  owner endon ("disconnect");
-
   requiredDeathCount = lifeId;
 
   level.airstrikeDamagedEnts = [];
   level.airStrikeDamagedEntsCount = 0;
   level.airStrikeDamagedEntsIndex = 0;
 
-  if (self.airStrikeType == "harrier")
+  if (airStrikeType == "harrier")
   {
-    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (500)), endPoint + (0, 0, randomInt (500)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (500)), endPoint + (0, 0, randomInt (500)), bombTime, flyTime, direction, airStrikeType);
 
     wait randomfloatrange (1.5, 2.5);
     maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
-    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, airStrikeType);
 
     wait randomfloatrange (1.5, 2.5);
     maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
 
-    // As for the jets, no harrier for an owner who changed teams.
+    // As for the jets, no harrier for an owner who left or changed teams.
     //
-    if (owner.team != team)
+    if (!isDefined (owner) || owner.team != team)
       return undefined;
 
     harrier = beginHarrier (lifeId, startPoint, coord);
@@ -935,27 +949,27 @@ callStrike (lifeId, owner, team, coord, yaw)
 
     return harrier;
   }
-  else if (self.airStrikeType == "stealth")
+  else if (airStrikeType == "stealth")
   {
-    level thread doBomberStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (1000)), endPoint + (0, 0, randomInt (1000)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doBomberStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (1000)), endPoint + (0, 0, randomInt (1000)), bombTime, flyTime, direction, airStrikeType);
   }
   else // Three jets, four for the super airstrike.
   {
-    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (500)), endPoint + (0, 0, randomInt (500)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (500)), endPoint + (0, 0, randomInt (500)), bombTime, flyTime, direction, airStrikeType);
 
     wait randomfloatrange (1.5, 2.5);
     maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
-    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, airStrikeType);
 
     wait randomfloatrange (1.5, 2.5);
     maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
-    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, airStrikeType);
 
-    if (self.airStrikeType == "super")
+    if (airStrikeType == "super")
     {
       wait randomfloatrange (2.5, 3.5);
       maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
-      level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
+      level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, airStrikeType);
     }
   }
 }
