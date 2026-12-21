@@ -112,7 +112,6 @@ setCombatHigh ()
   self endon ("death");
   self endon ("disconnect");
   self endon ("unset_combathigh");
-  level endon ("end_game");
 
   self.damageBlockedTotal = 0;
 
