@@ -1018,14 +1018,11 @@ Callback_PlayerDamage_internal (eInflictor, eAttacker, victim, iDamage, iDFlags,
   if (!isReallyAlive (victim))
     return;
 
-  if (isDefined (eAttacker) && eAttacker.classname == "script_origin" && isDefined (eAttacker.type) && eAttacker.type == "soft_landing")
-    return;
-
   if (isDefined (level.hostMigrationTimer))
     return;
 
   if (sMeansOfDeath == "MOD_FALLING")
-    victim thread emitFallDamage (iDamage);
+    victim thread emitFallImpact (iDamage);
 
   if (sMeansOfDeath == "MOD_EXPLOSIVE_BULLET" && iDamage != 1)
   {
@@ -2314,9 +2311,17 @@ Callback_KillingBlow (eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sW
   return true;
 }
 
-emitFallDamage (iDamage)
+// Push the loose physics objects around the landing, as hard as stock does
+// for a lethal fall and less for a softer one, and pass the landing on to
+// the destructibles we land on.
+//
+emitFallImpact (iDamage)
 {
-  PhysicsExplosionSphere (self.origin, 64, 64, 1);
+  // Note that both are integers, which would divide as such.
+  //
+  magnitude = min (iDamage * 1.0 / self.maxHealth, 1.0);
+
+  PhysicsExplosionSphere (self.origin, 64, 64, magnitude);
 
   // Collect the destructibles under us, probing a 16 unit circle.
   //
@@ -2327,21 +2332,30 @@ emitFallDamage (iDamage)
     yOffset = sin (testAngle) * 16;
 
     traceData = bulletTrace (self.origin + (xOffset, yOffset, 4), self.origin + (xOffset, yOffset, -6), true, self);
-    if (isDefined (traceData["entity"]) && isDefined (traceData["entity"].targetname) && (traceData["entity"].targetname == "destructible_vehicle" || traceData["entity"].targetname == "destructible_toy"))
-      damageEnts[damageEnts.size] = traceData["entity"];
+    ent = traceData["entity"];
+    if (!isDefined (ent) || !isDefined (ent.targetname) || (ent.targetname != "destructible_vehicle" && ent.targetname != "destructible_toy"))
+      continue;
+
+    found = false;
+    foreach (damageEnt in damageEnts)
+    {
+      if (damageEnt == ent)
+        found = true;
+    }
+
+    if (!found)
+      damageEnts[damageEnts.size] = ent;
   }
 
-  if (damageEnts.size)
-  {
-    damageOwner = spawn ("script_origin", self.origin);
-    damageOwner hide ();
-    damageOwner.type = "soft_landing";
-    damageOwner.destructibles = damageEnts;
-    radiusDamage (self.origin, 64, 100, 100, damageOwner);
+  // We notify the damage ourselves as a fall, which the destructible keeps
+  // off its base part (see destructible_splash_damage() in
+  // _destructible.gsc). Through radiusDamage() it would come as an
+  // explosion and set a car on fire.
+  //
+  damage = int (min (iDamage, 100));
 
-    wait (0.1);
-    damageOwner delete ();
-  }
+  foreach (ent in damageEnts)
+    ent notify ("damage", damage, self, (0, 0, -1), self.origin, "MOD_FALLING", "", "", "", 0);
 }
 
 // @@ Nothing here calls drawLine().

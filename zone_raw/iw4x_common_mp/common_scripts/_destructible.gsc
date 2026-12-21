@@ -805,16 +805,6 @@ add_destructible_fx ()
   }
 }
 
-canDamageDestructible (testDestructible)
-{
-  foreach (destructible in self.destructibles)
-  {
-    if (destructible == testDestructible)
-      return true;
-  }
-  return false;
-}
-
 // Update the parts once with no damage, so a part with no health breaks at
 // load, and then apply the damage we take.
 //
@@ -848,8 +838,6 @@ destructible_think ()
     prof_begin ("_destructible");
 
     if (!isdefined (damage))
-      continue;
-    if (IsDefined (attacker) && IsDefined (attacker.type) && attacker.type == "soft_landing" && !attacker canDamageDestructible (self))
       continue;
 
     if (isSP ())
@@ -931,6 +919,17 @@ destructible_think ()
           damage *= MP_EXPLOSIVE_DAMAGE_BIAS;
       }
 
+      self destructible_splash_damage (Int (damage), point, direction_vec, attacker, type);
+      continue;
+    }
+
+    // A player landing on us (see emitFallImpact() in _damage.gsc) spreads
+    // over the parts around the landing the same way, but without the
+    // explosive scaling and never onto the base part (see
+    // destructible_splash_damage()).
+    //
+    if (type == "landing")
+    {
       self destructible_splash_damage (Int (damage), point, direction_vec, attacker, type);
       continue;
     }
@@ -1034,6 +1033,12 @@ destructible_update_part (damage, modelName, tagName, point, direction_vec, atta
   if (partIndex < 0)
     return;
 
+  // Neither splash nor landing damage is passed on to the other parts:
+  // each part takes its own share (see destructible_splash_damage()).
+  //
+  damageCategory = getDamageType (damageType);
+  passDamage = damageCategory != "splash" && damageCategory != "landing";
+
   // Take the damage off the health of the part and step through its
   // states while it runs out, carrying the excess over.
   //
@@ -1048,12 +1053,11 @@ destructible_update_part (damage, modelName, tagName, point, direction_vec, atta
     if (!isdefined (level.destructible_type[self.destuctableInfo].parts[partIndex][stateIndex]))
       break;
 
-    // Pass a share of the damage up to the parent, unless it is splash
-    // damage.
+    // Pass a share of the damage up to the parent.
     //
     if (IsDefined (level.destructible_type[self.destuctableInfo].parts[partIndex][0].v["alsoDamageParent"]))
     {
-      if (getDamageType (damageType) != "splash")
+      if (passDamage)
       {
         ratio = level.destructible_type[self.destuctableInfo].parts[partIndex][0].v["alsoDamageParent"];
         parentDamage = Int (damage * ratio);
@@ -1063,7 +1067,7 @@ destructible_update_part (damage, modelName, tagName, point, direction_vec, atta
 
     // As above, down to the parts with receiveDamageFromParent.
     //
-    if (getDamageType (damageType) != "splash")
+    if (passDamage)
     {
       foreach (part in level.destructible_type[self.destuctableInfo].parts)
       {
@@ -1519,6 +1523,21 @@ destructible_splash_damage (damage, point, direction_vec, attacker, damageType)
 
   damagedParts = self getAllActiveParts (direction_vec);
 
+  // A landing breaks the glass and lights around it but leaves the base
+  // part alone, since that is where the fire and the explosion are (see
+  // destructible_think()).
+  //
+  if (damageType == "landing")
+  {
+    parts = [];
+    foreach (part in damagedParts)
+    {
+      if (part.v["partIndex"] != 0)
+        parts[parts.size] = part;
+    }
+    damagedParts = parts;
+  }
+
   if (damagedParts.size <= 0)
     return;
 
@@ -1604,6 +1623,7 @@ getAllActiveParts (direction_vec)
     activeParts[activePartIndex] = SpawnStruct ();
     activeParts[activePartIndex].v["modelName"] = modelName;
     activeParts[activePartIndex].v["tagName"] = tagName;
+    activeParts[activePartIndex].v["partIndex"] = partIndex;
   }
 
   prof_end ("_destructible");
@@ -1773,6 +1793,9 @@ getDamageType (type)
       return "splash";
     case "mod_impact":
       return "impact";
+    case "mod_falling":
+    case "landing":
+      return "landing";
     case "unknown":
       return "unknown";
     default:
