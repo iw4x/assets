@@ -369,8 +369,13 @@ onPlayerConnect ()
 
     player KC_RegWeaponForFXRemoval ("remotemissile_projectile_mp");
 
+    player.projectiles = [];
+
     player thread onPlayerSpawned ();
     player thread bombSquadWaiter ();
+    player thread watchProjectileFire ("grenade_fire");
+    player thread watchProjectileFire ("missile_fire");
+    player thread deleteProjectilesOnChangeTeams ();
   }
 }
 
@@ -1592,6 +1597,59 @@ deleteC4AndClaymoresOnDisconnect ()
   {
     if (isdefined (claymorearray[i]))
       claymorearray[i] delete ();
+  }
+}
+
+// Keep track of the projectiles that the player throws or fires, C4 and
+// claymores included, for deleteProjectilesOnChangeTeams() below.
+//
+// Note that we only end on disconnect. When the player dies with a cooked
+// grenade, the engine drops it with grenade_fire before it notifies death,
+// so a thread that ends on death would miss it.
+//
+watchProjectileFire (notification)
+{
+  self endon ("disconnect");
+
+  for (;;)
+  {
+    self waittill (notification, projectile);
+
+    self.projectiles = array_removeUndefined (self.projectiles);
+    self.projectiles[self.projectiles.size] = projectile;
+  }
+}
+
+// Delete the player's projectiles when the player changes teams.
+//
+// The damage code works out friendly fire from the attacker's team at the
+// time the damage is dealt and the engine makes the player the attacker of
+// their projectiles. So a grenade thrown at teammates before switching
+// would hit them as an enemy's. The same goes for one in flight when the
+// player goes to spectators. We could teach the damage code about the old
+// team but it is simpler to treat the projectiles the way the killstreaks
+// are treated, which is to take them away with the team change.
+//
+// Note that the trackers above may not have run yet for a grenade dropped
+// in the very frame of the switch (the engine only queues woken threads),
+// hence the wait for the end of the frame.
+//
+deleteProjectilesOnChangeTeams ()
+{
+  self endon ("disconnect");
+
+  for (;;)
+  {
+    self waittill_any ("joined_team", "joined_spectators");
+
+    waittillframeend;
+
+    for (i = 0; i < self.projectiles.size; i++)
+    {
+      if (isDefined (self.projectiles[i]))
+        self.projectiles[i] delete ();
+    }
+    self.projectiles = [];
   }
 }
 
