@@ -166,7 +166,11 @@ doAirstrike (lifeId, origin, yaw, owner, team)
     wait (2.0);
   }
 
-  if (!isDefined (owner))
+  // The owner may have changed teams while we waited for the strike in
+  // progress, in which case the strike is lost (see
+  // deleteProjectilesOnChangeTeams() in _weapons.gsc for why).
+  //
+  if (!isDefined (owner) || owner.team != team)
   {
     if (airStrikeType == "harrier")
       level.planes--;
@@ -212,7 +216,7 @@ doAirstrike (lifeId, origin, yaw, owner, team)
   level.artilleryDangerCenters[level.artilleryDangerCenters.size] = dangerCenter;
   /# level thread debugArtilleryDangerCenters (airstrikeType); #/
 
-  harrierEnt = callStrike (lifeId, owner, targetpos, yaw);
+  harrierEnt = callStrike (lifeId, owner, team, targetpos, yaw);
 
   wait (1.0);
   level.airstrikeInProgress = undefined;
@@ -500,7 +504,7 @@ traceBomb ()
 // Fly the stealth bomber over bombsite, carpet bombing within 4500 units
 // of it.
 //
-doBomberStrike (lifeId, owner, requiredDeathCount, bombsite, startPoint, endPoint, bombTime, flyTime, direction, airStrikeType)
+doBomberStrike (lifeId, owner, team, requiredDeathCount, bombsite, startPoint, endPoint, bombTime, flyTime, direction, airStrikeType)
 {
   if (!isDefined (owner))
     return;
@@ -524,14 +528,14 @@ doBomberStrike (lifeId, owner, requiredDeathCount, bombsite, startPoint, endPoin
 
   thread stealthBomber_killCam (plane, pathEnd, flyTime, airStrikeType);
 
-  thread bomberDropBombs (plane, bombsite, owner);
+  thread bomberDropBombs (plane, bombsite, owner, team);
 
   wait (flyTime);
   plane notify ("delete");
   plane delete ();
 }
 
-bomberDropBombs (plane, bombSite, owner)
+bomberDropBombs (plane, bombSite, owner, team)
 {
   while (!targetIsClose (plane, bombsite, 5000))
     wait (0.05);
@@ -553,7 +557,7 @@ bomberDropBombs (plane, bombSite, owner)
 
     showFx = !showFx;
     if (dist < 4500)
-      plane thread callStrike_bomb (plane.origin, owner, (0, 0, 0), showFx);
+      plane thread callStrike_bomb (plane.origin, owner, team, (0, 0, 0), showFx);
     wait (0.1);
   }
 
@@ -588,9 +592,13 @@ stealthBomber_killCam (plane, pathEnd, flyTime, typeOfStrike)
   killCamEnt linkTo (plane, "tag_origin", (-256, 768, 768), (0, 0, 0));
 }
 
-callStrike_bomb (coord, owner, offset, showFx)
+// Drop one of the stealth bomber's bombs. Note that team is the owner's
+// when the strike was called: if the owner has changed teams since, then we
+// stop bombing (see doAirstrike()).
+//
+callStrike_bomb (coord, owner, team, offset, showFx)
 {
-  if (!isDefined (owner) || owner isEMPed ())
+  if (!isDefined (owner) || owner isEMPed () || owner.team != team)
   {
     self notify ("stop_bombing");
     return;
@@ -611,7 +619,7 @@ callStrike_bomb (coord, owner, offset, showFx)
 
   wait (0.85 * (bombHeight / 2000));
 
-  if (!isDefined (owner) || owner isEMPed ())
+  if (!isDefined (owner) || owner isEMPed () || owner.team != team)
   {
     self notify ("stop_bombing");
     return;
@@ -633,7 +641,7 @@ callStrike_bomb (coord, owner, offset, showFx)
 // Fly one jet of the strike over bombsite and drop its bomb bombTime
 // seconds in.
 //
-doPlaneStrike (lifeId, owner, requiredDeathCount, bombsite, startPoint, endPoint, bombTime, flyTime, direction, typeOfStrike)
+doPlaneStrike (lifeId, owner, team, requiredDeathCount, bombsite, startPoint, endPoint, bombTime, flyTime, direction, typeOfStrike)
 {
   if (!isDefined (owner))
     return;
@@ -674,18 +682,22 @@ doPlaneStrike (lifeId, owner, requiredDeathCount, bombsite, startPoint, endPoint
     thread airstrikeLine (pathStart, pathEnd, (1, 1, 1), 20);
   #/
 
-  thread callStrike_bombEffect (plane, pathEnd, flyTime, bombTime - 1.0, owner, requiredDeathCount, typeOfStrike);
+  thread callStrike_bombEffect (plane, pathEnd, flyTime, bombTime - 1.0, owner, team, requiredDeathCount, typeOfStrike);
 
   wait flyTime;
   plane notify ("delete");
   plane delete ();
 }
 
-callStrike_bombEffect (plane, pathEnd, flyTime, launchTime, owner, requiredDeathCount, typeOfStrike)
+// Drop the jet's bomb. Note that team is the owner's when the strike was
+// called: if the owner has changed teams since, then the bomb is not
+// dropped (see doAirstrike()).
+//
+callStrike_bombEffect (plane, pathEnd, flyTime, launchTime, owner, team, requiredDeathCount, typeOfStrike)
 {
   wait (launchTime);
 
-  if (!isDefined (owner) || owner isEMPed ())
+  if (!isDefined (owner) || owner isEMPed () || owner.team != team)
     return;
 
   plane playSound ("veh_mig29_sonic_boom");
@@ -761,7 +773,12 @@ callStrike_bombEffect (plane, pathEnd, flyTime, launchTime, owner, requiredDeath
       thread airstrikeLine (bombOrigin, traceHit, (1, 0, 0), 40);
     #/
 
-    thread losRadiusDamage (traceHit + (0, 0, 16), 512, 200, 30, owner, bomb, "artillery_mp");
+    // The bomb has been falling for a couple of seconds by now. If the
+    // owner changed teams meanwhile, then let it go off without damage
+    // rather than make it vanish in the air.
+    //
+    if (!isDefined (owner) || owner.team == team)
+      thread losRadiusDamage (traceHit + (0, 0, 16), 512, 200, 30, owner, bomb, "artillery_mp");
 
     if (i % 3 == 0)
     {
@@ -812,7 +829,7 @@ playPlaneFx ()
   playfxontag (level.fx_airstrike_contrail, self, "tag_left_wingtip");
 }
 
-callStrike (lifeId, owner, coord, yaw)
+callStrike (lifeId, owner, team, coord, yaw)
 {
   heightEnt = undefined;
   planeBombExplodeDistance = 0;
@@ -899,11 +916,11 @@ callStrike (lifeId, owner, coord, yaw)
 
   if (self.airStrikeType == "harrier")
   {
-    level thread doPlaneStrike (lifeId, owner, requiredDeathCount, coord, startPoint + (0, 0, randomInt (500)), endPoint + (0, 0, randomInt (500)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (500)), endPoint + (0, 0, randomInt (500)), bombTime, flyTime, direction, self.airStrikeType);
 
     wait randomfloatrange (1.5, 2.5);
     maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
-    level thread doPlaneStrike (lifeId, owner, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
 
     wait randomfloatrange (1.5, 2.5);
     maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
@@ -914,25 +931,25 @@ callStrike (lifeId, owner, coord, yaw)
   }
   else if (self.airStrikeType == "stealth")
   {
-    level thread doBomberStrike (lifeId, owner, requiredDeathCount, coord, startPoint + (0, 0, randomInt (1000)), endPoint + (0, 0, randomInt (1000)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doBomberStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (1000)), endPoint + (0, 0, randomInt (1000)), bombTime, flyTime, direction, self.airStrikeType);
   }
   else // Three jets, four for the super airstrike.
   {
-    level thread doPlaneStrike (lifeId, owner, requiredDeathCount, coord, startPoint + (0, 0, randomInt (500)), endPoint + (0, 0, randomInt (500)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (500)), endPoint + (0, 0, randomInt (500)), bombTime, flyTime, direction, self.airStrikeType);
 
     wait randomfloatrange (1.5, 2.5);
     maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
-    level thread doPlaneStrike (lifeId, owner, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
 
     wait randomfloatrange (1.5, 2.5);
     maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
-    level thread doPlaneStrike (lifeId, owner, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
+    level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
 
     if (self.airStrikeType == "super")
     {
       wait randomfloatrange (2.5, 3.5);
       maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
-      level thread doPlaneStrike (lifeId, owner, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
+      level thread doPlaneStrike (lifeId, owner, team, requiredDeathCount, coord, startPoint + (0, 0, randomInt (200)), endPoint + (0, 0, randomInt (200)), bombTime, flyTime, direction, self.airStrikeType);
     }
   }
 }
