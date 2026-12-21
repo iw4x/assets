@@ -962,6 +962,8 @@ matchStartTimer (type, duration)
 
   matchStartTimer maps\mp\gametypes\_hud::fontPulseInit ();
 
+  level thread destroyMatchStartTimerOnEnd (matchStartText, matchStartTimer);
+
   countTime = int (duration);
 
   if (countTime >= 2)
@@ -977,6 +979,26 @@ matchStartTimer (type, duration)
 
   matchStartTimer destroyElem ();
   matchStartText destroyElem ();
+}
+
+// Destroy the timer's elements if the timer is ended before it gets to do
+// so itself. That happens when the next timer begins (see
+// matchStartTimer_Internal()) and when the match ends during the timer that
+// prematchPeriod() runs in its own thread. The engine never frees an element
+// that is not destroyed, so the text would otherwise stay on the screen.
+//
+// Note that if the timer finishes normally, then the elements are already
+// gone by the time we wake up.
+//
+destroyMatchStartTimerOnEnd (matchStartText, matchStartTimer)
+{
+  level waittill_any ("match_start_timer_beginning", "game_ended");
+
+  if (isDefined (matchStartTimer))
+    matchStartTimer destroyElem ();
+
+  if (isDefined (matchStartText))
+    matchStartText destroyElem ();
 }
 
 matchStartTimerSkip ()
