@@ -166,6 +166,15 @@ onMenuResponse ()
           break;
 
         case "spectator":
+          // The menu only disables the choice by the client's own copy of
+          // the spectatetype dvar and by the team in its last snapshot, so
+          // it can still be sent with spectating disabled (for example,
+          // right after connecting). Ignore it then and leave the menu
+          // open.
+          //
+          if (maps\mp\gametypes\_tweakables::getTweakableValue ("game", "spectatetype") == 0)
+            break;
+
           self [[level.spectator]] ();
           break;
       }
