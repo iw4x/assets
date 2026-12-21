@@ -114,7 +114,7 @@ onStartGameType ()
 //
 waitToProcess ()
 {
-  level endon ("game_end");
+  level endon ("game_ended");
   level endon ("waitSkipped");
 
   self thread extractionZone ();
@@ -409,7 +409,7 @@ onUse (player)
 handleTimer (player)
 {
   player endon ("death");
-  level endon ("game_end");
+  level endon ("game_ended");
 
   level.extractionTime = 45;
   maps\mp\gametypes\_gamelogic::pauseTimer ();

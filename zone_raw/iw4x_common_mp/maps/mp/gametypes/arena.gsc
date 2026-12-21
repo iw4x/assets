@@ -134,7 +134,7 @@ precacheFlag ()
 arenaTimeFlagWaiter ()
 {
   level endon ("down_to_one");
-  level endon ("game_end");
+  level endon ("game_ended");
 
   for (;;)
   {
@@ -155,7 +155,7 @@ arenaTimeFlagWaiter ()
 //
 arenaFlagWaiter ()
 {
-  level endon ("game_end");
+  level endon ("game_ended");
   level endon ("arena_flag_time");
 
   for (;;)

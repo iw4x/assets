@@ -634,7 +634,7 @@ updateRecentKills (killId)
 
 monitorCrateJacking ()
 {
-  level endon ("end_game");
+  level endon ("game_ended");
   self endon ("disconnect");
 
   for (;;)
@@ -675,7 +675,7 @@ monitorCrateJacking ()
 //
 monitorObjectives ()
 {
-  level endon ("end_game");
+  level endon ("game_ended");
   self endon ("disconnect");
 
   for (;;)

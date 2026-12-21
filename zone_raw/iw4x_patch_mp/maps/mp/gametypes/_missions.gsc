@@ -2134,7 +2134,7 @@ completeAllChallenges (percentage)
 monitorProcessChallenge ()
 {
   self endon ("disconnect");
-  level endon ("game_end");
+  level endon ("game_ended");
 
   for (;;)
   {
@@ -2149,7 +2149,7 @@ monitorProcessChallenge ()
 monitorKillstreakProgress ()
 {
   self endon ("disconnect");
-  level endon ("game_end");
+  level endon ("game_ended");
 
   for (;;)
   {
@@ -2175,7 +2175,7 @@ monitorKillstreakProgress ()
 monitorKilledKillstreak ()
 {
   self endon ("disconnect");
-  level endon ("game_end");
+  level endon ("game_ended");
 
   for (;;)
   {

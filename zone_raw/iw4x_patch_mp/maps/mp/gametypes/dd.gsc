@@ -200,7 +200,7 @@ onStartGameType ()
 
 waitToProcess ()
 {
-  level endon ("game_end");
+  level endon ("game_ended");
 
   for (;;)
   {
