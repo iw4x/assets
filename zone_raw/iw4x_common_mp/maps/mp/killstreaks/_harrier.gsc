@@ -91,6 +91,7 @@ defendLocation (harrier)
   assert (isDefined (harrier));
 
   harrier thread harrierTimer ();
+  harrier thread harrierLeaveOnChangeTeams (self);
 
   harrier setVehGoalPos (harrier.pathGoal, 1);
   harrier thread closeToGoalCheck (harrier.pathGoal);
@@ -178,9 +179,22 @@ harrierDelete ()
 harrierTimer ()
 {
   self endon ("death");
+  self endon ("leaving");
 
   maps\mp\gametypes\_hostmigration::waitLongDurationWithHostMigrationPause (45);
-  self harrierLeave ();
+  self thread harrierLeave ();
+}
+
+// Leave when the owner changes teams, the same as the helicopter.
+//
+harrierLeaveOnChangeTeams (owner)
+{
+  self endon ("death");
+  self endon ("leaving");
+
+  owner waittill_any ("joined_team", "joined_spectators");
+
+  self thread harrierLeave ();
 }
 
 randomHarrierMovement ()

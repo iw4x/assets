@@ -924,6 +924,12 @@ callStrike (lifeId, owner, team, coord, yaw)
 
     wait randomfloatrange (1.5, 2.5);
     maps\mp\gametypes\_hostmigration::waitTillHostMigrationDone ();
+
+    // As for the jets, no harrier for an owner who changed teams.
+    //
+    if (owner.team != team)
+      return undefined;
+
     harrier = beginHarrier (lifeId, startPoint, coord);
     owner thread defendLocation (harrier);
 
