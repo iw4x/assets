@@ -18,12 +18,14 @@ material,white
 The definition starts with:
 
 ```text
->game,IW4MS
+>game,IW4
 ```
 
-This tells the Linker which fastfile format it is writing. `IW4MS` is
-the 64-bit IW4 format used here, so this is part of the file format
-selection.
+This tells the Linker which fastfile format it is writing. The Linker we
+use, from wroyca's open-asset-tools, calls the 64-bit format of the
+Microsoft Store release `IW4`. Note that the Unlinker, which comes from
+iw4x-x64's open-asset-tools, calls the same format `IW4MS` and keeps
+`IW4` for the x86 one, which is why the build passes it `--game IW4MS`.
 
 Lines beginning with `//` are comments and are ignored by the Linker.
 

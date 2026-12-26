@@ -17,8 +17,10 @@ concurrency:
 env:
   BUILD2_VERSION: 0.18.1
   BUILD2_SHA256: 22b5e8e51fba6461954d2363884969ad760ee031b5b1a024c7e0b4913a2125f1
-  OAT_REPOSITORY: iw4x-x64/oat
-  OAT_COMMIT: d433d49931e7295ce04aad2079cbe6e8c087516e
+  LINKER_REPOSITORY: wroyca/OpenAssetTools
+  LINKER_COMMIT: 6af82fe54b7d9890e53efb02293653aaa63313e7
+  UNLINKER_REPOSITORY: iw4x-x64/oat
+  UNLINKER_COMMIT: d433d49931e7295ce04aad2079cbe6e8c087516e
 
 defaults:
   run:
@@ -56,41 +58,71 @@ jobs:
       - name: Add build2 to PATH
         run: echo "$HOME/build2/bin" >> "$GITHUB_PATH"
 
-      - name: Restore open-asset-tools
-        id: oat
+      - name: Restore the Linker
+        id: linker
         uses: actions/cache@v6.1.0
         with:
-          path: ~/oat
-          key: oat-${{ env.OAT_COMMIT }}-ubuntu-24.04-${{ runner.arch }}
+          path: ~/linker
+          key: linker-${{ env.LINKER_COMMIT }}-ubuntu-24.04-${{ runner.arch }}
 
-      - name: Check out open-asset-tools
-        if: steps.oat.outputs.cache-hit != 'true'
+      - name: Check out the Linker
+        if: steps.linker.outputs.cache-hit != 'true'
         uses: actions/checkout@v7.0.1
         with:
-          repository: ${{ env.OAT_REPOSITORY }}
-          ref: ${{ env.OAT_COMMIT }}
-          path: oat-src
+          repository: ${{ env.LINKER_REPOSITORY }}
+          ref: ${{ env.LINKER_COMMIT }}
+          path: linker-src
           submodules: recursive
           persist-credentials: false
 
-      - name: Build open-asset-tools
-        if: steps.oat.outputs.cache-hit != 'true'
-        working-directory: oat-src
+      - name: Build the Linker
+        if: steps.linker.outputs.cache-hit != 'true'
+        working-directory: linker-src
         env:
           PREMAKE_NO_PROMPT: 1
           CC: gcc-14
           CXX: g++-14
         run: |
           ./generate.sh --cc=gcc
-          make -C build -j"$(nproc)" config=release_x64 LinkerCli UnlinkerCli
-          mkdir -p "$HOME/oat"
-          cp build/bin/Release_x64/Linker build/bin/Release_x64/Unlinker "$HOME/oat/"
+          make -C build -j"$(nproc)" config=release_x64 LinkerCli
+          mkdir -p "$HOME/linker"
+          cp build/bin/Release_x64/Linker "$HOME/linker/"
+
+      - name: Restore the Unlinker
+        id: unlinker
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/unlinker
+          key: unlinker-${{ env.UNLINKER_COMMIT }}-ubuntu-24.04-${{ runner.arch }}
+
+      - name: Check out the Unlinker
+        if: steps.unlinker.outputs.cache-hit != 'true'
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: ${{ env.UNLINKER_REPOSITORY }}
+          ref: ${{ env.UNLINKER_COMMIT }}
+          path: unlinker-src
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Build the Unlinker
+        if: steps.unlinker.outputs.cache-hit != 'true'
+        working-directory: unlinker-src
+        env:
+          PREMAKE_NO_PROMPT: 1
+          CC: gcc-14
+          CXX: g++-14
+        run: |
+          ./generate.sh --cc=gcc
+          make -C build -j"$(nproc)" config=release_x64 UnlinkerCli
+          mkdir -p "$HOME/unlinker"
+          cp build/bin/Release_x64/Unlinker "$HOME/unlinker/"
 
       - name: Configure
         run: |
           b configure: assets/@assets-out/                \
-            config.assets.linker="$HOME/oat/Linker"      \
-            config.assets.unlinker="$HOME/oat/Unlinker"
+            config.assets.linker="$HOME/linker/Linker"   \
+            config.assets.unlinker="$HOME/unlinker/Unlinker"
 
       - name: Build
         run: |

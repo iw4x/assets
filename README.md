@@ -7,8 +7,11 @@ and installs the result into the game directory.
 ## Requirements
 
 * [build2](https://build2.org/install.xhtml) 0.18.0 or later.
-* An x64 build of the Linker and the Unlinker from
-  [open-asset-tools](https://github.com/iw4x-x64/oat).
+* An x64 build of the Linker from
+  [wroyca's open-asset-tools](https://github.com/wroyca/OpenAssetTools).
+* An x64 build of the Unlinker from
+  [iw4x-x64's open-asset-tools](https://github.com/iw4x-x64/oat), which
+  converts the fastfiles to x86.
 
 ## Initialize
 
