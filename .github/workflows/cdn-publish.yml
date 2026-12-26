@@ -128,6 +128,33 @@ jobs:
             done < <(cd tree && find . \( -type f -o -type l \) -printf '%P\0' | LC_ALL=C sort -z)
           fi
 
+          removes='[]'
+
+          if [ -n "$ARTIFACT" ] && [ -n "$CHANNEL" ]; then
+            fetch() {
+              curl -fsS --retry 3 "${CDN_URL}components/$1"
+            }
+
+            legacy='[]'
+            for b in $(for ch in stable nightly devel; do
+                         fetch "rawfiles/$ch.history.json" | jq -r '.releases[].build'
+                       done | sort -u); do
+              legacy="$(jq -c --argjson m "$(fetch "rawfiles/builds/$b.json")" \
+                '. + [$m.files[].path]' <<< "$legacy")"
+            done
+
+            kept="$(jq -c -n \
+              --argjson rawfiles "$(fetch "rawfiles/$CHANNEL.json")" \
+              --argjson client "$(fetch "client/$CHANNEL.json")" \
+              --argjson files "$files" \
+              '[$rawfiles.files[].path, $client.files[].path, $files[].path]
+               | map(ascii_downcase)')"
+
+            removes="$(jq -c --argjson kept "$kept" \
+              'unique | map(select(ascii_downcase as $p | $kept | index($p) | not))' \
+              <<< "$legacy")"
+          fi
+
           mkdir -p manifests/components/assets/builds
           m="manifests/components/assets/builds/$BUILD.json"
 
@@ -136,14 +163,15 @@ jobs:
             --arg commit "$GITHUB_SHA" \
             --arg created "$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)" \
             --argjson files "$files" \
+            --argjson removes "$removes" \
             '{format: 1, component: "assets", version: $version, commit: $commit,
-              created: $created, files: $files, moves: [], removes: []}' > "$m"
+              created: $created, files: $files, moves: [], removes: $removes}' > "$m"
 
           if [ -n "$CHANNEL" ]; then
             cp "$m" "manifests/components/assets/$CHANNEL.json"
           fi
 
-          jq -c '{version, commit, files: (.files | length)}' "$m"
+          jq -c '{version, commit, files: (.files | length), removes: (.removes | length)}' "$m"
 
       - name: Upload objects
         if: inputs.artifact != ''
