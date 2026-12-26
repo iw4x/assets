@@ -130,8 +130,15 @@ for g: $languages patch dlc zonebuilder
     if $find($iwds, $n)
       t += $g/iwd{$n}
 
+    # Work out where the zone's own assets are. A zone is named after the
+    # project it belongs to followed by the rest of its name, and its
+    # assets live under zone_raw/<project>/<rest> (so iw4x_patch_mp is in
+    # zone_raw/iw4x/patch_mp). See zone_raw/buildfile for why.
+    #
+    r = $regex.replace($n, '^([^_]+)_(.+)$', '\1/\2')
+
     <$t>: $src_root/zone_source/zone{$n}              \
-          $src_root/zone_raw/$n/file{** -buildfile}   \
+          $src_root/zone_raw/$r/file{** -buildfile}   \
           $src_root/raw/file{** -buildfile}           \
           $src_root/lang/$g/file{** -buildfile}       \
           $src_root/source_data/file{** -buildfile}   \
@@ -147,6 +154,7 @@ for g: $languages patch dlc zonebuilder
       #
       group     = $g
       zone_name = $n
+      raw_dir   = $src_root/zone_raw/$r
 
       menu_permissive = ($config.assets.menu_permissive || $find($permissive_menus, $n))
     }
@@ -175,6 +183,12 @@ for g: $languages patch dlc zonebuilder
       # this recipe.
       #
       args += --add-asset-search-path "$src_root/lang/$group"
+
+      # The Linker looks for a zone's assets in zone_raw/<zone> by default,
+      # which is no longer where we keep them. So add the zone's directory
+      # to the search instead.
+      #
+      args += --add-asset-search-path "$raw_dir"
 
       if ($menu_permissive)
       {
