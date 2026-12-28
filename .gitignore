@@ -44,3 +44,7 @@ compile_commands.json
 # out-of-source build they live in the output tree and never appear here.
 #
 *.ff
+
+# Prebuilt fastfiles, kept out of git for now.
+#
+zone_prebuilt/
