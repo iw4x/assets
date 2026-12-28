@@ -21,11 +21,9 @@ The definition starts with:
 >game,IW4
 ```
 
-This tells the Linker which fastfile format it is writing. The Linker we
-use, from wroyca's open-asset-tools, calls the 64-bit format of the
-Microsoft Store release `IW4`. Note that the Unlinker, which comes from
-iw4x-x64's open-asset-tools, calls the same format `IW4MS` and keeps
-`IW4` for the x86 one, which is why the build passes it `--game IW4MS`.
+This tells the Linker which fastfile format it is writing. The
+open-asset-tools we use calls the 64-bit format of the Microsoft Store
+release `IW4`.
 
 Lines beginning with `//` are comments and are ignored by the Linker.
 

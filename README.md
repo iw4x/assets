@@ -1,17 +1,14 @@
 # assets
 
 Game assets for IW4x. The build links each zone into an IW4MS fastfile
-with the open-asset-tools Linker, converts it to x86 with the Unlinker,
-and installs the result into the game directory.
+with the open-asset-tools Linker and installs the result into the game
+directory.
 
 ## Requirements
 
 * [build2](https://build2.org/install.xhtml) 0.18.0 or later.
-* An x64 build of the Linker from
+* An x64 build of the Linker and the Unlinker from
   [wroyca's open-asset-tools](https://github.com/wroyca/OpenAssetTools).
-* An x64 build of the Unlinker from
-  [iw4x-x64's open-asset-tools](https://github.com/iw4x-x64/oat), which
-  converts the fastfiles to x86.
 
 ## Initialize
 
@@ -49,8 +46,10 @@ Unlinker.
 b install
 ```
 
-The x86 fastfiles go to `zone/iw4x/x86/<group>/` under the game
-directory, where the IW4x client loads them from.
+The fastfiles go to `zone/<project>/` under the game directory
+(`zone/iw4/patch_mp.ff`, say), and the localized ones to
+`zone/<project>/<language>/`. The IW4x client loads each one by that
+path, `iw4/patch_mp` for example.
 
 To install into a directory other than the configured one, pass the
 install root on the command line. For example, for the Steam

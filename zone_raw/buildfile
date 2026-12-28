@@ -1,8 +1,8 @@
 # Assets that belong to a particular zone live here, grouped by the
 # project the zone comes from.
 #
-# So, for example, the assets of iw4x_patch_mp live below
-# zone_raw/iw4x/patch_mp/, and zones ported from IW3 go under zone_raw/iw3/.
+# So, for example, the assets of iw4/patch_mp live below
+# zone_raw/iw4/patch_mp/, and zones ported from IW3 go under zone_raw/iw3/.
 # The remainder of the path is the ordinary asset tree expected by the
 # Linker.
 #

@@ -12,9 +12,9 @@
 #
 config [path, null] config.assets.linker ?= [null]
 
-# The languages to build. A language here really means a complete zone
-# group and, in turn, a directory below zone/iw4x/x86/ that the engine
-# knows how to search.
+# The languages to build. A language here really means a set of localized
+# zones and, in turn, one of the language directories below zone/ that
+# the engine knows how to search.
 #
 # Note that the Linker itself has no notion of selecting a language. It
 # always reads english/localizedstrings/ and always uses the
@@ -95,18 +95,12 @@ else
 linker_version = $regex.replace($process.run($linker_path --version), '\x1b\\[[0-9;]*m', '')
 
 # The Unlinker does the reverse job and reads a fastfile back. We need
-# it for two things. The install step uses it to convert each IW4MS
-# fastfile into the x86 layout that the IW4x client reads, and `b test`
-# uses it to check that a fastfile just written by the Linker can in
-# fact be read again.
+# it for `b test`, which checks that a fastfile just written by the
+# Linker can in fact be read again.
 #
-# Note that the two programs come from different forks of
-# open-asset-tools: the Linker from wroyca's, the Unlinker from
-# iw4x-x64's, since only the latter converts between the x64 and x86
-# layouts. So we can't look for the Unlinker next to the Linker, as the
-# one we would find there doesn't know about --convert-to. If the user
-# didn't give us a path, then search PATH and let the user sort out
-# which fork ends up there.
+# open-asset-tools normally places the two programs together, so first
+# look next to the Linker we resolved above. If that does not find it,
+# fall back to PATH.
 #
 config [path, null] config.assets.unlinker ?= [null]
 
@@ -119,10 +113,18 @@ if ($config.assets.unlinker != [null])
 }
 else
 {
-  unlinker_path = [path] $process.search(Unlinker)
+  # Note that converting a dir_path to a string drops the trailing
+  # directory separator. Write it explicitly here so that appending
+  # Unlinker cannot turn the directory name and executable name into one
+  # path component.
+  #
+  unlinker_path = [path] "$directory($linker_path)/Unlinker"
+
+  if! $file_exists($unlinker_path)
+    unlinker_path = [path] $process.search(Unlinker)
 
   assert ($unlinker_path != [null]) \
-    "unable to find the open-asset-tools Unlinker on PATH; set config.assets.unlinker to its path"
+    "unable to find the open-asset-tools Unlinker next to the Linker or on PATH; set config.assets.unlinker to its path"
 }
 
 # As with the Linker, the version goes into the depdb of each converted

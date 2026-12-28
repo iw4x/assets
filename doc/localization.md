@@ -108,8 +108,8 @@ overlay whose outer directory identifies which build we are performing.
 A language in the build system is represented by a group. Building the
 `french` group means producing the complete set of localized fastfiles
 with the French overlay active. They are installed under
-`zone/iw4x/x86/patch/french/`, which keeps them apart from the stock
-fastfiles in the retail language directories.
+`zone/iw4/french/`, which keeps them apart from the stock fastfiles in
+the retail language directories.
 
 There is a useful property to doing this with an asset search path
 instead of special-casing localized strings. The overlay is an ordinary

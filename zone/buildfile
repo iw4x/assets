@@ -1,27 +1,24 @@
-# The fastfiles we build, grouped the same way the engine will see them.
+# The fastfiles we build, named after their place in the game's zone
+# directory.
 #
-# A group is a directory under zone/iw4x/x86/. This is more than an
-# installation detail: the engine searches these directories in a
-# particular order, so putting a fastfile into a group decides when that
-# fastfile can be found.
+# A zone is named after the project it belongs to followed by the rest of
+# its name, separated by a slash, and the name doubles as the path below
+# zone/ where we install it: iw4/patch_mp is zone/iw4/patch_mp.ff, and
+# that is also the name under which the client loads it. Its definition
+# is zone_source/<name>.zone and its assets live under zone_raw/<name>/.
+# See zone_raw/buildfile for why.
 #
-# Each zone is built twice, so to speak. The Linker writes it as an IW4MS
-# fastfile under <group>/, as retail ships its zones. The Unlinker then
-# converts that into the x86 layout under x86/<group>/, which is what the
-# IW4x client reads from zone/iw4x/x86/ and so what we install. Note that
-# the client takes anything in that tree to be x86 already and fails to
-# read an IW4MS fastfile placed there.
+# What we install is the Linker's output as it is. The client reads these
+# fastfiles in place, so there is no conversion step between the two.
 #
 # Localized zones are a little special here. There is one source zone
-# and we build it once for each selected language, with the result going
-# into that language's group. The other groups already describe the set
-# of zones they contain, so those are built once under the group named
-# here.
+# and we build it once for each selected language. The result goes into
+# a directory named after the language below the project's
+# (zone/iw4/english/localized_ui_mp.ff, say), and the client loads the
+# one for the language it runs in.
 #
-localized   = iw4x_localized_ui_mp
-patch       = iw4x_code_post_gfx_mp iw4x_common_mp iw4x_patch_mp
-dlc         =
-zonebuilder =
+localized = iw4/localized_ui_mp
+zones     = iw4/code_post_gfx_mp iw4/common_mp iw4/patch_mp
 
 # Zones built with permissive menu parsing.
 #
@@ -32,10 +29,10 @@ permissive_menus =
 # The Linker writes an iwd for every >iwd line in the zone definition and
 # names it after that line, not after the zone. We have no way to find out
 # about these from here, so the convention is one >iwd line per zone that
-# names the zone itself, which lets us declare the iwd as <zone>.iwd next
-# to the fastfile.
+# names the zone without its project. This lets us declare the iwd as,
+# say, patch_mp.iwd next to the fastfile.
 #
-iwds = iw4x_code_post_gfx_mp iw4x_patch_mp
+iwds = iw4/code_post_gfx_mp iw4/patch_mp
 
 # Keep the complete set of language groups in the build graph.
 #
@@ -54,49 +51,64 @@ iwds = iw4x_code_post_gfx_mp iw4x_patch_mp
 #
 languages = english french italian spanish
 
-fsdir{x86/}: fsdir{./}
-
-for g: $languages patch dlc zonebuilder
+# The zones that are not localized we build into ./, so their output
+# tree is the same as the installed one below zone/.
+#
+for g: $languages ''
 {
-  # fsdir{} creates the directory represented by the target but expects
-  # its parent to exist as a target already. Declare both levels here so
-  # that, say, french/ can be created in an otherwise empty output tree.
-  #
-  fsdir{$g/}: fsdir{./}
-  fsdir{x86/$g/}: fsdir{x86/}
-
   # Work out what this group means.
   #
   # A language group always contains the localized set. Whether we
   # actually build that set for this language is left to
   # config.assets.languages.
   #
-  # For the remaining groups the variable has the same name as the
-  # group. This lets $($g) do the lookup directly. An undefined variable
-  # expands to an empty list, which is just what we want for an empty
-  # group.
-  #
   if $find($languages, $g)
   {
     names   = $localized
     enabled = $find($config.assets.languages, $g)
     subdir  = $g/
+    lang    = true
   }
   else
   {
-    names   = $($g)
+    names   = $zones
     enabled = true
-    subdir  = $g/
+    subdir  =
+    lang    = false
   }
 
   for n: $names
   {
+    # Split the name into the project, which is also the directory, and
+    # the rest, which is the name the Linker and the fastfile know the
+    # zone by.
+    #
+    p = $regex.replace($n, '^([^/]+)/.+$', '\1')
+    l = $regex.replace($n, '^[^/]+/(.+)$', '\1')
+    d = $p/$subdir
+
+    # fsdir{} creates the directory represented by the target but expects
+    # its parent to exist as a target already. A language directory's
+    # parent is its project's, which the zones that are not localized
+    # declare below.
+    #
+    if $lang
+    {
+      parent = $p/
+    }
+    else
+    {
+      parent = ./
+    }
+
+    fsdir{$d}: fsdir{$parent}
+
     # Note that the target is present in the graph in either case.
     # include only controls whether it participates in the build. This
     # is the other half of keeping the graph independent of
     # config.assets.languages above.
     #
-    ./: $g/ff{$n} x86/$g/ff{$n}: include = $enabled
+    ./: $d/ff{$l}: include = $enabled
 
     # We have to spell out the asset inputs here since the Linker gives
     # us no dependency information after reading a zone.
@@ -125,38 +137,34 @@ for g: $languages patch dlc zonebuilder
     # member. Listing the fastfile above is then enough for the iwd to be
     # updated, installed, and cleaned along with it.
     #
-    t = $g/ff{$n}
+    t = $d/ff{$l}
 
     if $find($iwds, $n)
-      t += $g/iwd{$n}
-
-    # Work out where the zone's own assets are. A zone is named after the
-    # project it belongs to followed by the rest of its name, and its
-    # assets live under zone_raw/<project>/<rest> (so iw4x_patch_mp is in
-    # zone_raw/iw4x/patch_mp). See zone_raw/buildfile for why.
-    #
-    r = $regex.replace($n, '^([^_]+)_(.+)$', '\1/\2')
+      t += $d/iwd{$l}
 
     <$t>: $src_root/zone_source/zone{$n}              \
-          $src_root/zone_raw/$r/file{** -buildfile}   \
+          $src_root/zone_raw/$n/file{** -buildfile}   \
           $src_root/raw/file{** -buildfile}           \
           $src_root/lang/$g/file{** -buildfile}       \
           $src_root/source_data/file{** -buildfile}   \
-          fsdir{$g/}
+          fsdir{$d}
     {
       # Save the loop values on the target.
       #
-      # This may look redundant with $g and $n immediately above, but
+      # This may look redundant with the variables immediately above, but
       # the recipe is evaluated later, after these loops have run.
       # Referring to the loop variables from there would give us their
       # later values. Target variables capture the values that belong to
       # this particular zone.
       #
-      group     = $g
-      zone_name = $n
-      raw_dir   = $src_root/zone_raw/$r
+      group      = $g
+      zone_name  = $l
+      source_dir = $src_root/zone_source/$p/
+      raw_dir    = $src_root/zone_raw/$n
 
       menu_permissive = ($config.assets.menu_permissive || $find($permissive_menus, $n))
+
+      install = root/zone/$d
     }
     {{
       out = $directory($path($>[0]))
@@ -167,6 +175,12 @@ for g: $languages patch dlc zonebuilder
       #
       args = $linker_path --no-color --base-folder $src_root --output-folder $out
 
+      # The Linker looks for the zone definition by the name we give it,
+      # without a directory, so tell it where the definitions of the zone's
+      # project are.
+      #
+      args += --add-source-search-path "$source_dir"
+
       # Now add the group overlay to the front of the Linker's asset
       # search.
       #
@@ -176,17 +190,17 @@ for g: $languages patch dlc zonebuilder
       # French build works by making the French overlay provide French
       # data at exactly that path.
       #
-      # Note that we do this for every group. Groups such as patch
-      # normally have no lang/patch/ tree at all, and the Linker accepts
-      # a missing search directory. Keeping the argument unconditional
-      # means adding an overlay later needs no corresponding change to
-      # this recipe.
+      # Note that we do this for every group. The zones that are not
+      # localized have no such overlay (lang/ itself only holds the
+      # language directories), and the Linker accepts a missing search
+      # directory. Keeping the argument unconditional means adding an
+      # overlay later needs no corresponding change to this recipe.
       #
       args += --add-asset-search-path "$src_root/lang/$group"
 
       # The Linker looks for a zone's assets in zone_raw/<zone> by default,
-      # which is no longer where we keep them. So add the zone's directory
-      # to the search instead.
+      # which is not where we keep them. So add the zone's directory to the
+      # search instead.
       #
       args += --add-asset-search-path "$raw_dir"
 
@@ -220,15 +234,25 @@ for g: $languages patch dlc zonebuilder
       $args $zone_name
     }}
 
+    # Install the iwd into a directory per project below main/ (main/iw4/,
+    # main/iw3/), which the client adds to its search path. Note that the
+    # game only looks for iwds at the top of a directory, so this has to
+    # be the project's directory itself.
+    #
+    # Note that build2 installs the members of an ad hoc group only if the
+    # primary member is installed, which it is.
+    #
+    if $find($iwds, $n)
+      $d/iwd{$l}: install = root/main/$p/
+
     # Use the Unlinker to read the result back.
     #
     # This is a useful check at the boundary between the two tools:
     # producing a file does not by itself tell us that the file can
-    # subsequently be parsed as an IW4MS fastfile. Asking the Unlinker
-    # for its asset list gives us that check without having to extract
-    # anything.
+    # subsequently be parsed as a fastfile. Asking the Unlinker for its
+    # asset list gives us that check without having to extract anything.
     #
-    $g/ff{$n}:
+    $d/ff{$l}:
     % test
     {{
       diag test ($>)
@@ -244,52 +268,8 @@ for g: $languages patch dlc zonebuilder
       # out of it with $>[0]. The iwd is a plain zip archive that the
       # Unlinker has nothing to say about.
       #
-      $unlinker_path --game IW4MS --no-color --list $path($>[0]) | \
+      $unlinker_path --no-color --list $path($>[0]) | \
         grep "Zone '$zone_name' " >-
     }}
-
-    # Convert the IW4MS fastfile to x86. This is the fastfile we install.
-    #
-    # The Unlinker writes the result as <zone>.ff into the output
-    # directory, which is the path of our target.
-    #
-    x86/$g/ff{$n}: $g/ff{$n} fsdir{x86/$g/}
-    {
-      install = root/zone/iw4x/x86/$subdir
-    }
-    {{
-      depdb string "$unlinker_version"
-
-      diag convert ($<[0]) -> ($>)
-
-      $unlinker_path --no-color --game IW4MS --convert-to IW4 \
-        --output-folder $directory($path($>)) $path($<[0]) >-
-    }}
-
-    # The iwd needs no conversion since an image file is the same for x86
-    # and x64. We install it into main/iw4x/x86/, which is where the x86
-    # client reads IW4x's loose files and where the x64 client copies them
-    # from into its basegame.
-    #
-    # Note that we cannot simply give the iwd an install location where
-    # the Linker writes it: build2 installs the members of an ad hoc group
-    # only if the primary member is installed, and our IW4MS fastfile is
-    # not. So we copy the iwd next to the x86 fastfile and install the
-    # copy, which also keeps everything that we install under x86/.
-    #
-    if $find($iwds, $n)
-    {
-      ./: x86/$g/iwd{$n}: include = $enabled
-
-      x86/$g/iwd{$n}: $g/iwd{$n} fsdir{x86/$g/}
-      {
-        install = root/main/iw4x/x86/
-      }
-      {{
-        diag cp ($<[0]) -> ($>)
-
-        cp $path($<[0]) $path($>)
-      }}
-    }
   }
 }
