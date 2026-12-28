@@ -817,4 +817,5 @@
   loadMenu { "ui_mp/pc_options_movement.menu" }
   loadMenu { "ui_mp/pc_options_actions.menu" }
   loadMenu { "ui_mp/pc_options_look.menu" }
+  loadMenu { "ui_mp/main_options.menu" }
 }

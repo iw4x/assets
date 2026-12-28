@@ -57,6 +57,7 @@ menu,pc_options_chat
 menu,pc_options_movement
 menu,pc_options_actions
 menu,pc_options_look
+menu,main_options
 menu,options_control_defaults
 menu,options_graphics_defaults
 material,,gradient_slow_fadein

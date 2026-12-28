@@ -462,6 +462,7 @@ menulist,ui/options_graphics_pc.menu
 menulist,ui/pc_options_video.menu
 menulist,ui/pc_options_advanced_video.menu
 menulist,ui/pc_options_controls.menu
+menulist,ui/main_options.menu
 menulist,ui_mp/settings_quick_dm.menu
 menulist,ui_mp/settings_quick_war.menu
 menulist,ui_mp/settings_quick_sd.menu
@@ -520,6 +521,7 @@ menu,pc_options_advanced_video
 menu,pc_options_controls
 menu,pc_options_voice
 menu,pc_options_chat
+menu,main_options
 menu,settings_quick_dm_@mpui_rules_time_limit
 menu,settings_quick_dm_@mpui_rules_score_limit
 material,,menu_rules_selection_bar

@@ -113,6 +113,7 @@ menu,pc_options_chat
 menu,pc_options_movement
 menu,pc_options_actions
 menu,pc_options_look
+menu,main_options
 material,,splatter_alt
 material,,ac130_overlay_grain
 menu,hud_fullscreen

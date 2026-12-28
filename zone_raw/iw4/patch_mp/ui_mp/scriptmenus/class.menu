@@ -638,7 +638,7 @@
       {
         play mouse_click;
         close self;
-        open pc_options_video;
+        open main_options;
         execnow "set ui_allow_graphic_change 0";
       }
     }
