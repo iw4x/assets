@@ -256,6 +256,7 @@
           execondvarstringvalue ui_zfeather "1" "set cg_laserLight 1";
         }
         exec "exec options_graphics_set.cfg";
+        exec "setfromdvar r_upscale ui_r_upscale";
         exec "setfromdvar snd_khz ui_snd_khz";
         exec "setfromdvar snd_outputConfiguration ui_OutputConfig";
         exec "setfromdvar snd_enableEq ui_snd_enableEq";
@@ -301,6 +302,7 @@
       {
         play mouse_click;
         exec "exec options_graphics.cfg";
+        exec "setfromdvar ui_r_upscale r_upscale";
         exec "setfromdvar ui_snd_khz		snd_khz";
         exec "setfromdvar ui_snd_enableEq	snd_enableEq";
         exec "setfromdvar ui_outputConfig	snd_outputConfiguration";

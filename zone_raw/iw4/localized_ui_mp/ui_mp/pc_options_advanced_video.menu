@@ -603,14 +603,14 @@
       action
       {
         play mouse_click;
-        setLocalVarBool ui_showPicApply 1;
+        setLocalVarBool ui_showApply 1;
       }
-      dvar "ui_r_picmip_manual"
-      dvarFloatList { "@MENU_AUTOMATIC" 0 "@MENU_MANUAL" 1 }
+      dvar "ui_r_upscale"
+      dvarFloatList { "@MENU_UPSCALE_OFF_CAPS" 0 "@MENU_UPSCALE_PBRIFY_CAPS" 1 }
     }
     itemDef
     {
-      text "@MENU_TEXTURE_QUALITY_CAPS"
+      text "@MENU_UPSCALE_CAPS"
       rect -64 228 336 20 1 1
       decoration
       visible when (1);
@@ -626,7 +626,7 @@
       rect -64 248 280 20 1 1
       style 1
       type 12
-      visible when (dvarint (ui_r_picmip_manual));
+      visible when (1);
       disabled when (FUNC_31 ());
       textalign 4
       textalignx 292
@@ -648,15 +648,15 @@
         play mouse_click;
         setLocalVarBool ui_showPicApply 1;
       }
-      dvar "ui_r_picmip"
-      dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
+      dvar "ui_r_picmip_manual"
+      dvarFloatList { "@MENU_AUTOMATIC" 0 "@MENU_MANUAL" 1 }
     }
     itemDef
     {
-      text "@MENU_TEXTURE_RESOLUTION_CAPS"
+      text "@MENU_TEXTURE_QUALITY_CAPS"
       rect -64 248 336 20 1 1
       decoration
-      visible when (dvarint (ui_r_picmip_manual));
+      visible when (1);
       disabled when (FUNC_31 ());
       textalign 6
       textalignx -60
@@ -691,12 +691,12 @@
         play mouse_click;
         setLocalVarBool ui_showPicApply 1;
       }
-      dvar "ui_r_picmip_bump"
+      dvar "ui_r_picmip"
       dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
     }
     itemDef
     {
-      text "@MENU_NORMAL_MAP_RESOLUTION_CAPS"
+      text "@MENU_TEXTURE_RESOLUTION_CAPS"
       rect -64 268 336 20 1 1
       decoration
       visible when (dvarint (ui_r_picmip_manual));
@@ -734,13 +734,56 @@
         play mouse_click;
         setLocalVarBool ui_showPicApply 1;
       }
+      dvar "ui_r_picmip_bump"
+      dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
+    }
+    itemDef
+    {
+      text "@MENU_NORMAL_MAP_RESOLUTION_CAPS"
+      rect -64 288 336 20 1 1
+      decoration
+      visible when (dvarint (ui_r_picmip_manual));
+      disabled when (FUNC_31 ());
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      rect -64 308 280 20 1 1
+      style 1
+      type 12
+      visible when (dvarint (ui_r_picmip_manual));
+      disabled when (FUNC_31 ());
+      textalign 4
+      textalignx 292
+      textscale 0.375
+      textfont 3
+      disablecolor 0.6 0.55 0.55 1
+      background "popup_button_selection_bar"
+      onFocus
+      {
+        setItemColor self backcolor 0 0 0 1;
+        play mouse_over;
+      }
+      leaveFocus
+      {
+        setItemColor self backcolor 0 0 0 0;
+      }
+      action
+      {
+        play mouse_click;
+        setLocalVarBool ui_showPicApply 1;
+      }
       dvar "ui_r_picmip_spec"
       dvarFloatList { "@MENU_LOW" 3 "@MENU_NORMAL" 2 "@MENU_HIGH" 1 "@MENU_EXTRA" 0 }
     }
     itemDef
     {
       text "@MENU_SPECULAR_MAP_RESOLUTION_CAPS"
-      rect -64 288 336 20 1 1
+      rect -64 308 336 20 1 1
       decoration
       visible when (dvarint (ui_r_picmip_manual));
       disabled when (FUNC_31 ());

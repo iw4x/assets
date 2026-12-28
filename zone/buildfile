@@ -18,7 +18,7 @@
 # one for the language it runs in.
 #
 localized = iw4/localized_ui_mp
-zones     = iw4/code_post_gfx_mp iw4/common_mp iw4/patch_mp            \
+zones     = iw4/code_post_gfx_mp iw4/common_mp iw4/patch_mp iw4/upscale \
             iw3/common_mp iw3/opfor_desert iw3/patch_mp iw3/sas_urban   \
             iw3/sas_woodland iw3/spetsnaz_urban iw3/spetsnaz_woodland   \
             iw3/usmc_desert
@@ -35,8 +35,8 @@ permissive_menus =
 # names the zone without its project. This lets us declare the iwd as,
 # say, patch_mp.iwd next to the fastfile.
 #
-iwds = iw4/code_post_gfx_mp iw4/patch_mp iw3/opfor_desert iw3/patch_mp   \
-       iw3/sas_urban iw3/sas_woodland iw3/spetsnaz_urban                 \
+iwds = iw4/code_post_gfx_mp iw4/patch_mp iw4/upscale iw3/opfor_desert \
+       iw3/patch_mp iw3/sas_urban iw3/sas_woodland iw3/spetsnaz_urban \
        iw3/spetsnaz_woodland iw3/usmc_desert
 
 # Keep the complete set of language groups in the build graph.

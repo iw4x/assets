@@ -16,6 +16,7 @@
       if (!localvarint ("ui_showApply") && !localvarint ("ui_showPicApply"))
       {
         exec "exec options_graphics.cfg";
+        exec "setfromdvar ui_r_upscale r_upscale";
       }
       ExecNow "profile_menuDvarsSetup; resetViewport";
     }
