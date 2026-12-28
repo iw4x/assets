@@ -1,0 +1,49 @@
+{
+    "$schema": "http://openassettools.dev/schema/xmodel.v1.json",
+    "_game": "iw4",
+    "_type": "xmodel",
+    "_version": 2,
+    "boneInfo": [
+        {
+            "halfSize": [
+                24.242717742919922,
+                20.730531692504883,
+                14.447012901306152
+            ],
+            "midPoint": [
+                7.753054618835449,
+                -20.730531692504883,
+                -1.1300725936889648
+            ],
+            "radiusSquared": 1226.1805419921875
+        }
+    ],
+    "bounds": {
+        "halfSize": [
+            24.242717742919922,
+            18.217205047607422,
+            14.447012901306152
+        ],
+        "midPoint": [
+            7.753054618835449,
+            -23.243858337402344,
+            -1.1300725936889648
+        ]
+    },
+    "flags": 0,
+    "lods": [
+        {
+            "distance": 1000000.0,
+            "file": "model_export/prop_flag_brit_carry_lod0.glb",
+            "tileModes": [
+                2
+            ]
+        }
+    ],
+    "memUsage": 260,
+    "partClassification": [
+        0
+    ],
+    "radius": 41.97514724731445,
+    "type": "rigid"
+}

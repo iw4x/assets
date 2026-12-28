@@ -1,0 +1,46 @@
+{
+    "$schema": "http://openassettools.dev/schema/xmodel.v1.json",
+    "_game": "iw4",
+    "_type": "xmodel",
+    "_version": 2,
+    "boneInfo": [
+        {
+            "halfSize": [
+                27.372804641723633,
+                11.011833190917969,
+                49.052574157714844
+            ],
+            "midPoint": [
+                26.31439781188965,
+                4.411860942840576,
+                49.052574157714844
+            ],
+            "radiusSquared": 3276.68603515625
+        }
+    ],
+    "bounds": {
+        "halfSize": [
+            27.372804641723633,
+            11.011833190917969,
+            48.59366989135742
+        ],
+        "midPoint": [
+            26.31439781188965,
+            4.411860942840576,
+            49.511478424072266
+        ]
+    },
+    "flags": 0,
+    "lods": [
+        {
+            "distance": 1000000.0,
+            "file": "model_export/prop_flag_russian_lod0.glb"
+        }
+    ],
+    "memUsage": 260,
+    "partClassification": [
+        0
+    ],
+    "radius": 98.10617065429688,
+    "type": "rigid"
+}

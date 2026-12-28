@@ -1,0 +1,14 @@
+{
+  stateMap "passthrough"; // TODO
+
+  vertexShader 3.0 "vertcol_untextured_dtex_nofog.hlsl"
+  {
+  }
+
+  pixelShader 3.0 "vertcol_untextured_lin_nofog.hlsl"
+  {
+  }
+
+  vertex.position = code.position;
+  vertex.color[0] = code.color;
+}

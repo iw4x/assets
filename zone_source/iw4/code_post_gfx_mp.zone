@@ -6,6 +6,7 @@ image,3_cursor3
 
 structureddatadef,mp/playerdata.def
 rawfile,playlists_default.info
+stringtable,mp/factiontable.csv
 stringtable,mp/fonticons.csv
 menulist,ui/default.menu
 menulist,ui_mp/code.txt

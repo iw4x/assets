@@ -1,0 +1,272 @@
+{
+	map			"mp_iw3_backlot"
+	longname	"MPUI_BACKLOT"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_BACKLOT"
+	mapimage	"preview_mp_iw3_backlot"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_bloc"
+	longname	"MPUI_BLOC"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_BLOC"
+	mapimage	"preview_mp_iw3_bloc"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_bog"
+	longname	"MPUI_BOG"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_BOG"
+	mapimage	"preview_mp_iw3_bog"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_broadcast"
+	longname	"MPUI_BROADCAST"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_BROADCAST"
+	mapimage	"preview_mp_iw3_broadcast"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_carentan"
+	longname	"MPUI_CARENTAN"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_CARENTAN"
+	mapimage	"preview_mp_iw3_carentan"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_urban"
+	axischar	"iw3_spetsnaz_urban"
+	environment	"urban"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_cargoship"
+	longname	"MPUI_CARGOSHIP"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_CARGOSHIP"
+	mapimage	"preview_mp_iw3_cargoship"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_citystreets"
+	longname	"MPUI_CITYSTREETS"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_CITYSTREETS"
+	mapimage	"preview_mp_iw3_citystreets"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_convoy"
+	longname	"MPUI_CONVOY"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_CONVOY"
+	mapimage	"preview_mp_iw3_convoy"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_countdown"
+	longname	"MPUI_COUNTDOWN"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_COUNTDOWN"
+	mapimage	"preview_mp_iw3_countdown"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_crash"
+	longname	"MPUI_CRASH"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_CRASH"
+	mapimage	"preview_mp_iw3_crash"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_crash_snow"
+	longname	"MPUI_CRASH_SNOW"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_CRASH_SNOW"
+	mapimage	"preview_mp_iw3_crash_snow"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_creek"
+	longname	"MPUI_CREEK"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_CREEK"
+	mapimage	"preview_mp_iw3_creek"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_crossfire"
+	longname	"MPUI_CROSSFIRE"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_CROSSFIRE"
+	mapimage	"preview_mp_iw3_crossfire"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_farm"
+	longname	"MPUI_FARM"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_FARM"
+	mapimage	"preview_mp_iw3_farm"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_killhouse"
+	longname	"MPUI_KILLHOUSE"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_KILLHOUSE"
+	mapimage	"preview_mp_iw3_killhouse"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_overgrown"
+	longname	"MPUI_OVERGROWN"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_OVERGROWN"
+	mapimage	"preview_mp_iw3_overgrown"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_pipeline"
+	longname	"MPUI_PIPELINE"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_PIPELINE"
+	mapimage	"preview_mp_iw3_pipeline"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_shipment"
+	longname	"MPUI_SHIPMENT"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_SHIPMENT"
+	mapimage	"preview_mp_iw3_shipment"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_showdown"
+	longname	"MPUI_SHOWDOWN"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_SHOWDOWN"
+	mapimage	"preview_mp_iw3_showdown"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_strike"
+	longname	"MPUI_STRIKE"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_STRIKE"
+	mapimage	"preview_mp_iw3_strike"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_usmc_desert"
+	axischar	"iw3_opfor_desert"
+	environment	"desert"
+	useteamzones	"true"
+}
+
+{
+	map			"mp_iw3_vacant"
+	longname	"MPUI_VACANT"
+	gametype	"dm war sab sab2 dom sd sd2 hc thc ctf koth dd oneflag gtnw"
+	description	"MPUI_DESC_MAP_VACANT"
+	mapimage	"preview_mp_iw3_vacant"
+	mapoverlay	"compass_overlay_map_blank"
+	allieschar	"iw3_sas_woodland"
+	axischar	"iw3_spetsnaz_woodland"
+	environment	"forest"
+	useteamzones	"true"
+}

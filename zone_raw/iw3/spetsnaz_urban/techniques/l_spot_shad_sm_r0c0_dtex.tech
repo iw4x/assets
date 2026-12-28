@@ -1,0 +1,18 @@
+{
+  stateMap "passthrough"; // TODO
+
+  vertexShader 3.0 "l_point_sm_tc0_dtex.hlsl"
+  {
+  }
+
+  pixelShader 3.0 "l_spot_sm_r0c0.hlsl"
+  {
+    colorMapSampler = material.colorMap;
+    fogColorLinear = float4(0, 0, 0, 0);
+  }
+
+  vertex.position = code.position;
+  vertex.color[0] = code.color;
+  vertex.texcoord[0] = code.texcoord[0];
+  vertex.normal = code.normal;
+}

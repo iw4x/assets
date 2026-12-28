@@ -1,0 +1,13 @@
+{
+  stateMap "passthrough"; // TODO
+
+  vertexShader 3.0 "floatz_build.hlsl"
+  {
+  }
+
+  pixelShader 3.0 "floatz_build.hlsl"
+  {
+  }
+
+  vertex.position = code.position;
+}

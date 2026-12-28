@@ -1,0 +1,12 @@
+{
+    "_game": "iw4",
+    "_type": "vertexdecl",
+    "_version": 1,
+    "hasOptionalSource": false,
+    "streams": [
+        {
+            "dest": 0,
+            "source": 0
+        }
+    ]
+}
