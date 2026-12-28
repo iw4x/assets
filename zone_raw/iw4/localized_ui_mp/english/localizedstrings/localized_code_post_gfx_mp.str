@@ -3773,8 +3773,14 @@ LANG_ENGLISH        "Raises your rank and prestige to the highest level and comp
 REFERENCE           MENU_UNLOCK_ALL_WARNING
 LANG_ENGLISH        "Your current progress cannot be recovered."
 
+REFERENCE           MENU_RESET_STATS_TITLE
+LANG_ENGLISH        "Reset stats?"
 
+REFERENCE           MENU_RESET_STATS_TEXT
+LANG_ENGLISH        "Lowers your rank and prestige to the lowest level and clears your challenges, classes and accolades."
 
+REFERENCE           MENU_RESET_STATS_WARNING
+LANG_ENGLISH        "Your current progress cannot be recovered."
 
 REFERENCE           MPUI_OVERKILL
 LANG_ENGLISH        "Overkill"
@@ -4802,6 +4808,8 @@ LANG_ENGLISH        "Continue your advancement."
 REFERENCE           MPUI_DESC_UNLOCK_ALL
 LANG_ENGLISH        "Unlock all weapons, perks, titles and emblems."
 
+REFERENCE           MPUI_DESC_RESET_STATS
+LANG_ENGLISH        "Start over with the rank, challenges and classes of a new profile."
 
 REFERENCE           MPUI_MISSES
 LANG_ENGLISH        "Misses"
@@ -7539,6 +7547,8 @@ LANG_ENGLISH        "PRESTIGE MODE"
 REFERENCE           MPUI_UNLOCK_ALL_CAPS
 LANG_ENGLISH        "UNLOCK ALL"
 
+REFERENCE           MPUI_RESET_STATS_CAPS
+LANG_ENGLISH        "RESET STATS"
 
 REFERENCE           MP_BOMB_HAS_BEEN_RECOVERED
 LANG_ENGLISH        "The bomb has been recovered."

@@ -310,4 +310,5 @@ menu,createfavorite_popmenu
 menu,password_popmenu
 menu,serverinfo_popmenu
 menu,popup_unlock_all
+menu,popup_reset_stats
 localize,localized_code_post_gfx_mp
