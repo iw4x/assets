@@ -11,7 +11,7 @@
     fadeAmount 0.1
     onOpen
     {
-      open main_text;
+      open main_selection;
       setdvar ui_showEndOfGame 0;
     }
   }

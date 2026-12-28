@@ -19162,9 +19162,17 @@ LANG_ENGLISH        "Killhouse"
 REFERENCE           MPUI_DESC_MAP_KILLHOUSE
 LANG_ENGLISH        "Speedball style warehouse interior.  Great for small teams."
 
+REFERENCE           PATCH_UNRANKED_CAPS
+LANG_ENGLISH        "UNRANKED"
 
+REFERENCE           PATCH_RANKED_CAPS
+LANG_ENGLISH        "RANKED"
 
+REFERENCE           PATCH_DESC_UNRANKED
+LANG_ENGLISH        "Play unranked matches."
 
+REFERENCE           PATCH_DESC_RANKED
+LANG_ENGLISH        "Play ranked matches."
 
 REFERENCE           MENU_AIM_ACCELERATION_CAPS
 LANG_ENGLISH        "ACCELERATION"
