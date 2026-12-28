@@ -399,7 +399,7 @@
     }
     itemDef
     {
-      text "@MENU_MOVEMENT"
+      text "@MENU_MOVEMENT_CAPS"
       rect -64 28 280 20 1 1
       style 1
       type 1
@@ -427,7 +427,7 @@
     }
     itemDef
     {
-      text "@MENU_ACTIONS"
+      text "@MENU_ACTIONS_CAPS"
       rect -64 48 280 20 1 1
       style 1
       type 1
@@ -455,7 +455,7 @@
     }
     itemDef
     {
-      text "@MENU_LOOK"
+      text "@MENU_LOOK_CAPS"
       rect -64 68 280 20 1 1
       style 1
       type 1
@@ -483,7 +483,7 @@
     }
     itemDef
     {
-      text "@MENU_CHAT"
+      text "@MENU_CHAT_CAPS"
       rect -64 88 280 20 1 1
       style 1
       type 1
@@ -522,7 +522,7 @@
     }
     itemDef
     {
-      text "@MENU_RESTORE_DEFAULT_CONTROLS"
+      text "@MENU_RESTORE_DEFAULT_CONTROLS_CAPS"
       rect -64 108 280 20 1 1
       style 1
       type 1

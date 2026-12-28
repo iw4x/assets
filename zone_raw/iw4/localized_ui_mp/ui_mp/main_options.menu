@@ -168,7 +168,7 @@
     }
     itemDef
     {
-      text "@MENU_VIDEO"
+      text "@MENU_VIDEO_CAPS"
       group "mw2_button"
       rect -64 28 280 20 1 1
       style 1
@@ -230,7 +230,7 @@
     }
     itemDef
     {
-      text "@MENU_AUDIO"
+      text "@MENU_AUDIO_CAPS"
       group "mw2_button"
       rect -64 48 280 20 1 1
       style 1
@@ -291,7 +291,7 @@
     }
     itemDef
     {
-      text "@MENU_CONTROLS"
+      text "@MENU_CONTROLS_CAPS"
       group "mw2_button"
       rect -64 68 280 20 1 1
       style 1
@@ -352,7 +352,7 @@
     }
     itemDef
     {
-      text "@MENU_VOICE"
+      text "@MENU_VOICE_CAPS"
       group "mw2_button"
       rect -64 88 280 20 1 1
       style 1
@@ -414,7 +414,7 @@
     }
     itemDef
     {
-      text "@MENU_CHAT"
+      text "@MENU_CHAT_CAPS"
       group "mw2_button"
       rect -64 108 280 20 1 1
       style 1
@@ -486,7 +486,7 @@
     }
     itemDef
     {
-      text "@MENU_RESET_SYSTEM_DEFAULTS"
+      text "@MENU_RESET_SYSTEM_DEFAULTS_CAPS"
       group "mw2_button"
       rect -64 128 280 20 1 1
       style 1

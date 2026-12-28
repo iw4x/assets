@@ -178,7 +178,7 @@
     }
     itemDef
     {
-      text "@MENU_TEXT_CHAT"
+      text "@MENU_TEXT_CHAT_CAPS"
       rect -64 28 336 20 1 1
       decoration
       visible when (1);
@@ -217,7 +217,7 @@
     }
     itemDef
     {
-      text "@MENU_TEXT_TEAM_CHAT"
+      text "@MENU_TEXT_TEAM_CHAT_CAPS"
       rect -64 48 336 20 1 1
       decoration
       visible when (1);
@@ -256,7 +256,7 @@
     }
     itemDef
     {
-      text "@MENU_VOICE_CHAT_BUTTON"
+      text "@MENU_VOICE_CHAT_BUTTON_CAPS"
       rect -64 68 336 20 1 1
       decoration
       visible when (1);

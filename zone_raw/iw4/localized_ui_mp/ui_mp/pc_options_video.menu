@@ -265,7 +265,7 @@
     }
     itemDef
     {
-      text "@MENU_VIDEO_MODE"
+      text "@MENU_VIDEO_MODE_CAPS"
       rect -64 28 336 20 1 1
       decoration
       visible when (1);
@@ -347,7 +347,7 @@
     }
     itemDef
     {
-      text "@MENU_FULLSCREEN"
+      text "@MENU_FULLSCREEN_CAPS"
       rect -64 48 336 20 1 1
       decoration
       visible when (cantogglefullscreen ());
@@ -390,11 +390,11 @@
         setLocalVarBool ui_showApply 1;
       }
       dvar "ui_r_displayMode"
-      dvarStrList { "@MENU_MODE_FULLSCREEN" "fullscreen" "@MENU_MODE_WINDOWED_NO_BORDER" "windowed (no border)" "@MENU_MODE_WINDOWED" "windowed" }
+      dvarStrList { "@MENU_MODE_FULLSCREEN_CAPS" "fullscreen" "@MENU_MODE_WINDOWED_NO_BORDER_CAPS" "windowed (no border)" "@MENU_MODE_WINDOWED_CAPS" "windowed" }
     }
     itemDef
     {
-      text "@MENU_DISPLAY_MODE"
+      text "@MENU_DISPLAY_MODE_CAPS"
       rect -64 48 336 20 1 1
       decoration
       visible when (issteam ());
@@ -407,7 +407,7 @@
     }
     itemDef
     {
-      text "@MENU_BRIGHTNESS"
+      text "@MENU_BRIGHTNESS_CAPS"
       rect -64 68 336 20 1 1
       decoration
       visible when (!cantogglefullscreen ());
@@ -418,7 +418,7 @@
     }
     itemDef
     {
-      text "@MENU_ADVANCED_VIDEO"
+      text "@MENU_ADVANCED_VIDEO_CAPS"
       rect -64 108 280 20 1 1
       style 1
       type 1

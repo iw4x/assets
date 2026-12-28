@@ -551,23 +551,44 @@ LANG_ENGLISH        "Your account does not match between the Xbox App and Micros
 REFERENCE           MENU_AUDIO
 LANG_ENGLISH        "Audio"
 
+REFERENCE           MENU_AUDIO_CAPS
+LANG_ENGLISH        "AUDIO"
+
 REFERENCE           MENU_VIDEO
 LANG_ENGLISH        "Video"
+
+REFERENCE           MENU_VIDEO_CAPS
+LANG_ENGLISH        "VIDEO"
 
 REFERENCE           MENU_TEXT_TEAM_CHAT
 LANG_ENGLISH        "Text Team Chat"
 
+REFERENCE           MENU_TEXT_TEAM_CHAT_CAPS
+LANG_ENGLISH        "TEXT TEAM CHAT"
+
 REFERENCE           MENU_TEXT_CHAT
 LANG_ENGLISH        "Text Chat"
+
+REFERENCE           MENU_TEXT_CHAT_CAPS
+LANG_ENGLISH        "TEXT CHAT"
 
 REFERENCE           MENU_NVG_WATCH
 LANG_ENGLISH        "Night Vision/Stopwatch"
 
+REFERENCE           MENU_NVG_WATCH_CAPS
+LANG_ENGLISH        "NIGHT VISION/STOPWATCH"
+
 REFERENCE           MENU_INVENTORY_KILLSTREAK
 LANG_ENGLISH        "Inventory/Killstreak Reward"
 
+REFERENCE           MENU_INVENTORY_KILLSTREAK_CAPS
+LANG_ENGLISH        "INVENTORY/KILLSTREAK REWARD"
+
 REFERENCE           MENU_FRAG_EQUIPMENT
 LANG_ENGLISH        "Throw Frag/Use Equipment"
+
+REFERENCE           MENU_FRAG_EQUIPMENT_CAPS
+LANG_ENGLISH        "THROW FRAG/USE EQUIPMENT"
 
 REFERENCE           MENU_BRIGHTNESS_HINT_PC
 LANG_ENGLISH        "Brightness adjustment has no effect when playing in a window."
@@ -1064,6 +1085,9 @@ LANG_ENGLISH        "Sprint/Steady Sniper Rifle"
 REFERENCE           MENU_CHANGE_STANCE
 LANG_ENGLISH        "Change Stance"
 
+REFERENCE           MENU_CHANGE_STANCE_CAPS
+LANG_ENGLISH        "CHANGE STANCE"
+
 REFERENCE           MENU_NIGHT_VISION
 LANG_ENGLISH        "Night Vision"
 
@@ -1078,6 +1102,9 @@ LANG_ENGLISH        "TWO PLAYER SPLIT SCREEN"
 
 REFERENCE           MENU_DOF
 LANG_ENGLISH        "Depth of Field"
+
+REFERENCE           MENU_DOF_CAPS
+LANG_ENGLISH        "DEPTH OF FIELD"
 
 REFERENCE           MENU_PLAYERMATCH_PLAYLISTS
 LANG_ENGLISH        "Player Match Playlists"
@@ -1424,6 +1451,9 @@ LANG_ENGLISH        "Stay In This Party"
 REFERENCE           MENU_THROW_SPECIAL_GRENADE
 LANG_ENGLISH        "Throw Special Grenade"
 
+REFERENCE           MENU_THROW_SPECIAL_GRENADE_CAPS
+LANG_ENGLISH        "THROW SPECIAL GRENADE"
+
 REFERENCE           MENU_PLAYER4
 LANG_ENGLISH        "Player 4"
 
@@ -1721,6 +1751,9 @@ LANG_ENGLISH        "TM"
 REFERENCE           MENU_ZFEATHER_SMOKE
 LANG_ENGLISH        "Soften Smoke Edges"
 
+REFERENCE           MENU_ZFEATHER_SMOKE_CAPS
+LANG_ENGLISH        "SOFTEN SMOKE EDGES"
+
 REFERENCE           MENU_WAITING_FOR_PLAYER_TO_BE_READY
 LANG_ENGLISH        "Need 1 more player to be ready"
 
@@ -1922,6 +1955,9 @@ LANG_ENGLISH        "100 Points (Default)"
 REFERENCE           MENU_RESTORE_DEFAULT_CONTROLS
 LANG_ENGLISH        "Reset Controls"
 
+REFERENCE           MENU_RESTORE_DEFAULT_CONTROLS_CAPS
+LANG_ENGLISH        "RESET CONTROLS"
+
 REFERENCE           MENU_100_POINTS
 LANG_ENGLISH        "100 Points"
 
@@ -2006,6 +2042,9 @@ LANG_ENGLISH        "We need to find &&1 more players"
 REFERENCE           MENU_MOVE_BACK
 LANG_ENGLISH        "Move Back"
 
+REFERENCE           MENU_MOVE_BACK_CAPS
+LANG_ENGLISH        "MOVE BACK"
+
 REFERENCE           MENU_ROTATE_LEFT_RIGHT
 LANG_ENGLISH        "Rotate Left/Right"
 
@@ -2021,6 +2060,9 @@ LANG_ENGLISH        "Objectives/Menu"
 REFERENCE           MENU_FIRE_WEAPON
 LANG_ENGLISH        "Fire Weapon"
 
+REFERENCE           MENU_FIRE_WEAPON_CAPS
+LANG_ENGLISH        "FIRE WEAPON"
+
 REFERENCE           MENU_AIM_DOWN_SIGHT
 LANG_ENGLISH        "Aim Down Sight"
 
@@ -2029,6 +2071,9 @@ LANG_ENGLISH        "Throw Grenade"
 
 REFERENCE           MENU_SPRINT_HOLD_BREATH
 LANG_ENGLISH        "Sprint/Hold Breath"
+
+REFERENCE           MENU_SPRINT_HOLD_BREATH_CAPS
+LANG_ENGLISH        "SPRINT/HOLD BREATH"
 
 REFERENCE           MENU_STANCE_UP_JUMP
 LANG_ENGLISH        "Stance Up/Jump"
@@ -2042,14 +2087,26 @@ LANG_ENGLISH        "Joining Session"
 REFERENCE           MENU_WIDE_16_10
 LANG_ENGLISH        "Wide 16:10"
 
+REFERENCE           MENU_WIDE_16_10_CAPS
+LANG_ENGLISH        "WIDE 16:10"
+
 REFERENCE           MENU_STANDARD_4_3
 LANG_ENGLISH        "Standard 4:3"
+
+REFERENCE           MENU_STANDARD_4_3_CAPS
+LANG_ENGLISH        "STANDARD 4:3"
 
 REFERENCE           MENU_NORMAL_MAP_RESOLUTION
 LANG_ENGLISH        "Normal Map Resolution"
 
+REFERENCE           MENU_NORMAL_MAP_RESOLUTION_CAPS
+LANG_ENGLISH        "NORMAL MAP RESOLUTION"
+
 REFERENCE           MENU_TEXTURE_RESOLUTION
 LANG_ENGLISH        "Texture Resolution"
+
+REFERENCE           MENU_TEXTURE_RESOLUTION_CAPS
+LANG_ENGLISH        "TEXTURE RESOLUTION"
 
 REFERENCE           MENU_COMPLETED_VETERAN
 LANG_ENGLISH        "Completed Veteran"
@@ -2111,17 +2168,29 @@ LANG_ENGLISH        "Voice Chat:"
 REFERENCE           MENU_VOICE_CHAT_BUTTON
 LANG_ENGLISH        "Voice Chat"
 
+REFERENCE           MENU_VOICE_CHAT_BUTTON_CAPS
+LANG_ENGLISH        "VOICE CHAT"
+
 REFERENCE           MENU_VOICE
 LANG_ENGLISH        "Voice"
 
+REFERENCE           MENU_VOICE_CAPS
+LANG_ENGLISH        "VOICE"
+
 REFERENCE           MENU_VOICECHAT_LEVEL_INDICATOR
 LANG_ENGLISH        "Level Indicator"
+
+REFERENCE           MENU_VOICECHAT_LEVEL_INDICATOR_CAPS
+LANG_ENGLISH        "LEVEL INDICATOR"
 
 REFERENCE           MENU_VOICECHAT_LEVEL_ADJUST
 LANG_ENGLISH        "Level Adjust"
 
 REFERENCE           MENU_VOICECHAT_RECORD_LEVEL
 LANG_ENGLISH        "Record Level"
+
+REFERENCE           MENU_VOICECHAT_RECORD_LEVEL_CAPS
+LANG_ENGLISH        "RECORD LEVEL"
 
 REFERENCE           MENU_VOICECHAT
 LANG_ENGLISH        "Voice Chat"
@@ -2131,6 +2200,9 @@ LANG_ENGLISH        "Melee/Hold Breath"
 
 REFERENCE           MENU_HOLD_BREATH
 LANG_ENGLISH        "Hold Breath"
+
+REFERENCE           MENU_HOLD_BREATH_CAPS
+LANG_ENGLISH        "HOLD BREATH"
 
 REFERENCE           MENU_USE_ITEM
 LANG_ENGLISH        "Use Item:  "
@@ -2342,6 +2414,9 @@ LANG_ENGLISH        "All Pro"
 REFERENCE           MENU_BULLET_IMPACTS
 LANG_ENGLISH        "Bullet Impacts"
 
+REFERENCE           MENU_BULLET_IMPACTS_CAPS
+LANG_ENGLISH        "BULLET IMPACTS"
+
 REFERENCE           KEY_KP_EQUALS
 LANG_ENGLISH        "KP Equals"
 
@@ -2440,6 +2515,9 @@ LANG_ENGLISH        "Press ^3&&1^7 to toggle."
 
 REFERENCE           MENU_MASTER_VOLUME
 LANG_ENGLISH        "Volume"
+
+REFERENCE           MENU_MASTER_VOLUME_CAPS
+LANG_ENGLISH        "VOLUME"
 
 REFERENCE           KEY_JOY20
 LANG_ENGLISH        "Joystick 20"
@@ -2758,6 +2836,9 @@ LANG_ENGLISH        "Cannot be used with: &&1"
 
 REFERENCE           MENU_RAGDOLL
 LANG_ENGLISH        "Ragdoll"
+
+REFERENCE           MENU_RAGDOLL_CAPS
+LANG_ENGLISH        "RAGDOLL"
 
 REFERENCE           MPUI_SAVE_AND_EXIT
 LANG_ENGLISH        "Save and Exit"
@@ -4193,6 +4274,9 @@ LANG_ENGLISH        "Every 2 Rounds"
 REFERENCE           MENU_MOUSE_SENSITIVITY
 LANG_ENGLISH        "Mouse Sensitivity"
 
+REFERENCE           MENU_MOUSE_SENSITIVITY_CAPS
+LANG_ENGLISH        "MOUSE SENSITIVITY"
+
 REFERENCE           MPUI_RULES_NEVER
 LANG_ENGLISH        "Never"
 
@@ -4480,6 +4564,9 @@ LANG_ENGLISH        "I'm So Baked..."
 
 REFERENCE           MENU_HOLD_MOUSE_LOOK
 LANG_ENGLISH        "Hold Mouse Look"
+
+REFERENCE           MENU_HOLD_MOUSE_LOOK_CAPS
+LANG_ENGLISH        "HOLD MOUSE LOOK"
 
 REFERENCE           EXE_WAITINGFORMASTERSERVERRESPONSE
 LANG_ENGLISH        "Waiting for response from Master Server"
@@ -5192,6 +5279,9 @@ LANG_ENGLISH        "This Special Operation requires two players."
 REFERENCE           MENU_ENABLED
 LANG_ENGLISH        "Enabled"
 
+REFERENCE           MENU_ENABLED_CAPS
+LANG_ENGLISH        "ENABLED"
+
 REFERENCE           MPUI_NEW_TITLES_DESC
 LANG_ENGLISH        "New titles are available for your Callsign!"
 
@@ -5569,6 +5659,9 @@ LANG_ENGLISH        "Palace"
 
 REFERENCE           MENU_DISABLED
 LANG_ENGLISH        "Disabled"
+
+REFERENCE           MENU_DISABLED_CAPS
+LANG_ENGLISH        "DISABLED"
 
 REFERENCE           MPUI_MAIL_SUBJECT_TOO
 LANG_ENGLISH        "Target of oppurtunity eliminated!"
@@ -5995,6 +6088,9 @@ LANG_ENGLISH        "Playlist 18"
 
 REFERENCE           MENU_SPRINT
 LANG_ENGLISH        "Sprint"
+
+REFERENCE           MENU_SPRINT_CAPS
+LANG_ENGLISH        "SPRINT"
 
 REFERENCE           WEAPON_SA80_FMJ
 LANG_ENGLISH        "L86 LSW FMJ"
@@ -6797,6 +6893,9 @@ LANG_ENGLISH        "Defend Play"
 REFERENCE           MENU_SHADOWS
 LANG_ENGLISH        "Shadows"
 
+REFERENCE           MENU_SHADOWS_CAPS
+LANG_ENGLISH        "SHADOWS"
+
 REFERENCE           RANK_SSGT_FULL_N
 LANG_ENGLISH        "Staff Sergeant &&1"
 
@@ -7181,6 +7280,9 @@ LANG_ENGLISH        "Enemies have been eliminated"
 REFERENCE           MENU_FOUR_SPEAKERS
 LANG_ENGLISH        "4 Speakers"
 
+REFERENCE           MENU_FOUR_SPEAKERS_CAPS
+LANG_ENGLISH        "4 SPEAKERS"
+
 REFERENCE           EXE_MONTH_ABV_JUNE
 LANG_ENGLISH        "Jun"
 
@@ -7396,6 +7498,9 @@ LANG_ENGLISH        "The bomb has been recovered."
 
 REFERENCE           MENU_FULLSCREEN
 LANG_ENGLISH        "Full Screen"
+
+REFERENCE           MENU_FULLSCREEN_CAPS
+LANG_ENGLISH        "FULL SCREEN"
 
 REFERENCE           MPUI_DESC_FULLSCREEN
 LANG_ENGLISH        "Make the game fill your screen.  Choose No to play in a window the size of your Resolution."
@@ -7868,6 +7973,9 @@ LANG_ENGLISH        "Player kicked."
 REFERENCE           MENU_SECONDARY_INVENTORY
 LANG_ENGLISH        "Secondary Inventory"
 
+REFERENCE           MENU_SECONDARY_INVENTORY_CAPS
+LANG_ENGLISH        "SECONDARY INVENTORY"
+
 REFERENCE           MP_15TH
 LANG_ENGLISH        "15th"
 
@@ -8167,6 +8275,9 @@ LANG_ENGLISH        "You were kicked from the party."
 
 REFERENCE           MENU_SWITCH_WEAPON
 LANG_ENGLISH        "Switch Weapon"
+
+REFERENCE           MENU_SWITCH_WEAPON_CAPS
+LANG_ENGLISH        "SWITCH WEAPON"
 
 REFERENCE           PLATFORM_DYK_IW4_MSG16
 LANG_ENGLISH        "Destroy red flares to prevent an enemy Tactical Insertion."
@@ -8635,6 +8746,9 @@ LANG_ENGLISH        "Pick up the story where Modern Warfare™ ended and continue 
 
 REFERENCE           MENU_SCREEN_REFRESH_RATE
 LANG_ENGLISH        "Screen Refresh Rate"
+
+REFERENCE           MENU_SCREEN_REFRESH_RATE_CAPS
+LANG_ENGLISH        "SCREEN REFRESH RATE"
 
 REFERENCE           KEY_JOY14
 LANG_ENGLISH        "Joystick 14"
@@ -9563,6 +9677,9 @@ LANG_ENGLISH        "Num Lock"
 REFERENCE           MENU_MELEE_ATTACK
 LANG_ENGLISH        "Melee"
 
+REFERENCE           MENU_MELEE_ATTACK_CAPS
+LANG_ENGLISH        "MELEE"
+
 REFERENCE           RANK_SGT_FULL2
 LANG_ENGLISH        "Sergeant I"
 
@@ -9803,6 +9920,9 @@ LANG_ENGLISH        "^3+&&1"
 REFERENCE           MENU_WEAPON_ATTACHMENT
 LANG_ENGLISH        "Weapon Attachment"
 
+REFERENCE           MENU_WEAPON_ATTACHMENT_CAPS
+LANG_ENGLISH        "WEAPON ATTACHMENT"
+
 REFERENCE           MESSAGEBOX_IT_LOOKS_LIKE_YOU_ARE
 LANG_ENGLISH        "It looks like you are low on virtual memory. This can cause the game to run slowly and it may stop completely. It is highly recommended that you close some programs before running Modern Warfare 2. Do you want to run Modern Warfare 2 anyway?"
 
@@ -9892,6 +10012,9 @@ LANG_ENGLISH        "Amplify"
 
 REFERENCE           MENU_MOVEMENT
 LANG_ENGLISH        "Movement"
+
+REFERENCE           MENU_MOVEMENT_CAPS
+LANG_ENGLISH        "MOVEMENT"
 
 REFERENCE           MENU_WARNING_CHECKPOINT_RESET
 LANG_ENGLISH        "This will overwrite your current mission's progress.  Do you wish to continue?"
@@ -11777,6 +11900,9 @@ LANG_ENGLISH        "2. American"
 REFERENCE           MENU_STANDJUMP
 LANG_ENGLISH        "Stand/Jump"
 
+REFERENCE           MENU_STANDJUMP_CAPS
+LANG_ENGLISH        "STAND/JUMP"
+
 REFERENCE           MENU_MATCH_WILL_BEGIN
 LANG_ENGLISH        "The match is about to begin"
 
@@ -12494,6 +12620,9 @@ LANG_ENGLISH        "FAVELA"
 REFERENCE           MENU_FREE_LOOK
 LANG_ENGLISH        "Free Look"
 
+REFERENCE           MENU_FREE_LOOK_CAPS
+LANG_ENGLISH        "FREE LOOK"
+
 REFERENCE           WEAPON_FAMAS_ROF
 LANG_ENGLISH        "FAMAS Rapid Fire"
 
@@ -12508,6 +12637,9 @@ LANG_ENGLISH        "Assault Expert"
 
 REFERENCE           MENU_WIDE_16_9
 LANG_ENGLISH        "Wide 16:9"
+
+REFERENCE           MENU_WIDE_16_9_CAPS
+LANG_ENGLISH        "WIDE 16:9"
 
 REFERENCE           CHALLENGE_BLINDFIRE
 LANG_ENGLISH        "Blindfire"
@@ -12754,6 +12886,9 @@ LANG_ENGLISH        "Stinger Sonic Boom"
 
 REFERENCE           MENU_ADVANCED_VIDEO
 LANG_ENGLISH        "Advanced Video"
+
+REFERENCE           MENU_ADVANCED_VIDEO_CAPS
+LANG_ENGLISH        "ADVANCED VIDEO"
 
 REFERENCE           MPUI_DESC_ADVANCED_VIDEO
 LANG_ENGLISH        "Adjust Anti-aliasing, Shadows, Texture Quality, and other graphics settings."
@@ -13061,6 +13196,9 @@ LANG_ENGLISH        "Carnival"
 REFERENCE           MENU_DISPLAY_MODE
 LANG_ENGLISH        "Display Mode"
 
+REFERENCE           MENU_DISPLAY_MODE_CAPS
+LANG_ENGLISH        "DISPLAY MODE"
+
 REFERENCE           MPUI_DESC_DISPLAY_MODE
 LANG_ENGLISH        "Choose whether the game fills your screen or plays in a window the size of your Resolution."
 
@@ -13232,6 +13370,9 @@ LANG_ENGLISH        "USP .45 Tactical Knife"
 REFERENCE           MENU_INVERT_MOUSE
 LANG_ENGLISH        "Invert Mouse"
 
+REFERENCE           MENU_INVERT_MOUSE_CAPS
+LANG_ENGLISH        "INVERT MOUSE"
+
 REFERENCE           WEAPON_SPAS12_GRIP
 LANG_ENGLISH        "SPAS-12 Foregrip"
 
@@ -13240,6 +13381,9 @@ LANG_ENGLISH        "Striker Extended Mags"
 
 REFERENCE           MENU_WINDOWS_DEFAULT
 LANG_ENGLISH        "Windows Default"
+
+REFERENCE           MENU_WINDOWS_DEFAULT_CAPS
+LANG_ENGLISH        "WINDOWS DEFAULT"
 
 REFERENCE           CHALLENGE_SURGICAL_SMG
 LANG_ENGLISH        "Mach 5"
@@ -13369,6 +13513,9 @@ LANG_ENGLISH        "Custom Class 1"
 
 REFERENCE           MENU_ACTIONS
 LANG_ENGLISH        "Actions"
+
+REFERENCE           MENU_ACTIONS_CAPS
+LANG_ENGLISH        "ACTIONS"
 
 REFERENCE           PERKS_UPGRADE_DEADSILENCE
 LANG_ENGLISH        "+Silent Footsteps"
@@ -13571,6 +13718,9 @@ LANG_ENGLISH        "Gen."
 REFERENCE           MENU_AUTO
 LANG_ENGLISH        "Auto"
 
+REFERENCE           MENU_AUTO_CAPS
+LANG_ENGLISH        "AUTO"
+
 REFERENCE           EXE_MONTH_ABV_FEBRUARY
 LANG_ENGLISH        "Feb"
 
@@ -13726,6 +13876,9 @@ LANG_ENGLISH        "Kill an enemy by using bullet penetration to shoot an explo
 
 REFERENCE           MENU_LOOK_DOWN
 LANG_ENGLISH        "Look Down"
+
+REFERENCE           MENU_LOOK_DOWN_CAPS
+LANG_ENGLISH        "LOOK DOWN"
 
 REFERENCE           RANK_PVT_FULL2
 LANG_ENGLISH        "Private I"
@@ -14621,6 +14774,9 @@ LANG_ENGLISH        "Riot Shield"
 REFERENCE           MENU_RELOAD_WEAPON
 LANG_ENGLISH        "Reload"
 
+REFERENCE           MENU_RELOAD_WEAPON_CAPS
+LANG_ENGLISH        "RELOAD"
+
 REFERENCE           PERKS_DESC_SIEGE
 LANG_ENGLISH        "Immobile but greater accuracy."
 
@@ -14906,6 +15062,9 @@ LANG_ENGLISH        "Killstreaks require 1 less kill."
 REFERENCE           MENU_SPECULAR_MAP
 LANG_ENGLISH        "Specular Map"
 
+REFERENCE           MENU_SPECULAR_MAP_CAPS
+LANG_ENGLISH        "SPECULAR MAP"
+
 REFERENCE           PERKS_DESC_AC130
 LANG_ENGLISH        "7 killstreak for an AC130."
 
@@ -15043,6 +15202,9 @@ LANG_ENGLISH        "Track enemy locations."
 
 REFERENCE           MENU_ASPECT_RATIO
 LANG_ENGLISH        "Aspect Ratio"
+
+REFERENCE           MENU_ASPECT_RATIO_CAPS
+LANG_ENGLISH        "ASPECT RATIO"
 
 REFERENCE           PLAYERCARDS_TITLE_REVERSALOFFORTUNE
 LANG_ENGLISH        "Reversal of Fortune"
@@ -15227,6 +15389,9 @@ LANG_ENGLISH        "Get &&1 assists."
 REFERENCE           MENU_PRONE
 LANG_ENGLISH        "Prone"
 
+REFERENCE           MENU_PRONE_CAPS
+LANG_ENGLISH        "PRONE"
+
 REFERENCE           MENU_SP_SP_DC_WHITEHOUSE_DESC
 LANG_ENGLISH        "Retake Whiskey Hotel."
 
@@ -15358,6 +15523,9 @@ LANG_ENGLISH        "Airdrop a placeable Sentry Gun."
 
 REFERENCE           MENU_MODE_FULLSCREEN
 LANG_ENGLISH        "Fullscreen"
+
+REFERENCE           MENU_MODE_FULLSCREEN_CAPS
+LANG_ENGLISH        "FULLSCREEN"
 
 REFERENCE           MPUI_MOST_TACTICAL_INSERTIONS
 LANG_ENGLISH        "Most tactical insertions prevented"
@@ -15737,6 +15905,9 @@ LANG_ENGLISH        "Gen."
 REFERENCE           MENU_MONO
 LANG_ENGLISH        "Mono"
 
+REFERENCE           MENU_MONO_CAPS
+LANG_ENGLISH        "MONO"
+
 REFERENCE           SPLASHES_DESTROYED_UAV
 LANG_ENGLISH        "Destroyed UAV!"
 
@@ -15982,6 +16153,9 @@ LANG_ENGLISH        "Hold^3 &&1 ^7to plant explosives  "
 
 REFERENCE           MENU_FORWARD
 LANG_ENGLISH        "Forward"
+
+REFERENCE           MENU_FORWARD_CAPS
+LANG_ENGLISH        "FORWARD"
 
 REFERENCE           CHALLENGE_KILL_N_ENEMY_WITH_A_DROPPED
 LANG_ENGLISH        "Kill &&1 enemies with a dropped grenade from the Martyrdom Deathstreak."
@@ -16739,6 +16913,9 @@ LANG_ENGLISH        "Kill 3 different people with 3 different weapons in one lif
 REFERENCE           MENU_HOLD_AIM_DOWN_SIGHT
 LANG_ENGLISH        "Hold Aim Down the Sight"
 
+REFERENCE           MENU_HOLD_AIM_DOWN_SIGHT_CAPS
+LANG_ENGLISH        "HOLD AIM DOWN THE SIGHT"
+
 REFERENCE           CHALLENGE_OVERDRAFT
 LANG_ENGLISH        "Overdraft"
 
@@ -16864,6 +17041,9 @@ LANG_ENGLISH        "Challenges, Accolades, and Leaderboards."
 
 REFERENCE           MENU_TEXTURE_QUALITY
 LANG_ENGLISH        "Texture Quality"
+
+REFERENCE           MENU_TEXTURE_QUALITY_CAPS
+LANG_ENGLISH        "TEXTURE QUALITY"
 
 REFERENCE           MP_MINUS
 LANG_ENGLISH        "-"
@@ -17111,6 +17291,9 @@ LANG_ENGLISH        "Joystick 30"
 REFERENCE           MENU_STEREO
 LANG_ENGLISH        "Stereo"
 
+REFERENCE           MENU_STEREO_CAPS
+LANG_ENGLISH        "STEREO"
+
 REFERENCE           CHALLENGE_PRESTIGE_MARKSMAN_4
 LANG_ENGLISH        ": Veteran IV"
 
@@ -17122,6 +17305,9 @@ LANG_ENGLISH        ": Veteran X"
 
 REFERENCE           MENU_SPECULAR_MAP_RESOLUTION
 LANG_ENGLISH        "Specular Map Resolution"
+
+REFERENCE           MENU_SPECULAR_MAP_RESOLUTION_CAPS
+LANG_ENGLISH        "SPECULAR MAP RESOLUTION"
 
 REFERENCE           CHALLENGE_PRESTIGE_EXPERT_2
 LANG_ENGLISH        ": Master II"
@@ -17552,6 +17738,9 @@ LANG_ENGLISH        "Rolling Thunder"
 REFERENCE           MENU_CHAT
 LANG_ENGLISH        "Chat"
 
+REFERENCE           MENU_CHAT_CAPS
+LANG_ENGLISH        "CHAT"
+
 REFERENCE           WEAPON_RPD_ACOG
 LANG_ENGLISH        "RPD ACOG Sight"
 
@@ -17692,6 +17881,9 @@ LANG_ENGLISH        "Sound"
 
 REFERENCE           MENU_ANTIALIASING
 LANG_ENGLISH        "Anti-aliasing"
+
+REFERENCE           MENU_ANTIALIASING_CAPS
+LANG_ENGLISH        "ANTI-ALIASING"
 
 REFERENCE           MPUI_MACHINE_PISTOLS
 LANG_ENGLISH        "Machine Pistols"
@@ -17855,6 +18047,9 @@ LANG_ENGLISH        "Danger Close"
 REFERENCE           MENU_MODE_WINDOWED_NO_BORDER
 LANG_ENGLISH        "Windowed (No Border)"
 
+REFERENCE           MENU_MODE_WINDOWED_NO_BORDER_CAPS
+LANG_ENGLISH        "WINDOWED (NO BORDER)"
+
 REFERENCE           PLAYERCARDS_TITLE_HARDTOKILL
 LANG_ENGLISH        "Hard to Kill"
 
@@ -17912,6 +18107,9 @@ LANG_ENGLISH        "The Silent"
 REFERENCE           MENU_AIM_DOWN_THE_SIGHT
 LANG_ENGLISH        "Aim Down the Sight"
 
+REFERENCE           MENU_AIM_DOWN_THE_SIGHT_CAPS
+LANG_ENGLISH        "AIM DOWN THE SIGHT"
+
 REFERENCE           WEAPON_BARRETT_HEARTBEAT
 LANG_ENGLISH        "Barrett .50cal Heartbeat"
 
@@ -17923,6 +18121,9 @@ LANG_ENGLISH        "No Last Stand!"
 
 REFERENCE           MENU_SYNC_EVERY_FRAME
 LANG_ENGLISH        "Sync Every Frame"
+
+REFERENCE           MENU_SYNC_EVERY_FRAME_CAPS
+LANG_ENGLISH        "SYNC EVERY FRAME"
 
 REFERENCE           MPUI_KILLS
 LANG_ENGLISH        "Kills"
@@ -18028,6 +18229,9 @@ LANG_ENGLISH        "Your NAT Type:"
 
 REFERENCE           MENU_MUTE_ALL
 LANG_ENGLISH        "Mute All"
+
+REFERENCE           MENU_MUTE_ALL_CAPS
+LANG_ENGLISH        "MUTE ALL"
 
 REFERENCE           MPUI_DESC_KILLSTREAK_REWARDS
 LANG_ENGLISH        "Choose your rewards for getting killstreaks."
@@ -18140,6 +18344,9 @@ LANG_ENGLISH        "CONTROLS"
 REFERENCE           MENU_LOOK
 LANG_ENGLISH        "Look"
 
+REFERENCE           MENU_LOOK_CAPS
+LANG_ENGLISH        "LOOK"
+
 REFERENCE           MENU_SAVE_DEVICE
 LANG_ENGLISH        "Save Device"
 
@@ -18167,6 +18374,9 @@ LANG_ENGLISH        "Driver Info"
 REFERENCE           MENU_RESET_SYSTEM_DEFAULTS
 LANG_ENGLISH        "Optimal Video and Audio"
 
+REFERENCE           MENU_RESET_SYSTEM_DEFAULTS_CAPS
+LANG_ENGLISH        "OPTIMAL VIDEO AND AUDIO"
+
 REFERENCE           MENU_CREDITS
 LANG_ENGLISH        "Credits"
 
@@ -18188,6 +18398,9 @@ LANG_ENGLISH        "Set Recommended"
 REFERENCE           MENU_VIDEO_MODE
 LANG_ENGLISH        "Resolution"
 
+REFERENCE           MENU_VIDEO_MODE_CAPS
+LANG_ENGLISH        "RESOLUTION"
+
 REFERENCE           MPUI_DESC_VIDEO_MODE
 LANG_ENGLISH        "Choose how many pixels the game draws, which is also its size when windowed.  Higher resolutions look sharper but lower performance."
 
@@ -18199,6 +18412,9 @@ LANG_ENGLISH        "Longest life"
 
 REFERENCE           MENU_MODE_WINDOWED
 LANG_ENGLISH        "Windowed"
+
+REFERENCE           MENU_MODE_WINDOWED_CAPS
+LANG_ENGLISH        "WINDOWED"
 
 REFERENCE           MENU_CHARACTER_TEXTURES
 LANG_ENGLISH        "Character Textures"
@@ -18230,6 +18446,9 @@ LANG_ENGLISH        "Options - Controls"
 REFERENCE           MENU_LOOK_UP
 LANG_ENGLISH        "Look Up"
 
+REFERENCE           MENU_LOOK_UP_CAPS
+LANG_ENGLISH        "LOOK UP"
+
 REFERENCE           MPUI_I
 LANG_ENGLISH        "I: "
 
@@ -18242,11 +18461,17 @@ LANG_ENGLISH        "Mouse Look"
 REFERENCE           MENU_CENTER_VIEW
 LANG_ENGLISH        "Center View"
 
+REFERENCE           MENU_CENTER_VIEW_CAPS
+LANG_ENGLISH        "CENTER VIEW"
+
 REFERENCE           MENU_SELECT_LEVEL
 LANG_ENGLISH        "Select Level"
 
 REFERENCE           MENU_SMOOTH_MOUSE
 LANG_ENGLISH        "Smooth Mouse"
+
+REFERENCE           MENU_SMOOTH_MOUSE_CAPS
+LANG_ENGLISH        "SMOOTH MOUSE"
 
 REFERENCE           MP_NO_DEFEND_PLAYS_FOUND
 LANG_ENGLISH        "No defensive plays found"
@@ -18254,8 +18479,14 @@ LANG_ENGLISH        "No defensive plays found"
 REFERENCE           MENU_SHOW_OBJECTIVES_SCORES
 LANG_ENGLISH        "Show Objectives/Scores"
 
+REFERENCE           MENU_SHOW_OBJECTIVES_SCORES_CAPS
+LANG_ENGLISH        "SHOW OBJECTIVES/SCORES"
+
 REFERENCE           MENU_USE
 LANG_ENGLISH        "Use"
+
+REFERENCE           MENU_USE_CAPS
+LANG_ENGLISH        "USE"
 
 REFERENCE           MPUI_PERK_1
 LANG_ENGLISH        "Perk 1"
@@ -18287,8 +18518,14 @@ LANG_ENGLISH        ": Marksman III"
 REFERENCE           MENU_MOVE_LEFT
 LANG_ENGLISH        "Move Left"
 
+REFERENCE           MENU_MOVE_LEFT_CAPS
+LANG_ENGLISH        "MOVE LEFT"
+
 REFERENCE           MENU_MOVE_RIGHT
 LANG_ENGLISH        "Move Right"
+
+REFERENCE           MENU_MOVE_RIGHT_CAPS
+LANG_ENGLISH        "MOVE RIGHT"
 
 REFERENCE           MPUI_QUARRY_CAPS
 LANG_ENGLISH        "QUARRY"
@@ -18298,6 +18535,9 @@ LANG_ENGLISH        "Lean Right"
 
 REFERENCE           MENU_CROUCH
 LANG_ENGLISH        "Crouch"
+
+REFERENCE           MENU_CROUCH_CAPS
+LANG_ENGLISH        "CROUCH"
 
 REFERENCE           PLATFORM_UI_SELECTBUTTON_ENABLE
 LANG_ENGLISH        "Press ^3&&1^7 to enable."
@@ -18323,17 +18563,32 @@ LANG_ENGLISH        "Smasher"
 REFERENCE           MENU_HOLD_DOWN_CROUCH
 LANG_ENGLISH        "Hold Crouch"
 
+REFERENCE           MENU_HOLD_DOWN_CROUCH_CAPS
+LANG_ENGLISH        "HOLD CROUCH"
+
 REFERENCE           MENU_HOLD_DOWN_PRONE
 LANG_ENGLISH        "Hold Prone"
+
+REFERENCE           MENU_HOLD_DOWN_PRONE_CAPS
+LANG_ENGLISH        "HOLD PRONE"
 
 REFERENCE           MENU_TURN_LEFT
 LANG_ENGLISH        "Turn Left"
 
+REFERENCE           MENU_TURN_LEFT_CAPS
+LANG_ENGLISH        "TURN LEFT"
+
 REFERENCE           MENU_TURN_RIGHT
 LANG_ENGLISH        "Turn Right"
 
+REFERENCE           MENU_TURN_RIGHT_CAPS
+LANG_ENGLISH        "TURN RIGHT"
+
 REFERENCE           MENU_STRAFE
 LANG_ENGLISH        "Hold Strafe"
+
+REFERENCE           MENU_STRAFE_CAPS
+LANG_ENGLISH        "HOLD STRAFE"
 
 REFERENCE           MENU_JOIN_SERVER_CAP
 LANG_ENGLISH        "JOIN SERVER"
@@ -18370,6 +18625,9 @@ LANG_ENGLISH        ": Holographic Sight"
 
 REFERENCE           MENU_SPEAKER_CONFIG
 LANG_ENGLISH        "Speaker Config"
+
+REFERENCE           MENU_SPEAKER_CONFIG_CAPS
+LANG_ENGLISH        "SPEAKER CONFIG"
 
 REFERENCE           MENU_THIS_WILL_APPLY_SOUND
 LANG_ENGLISH        "This will apply sound"
@@ -18625,6 +18883,9 @@ LANG_ENGLISH        "Get Real"
 
 REFERENCE           MENU_FIVE_ONE_SPEAKERS
 LANG_ENGLISH        "5.1 Speakers"
+
+REFERENCE           MENU_FIVE_ONE_SPEAKERS_CAPS
+LANG_ENGLISH        "5.1 SPEAKERS"
 
 REFERENCE           MPUI_DESC_MAP_NIGHTSHIFT
 LANG_ENGLISH        "Urban city fighting.  In and out of apartments close range engagements."

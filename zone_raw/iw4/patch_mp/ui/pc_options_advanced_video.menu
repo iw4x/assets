@@ -360,11 +360,11 @@
         setLocalVarBool ui_showApply 1;
       }
       dvar "ui_r_aspectratio"
-      dvarStrList { "@MENU_AUTO" "auto" "@MENU_STANDARD_4_3" "standard" "@MENU_WIDE_16_10" "wide 16:10" "@MENU_WIDE_16_9" "wide 16:9" }
+      dvarStrList { "@MENU_AUTO_CAPS" "auto" "@MENU_STANDARD_4_3_CAPS" "standard" "@MENU_WIDE_16_10_CAPS" "wide 16:10" "@MENU_WIDE_16_9_CAPS" "wide 16:9" }
     }
     itemDef
     {
-      text "@MENU_ASPECT_RATIO"
+      text "@MENU_ASPECT_RATIO_CAPS"
       rect -64 28 336 20 1 1
       decoration
       visible when (1);
@@ -407,7 +407,7 @@
     }
     itemDef
     {
-      text "@MENU_ANTIALIASING"
+      text "@MENU_ANTIALIASING_CAPS"
       rect -64 48 336 20 1 1
       decoration
       visible when (1);
@@ -450,7 +450,7 @@
     }
     itemDef
     {
-      text "@MENU_SCREEN_REFRESH_RATE"
+      text "@MENU_SCREEN_REFRESH_RATE_CAPS"
       rect -64 68 336 20 1 1
       decoration
       visible when (1);
@@ -492,7 +492,7 @@
     }
     itemDef
     {
-      text "@MENU_SYNC_EVERY_FRAME"
+      text "@MENU_SYNC_EVERY_FRAME_CAPS"
       rect -64 88 336 20 1 1
       decoration
       visible when (1);
@@ -541,7 +541,7 @@
     }
     itemDef
     {
-      text "@MENU_SHADOWS"
+      text "@MENU_SHADOWS_CAPS"
       rect -64 108 336 20 1 1
       decoration
       visible when (1);
@@ -578,7 +578,7 @@
     }
     itemDef
     {
-      text "@MENU_SPECULAR_MAP"
+      text "@MENU_SPECULAR_MAP_CAPS"
       rect -64 128 336 20 1 1
       decoration
       visible when (1);
@@ -615,7 +615,7 @@
     }
     itemDef
     {
-      text "@MENU_DOF"
+      text "@MENU_DOF_CAPS"
       rect -64 148 336 20 1 1
       decoration
       visible when (1);
@@ -662,7 +662,7 @@
     }
     itemDef
     {
-      text "@MENU_ZFEATHER_SMOKE"
+      text "@MENU_ZFEATHER_SMOKE_CAPS"
       rect -64 168 336 20 1 1
       decoration
       visible when (1);
@@ -699,7 +699,7 @@
     }
     itemDef
     {
-      text "@MENU_RAGDOLL"
+      text "@MENU_RAGDOLL_CAPS"
       rect -64 188 336 20 1 1
       decoration
       visible when (1);
@@ -736,7 +736,7 @@
     }
     itemDef
     {
-      text "@MENU_BULLET_IMPACTS"
+      text "@MENU_BULLET_IMPACTS_CAPS"
       rect -64 208 336 20 1 1
       decoration
       visible when (1);
@@ -787,7 +787,7 @@
     }
     itemDef
     {
-      text "@MENU_TEXTURE_QUALITY"
+      text "@MENU_TEXTURE_QUALITY_CAPS"
       rect -64 228 336 20 1 1
       decoration
       visible when (1);
@@ -830,7 +830,7 @@
     }
     itemDef
     {
-      text "@MENU_TEXTURE_RESOLUTION"
+      text "@MENU_TEXTURE_RESOLUTION_CAPS"
       rect -64 248 336 20 1 1
       decoration
       visible when (dvarint (ui_r_picmip_manual));
@@ -873,7 +873,7 @@
     }
     itemDef
     {
-      text "@MENU_NORMAL_MAP_RESOLUTION"
+      text "@MENU_NORMAL_MAP_RESOLUTION_CAPS"
       rect -64 268 336 20 1 1
       decoration
       visible when (dvarint (ui_r_picmip_manual));
@@ -916,7 +916,7 @@
     }
     itemDef
     {
-      text "@MENU_SPECULAR_MAP_RESOLUTION"
+      text "@MENU_SPECULAR_MAP_RESOLUTION_CAPS"
       rect -64 288 336 20 1 1
       decoration
       visible when (dvarint (ui_r_picmip_manual));

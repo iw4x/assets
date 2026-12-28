@@ -180,7 +180,7 @@
     }
     itemDef
     {
-      text "@MENU_FORWARD"
+      text "@MENU_FORWARD_CAPS"
       rect -64 28 336 20 1 1
       decoration
       visible when (1);
@@ -219,7 +219,7 @@
     }
     itemDef
     {
-      text "@MENU_MOVE_BACK"
+      text "@MENU_MOVE_BACK_CAPS"
       rect -64 48 336 20 1 1
       decoration
       visible when (1);
@@ -258,7 +258,7 @@
     }
     itemDef
     {
-      text "@MENU_MOVE_LEFT"
+      text "@MENU_MOVE_LEFT_CAPS"
       rect -64 68 336 20 1 1
       decoration
       visible when (1);
@@ -297,7 +297,7 @@
     }
     itemDef
     {
-      text "@MENU_MOVE_RIGHT"
+      text "@MENU_MOVE_RIGHT_CAPS"
       rect -64 88 336 20 1 1
       decoration
       visible when (1);
@@ -336,7 +336,7 @@
     }
     itemDef
     {
-      text "@MENU_STANDJUMP"
+      text "@MENU_STANDJUMP_CAPS"
       rect -64 108 336 20 1 1
       decoration
       visible when (1);
@@ -375,7 +375,7 @@
     }
     itemDef
     {
-      text "@MENU_CROUCH"
+      text "@MENU_CROUCH_CAPS"
       rect -64 128 336 20 1 1
       decoration
       visible when (1);
@@ -414,7 +414,7 @@
     }
     itemDef
     {
-      text "@MENU_PRONE"
+      text "@MENU_PRONE_CAPS"
       rect -64 148 336 20 1 1
       decoration
       visible when (1);
@@ -453,7 +453,7 @@
     }
     itemDef
     {
-      text "@MENU_SPRINT_HOLD_BREATH"
+      text "@MENU_SPRINT_HOLD_BREATH_CAPS"
       rect -64 168 336 20 1 1
       decoration
       visible when (1);
@@ -502,7 +502,7 @@
     }
     itemDef
     {
-      text "@MENU_HOLD_DOWN_CROUCH"
+      text "@MENU_HOLD_DOWN_CROUCH_CAPS"
       rect -64 208 336 20 1 1
       decoration
       visible when (1);
@@ -541,7 +541,7 @@
     }
     itemDef
     {
-      text "@MENU_HOLD_DOWN_PRONE"
+      text "@MENU_HOLD_DOWN_PRONE_CAPS"
       rect -64 228 336 20 1 1
       decoration
       visible when (1);
@@ -580,7 +580,7 @@
     }
     itemDef
     {
-      text "@MENU_CHANGE_STANCE"
+      text "@MENU_CHANGE_STANCE_CAPS"
       rect -64 248 336 20 1 1
       decoration
       visible when (1);
@@ -619,7 +619,7 @@
     }
     itemDef
     {
-      text "@MENU_SPRINT"
+      text "@MENU_SPRINT_CAPS"
       rect -64 268 336 20 1 1
       decoration
       visible when (1);
@@ -658,7 +658,7 @@
     }
     itemDef
     {
-      text "@MENU_HOLD_BREATH"
+      text "@MENU_HOLD_BREATH_CAPS"
       rect -64 288 336 20 1 1
       decoration
       visible when (1);
@@ -697,7 +697,7 @@
     }
     itemDef
     {
-      text "@MENU_TURN_LEFT"
+      text "@MENU_TURN_LEFT_CAPS"
       rect -64 308 336 20 1 1
       decoration
       visible when (1);
@@ -736,7 +736,7 @@
     }
     itemDef
     {
-      text "@MENU_TURN_RIGHT"
+      text "@MENU_TURN_RIGHT_CAPS"
       rect -64 328 336 20 1 1
       decoration
       visible when (1);
@@ -775,7 +775,7 @@
     }
     itemDef
     {
-      text "@MENU_STRAFE"
+      text "@MENU_STRAFE_CAPS"
       rect -64 348 336 20 1 1
       decoration
       visible when (1);

@@ -183,7 +183,7 @@
     }
     itemDef
     {
-      text "@MENU_MOUSE_SENSITIVITY"
+      text "@MENU_MOUSE_SENSITIVITY_CAPS"
       rect -64 28 336 20 1 1
       decoration
       visible when (1);
@@ -221,7 +221,7 @@
     }
     itemDef
     {
-      text "@MENU_INVERT_MOUSE"
+      text "@MENU_INVERT_MOUSE_CAPS"
       rect -64 48 336 20 1 1
       decoration
       visible when (1);
@@ -268,7 +268,7 @@
     }
     itemDef
     {
-      text "@MENU_SMOOTH_MOUSE"
+      text "@MENU_SMOOTH_MOUSE_CAPS"
       rect -64 88 336 20 1 1
       decoration
       visible when (1);
@@ -305,7 +305,7 @@
     }
     itemDef
     {
-      text "@MENU_FREE_LOOK"
+      text "@MENU_FREE_LOOK_CAPS"
       rect -64 108 336 20 1 1
       decoration
       visible when (1);
@@ -344,7 +344,7 @@
     }
     itemDef
     {
-      text "@MENU_LOOK_UP"
+      text "@MENU_LOOK_UP_CAPS"
       rect -64 128 336 20 1 1
       decoration
       visible when (1);
@@ -383,7 +383,7 @@
     }
     itemDef
     {
-      text "@MENU_LOOK_DOWN"
+      text "@MENU_LOOK_DOWN_CAPS"
       rect -64 148 336 20 1 1
       decoration
       visible when (1);
@@ -422,7 +422,7 @@
     }
     itemDef
     {
-      text "@MENU_HOLD_MOUSE_LOOK"
+      text "@MENU_HOLD_MOUSE_LOOK_CAPS"
       rect -64 168 336 20 1 1
       decoration
       visible when (1);
@@ -461,7 +461,7 @@
     }
     itemDef
     {
-      text "@MENU_CENTER_VIEW"
+      text "@MENU_CENTER_VIEW_CAPS"
       rect -64 188 336 20 1 1
       decoration
       visible when (1);

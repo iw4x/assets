@@ -218,7 +218,7 @@
     }
     itemDef
     {
-      text "@MENU_DISABLED"
+      text "@MENU_DISABLED_CAPS"
       rect -64 88 280 20 1 1
       style 1
       decoration
@@ -245,7 +245,7 @@
     }
     itemDef
     {
-      text "@MENU_ENABLED"
+      text "@MENU_ENABLED_CAPS"
       rect -64 88 280 20 1 1
       style 1
       decoration
@@ -343,7 +343,7 @@
     }
     itemDef
     {
-      text "@MENU_MASTER_VOLUME"
+      text "@MENU_MASTER_VOLUME_CAPS"
       rect -64 28 336 20 1 1
       decoration
       visible when (1);
@@ -380,11 +380,11 @@
         setLocalVarBool ui_showAudioApply 1;
       }
       dvar "ui_outputConfig"
-      dvarStrList { "@MENU_WINDOWS_DEFAULT" "Windows default" "@MENU_MONO" "Mono" "@MENU_STEREO" "Stereo" "@MENU_FOUR_SPEAKERS" "4 speakers" "@MENU_FIVE_ONE_SPEAKERS" "5.1 speakers" }
+      dvarStrList { "@MENU_WINDOWS_DEFAULT_CAPS" "Windows default" "@MENU_MONO_CAPS" "Mono" "@MENU_STEREO_CAPS" "Stereo" "@MENU_FOUR_SPEAKERS_CAPS" "4 speakers" "@MENU_FIVE_ONE_SPEAKERS_CAPS" "5.1 speakers" }
     }
     itemDef
     {
-      text "@MENU_SPEAKER_CONFIG"
+      text "@MENU_SPEAKER_CONFIG_CAPS"
       rect -64 48 336 20 1 1
       decoration
       visible when (1);
@@ -397,7 +397,7 @@
     }
     itemDef
     {
-      text "@MENU_SUBTITLES"
+      text "@MENU_SUBTITLES_CAPS"
       rect -64 88 336 20 1 1
       decoration
       visible when (!dvarbool (ui_multiplayer));

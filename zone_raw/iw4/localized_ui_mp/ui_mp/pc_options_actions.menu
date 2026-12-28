@@ -180,7 +180,7 @@
     }
     itemDef
     {
-      text "@MENU_FIRE_WEAPON"
+      text "@MENU_FIRE_WEAPON_CAPS"
       rect -64 28 336 20 1 1
       decoration
       visible when (1);
@@ -219,7 +219,7 @@
     }
     itemDef
     {
-      text "@MENU_AIM_DOWN_THE_SIGHT"
+      text "@MENU_AIM_DOWN_THE_SIGHT_CAPS"
       rect -64 48 336 20 1 1
       decoration
       visible when (1);
@@ -258,7 +258,7 @@
     }
     itemDef
     {
-      text "@MENU_HOLD_AIM_DOWN_SIGHT"
+      text "@MENU_HOLD_AIM_DOWN_SIGHT_CAPS"
       rect -64 68 336 20 1 1
       decoration
       visible when (1);
@@ -297,7 +297,7 @@
     }
     itemDef
     {
-      text "@MENU_RELOAD_WEAPON"
+      text "@MENU_RELOAD_WEAPON_CAPS"
       rect -64 88 336 20 1 1
       decoration
       visible when (1);
@@ -336,7 +336,7 @@
     }
     itemDef
     {
-      text "@MENU_SWITCH_WEAPON"
+      text "@MENU_SWITCH_WEAPON_CAPS"
       rect -64 108 336 20 1 1
       decoration
       visible when (1);
@@ -375,7 +375,7 @@
     }
     itemDef
     {
-      text "@MENU_MELEE_ATTACK"
+      text "@MENU_MELEE_ATTACK_CAPS"
       rect -64 128 336 20 1 1
       decoration
       visible when (1);
@@ -414,7 +414,7 @@
     }
     itemDef
     {
-      text "@MENU_USE"
+      text "@MENU_USE_CAPS"
       rect -64 148 336 20 1 1
       decoration
       visible when (1);
@@ -453,7 +453,7 @@
     }
     itemDef
     {
-      text "@MENU_FRAG_EQUIPMENT"
+      text "@MENU_FRAG_EQUIPMENT_CAPS"
       rect -64 168 336 20 1 1
       decoration
       visible when (1);
@@ -492,7 +492,7 @@
     }
     itemDef
     {
-      text "@MENU_THROW_SPECIAL_GRENADE"
+      text "@MENU_THROW_SPECIAL_GRENADE_CAPS"
       rect -64 188 336 20 1 1
       decoration
       visible when (1);
@@ -531,7 +531,7 @@
     }
     itemDef
     {
-      text "@MENU_WEAPON_ATTACHMENT"
+      text "@MENU_WEAPON_ATTACHMENT_CAPS"
       rect -64 208 336 20 1 1
       decoration
       visible when (1);
@@ -570,7 +570,7 @@
     }
     itemDef
     {
-      text "@MENU_INVENTORY_KILLSTREAK"
+      text "@MENU_INVENTORY_KILLSTREAK_CAPS"
       rect -64 228 336 20 1 1
       decoration
       visible when (1);
@@ -609,7 +609,7 @@
     }
     itemDef
     {
-      text "@MENU_SECONDARY_INVENTORY"
+      text "@MENU_SECONDARY_INVENTORY_CAPS"
       rect -64 248 336 20 1 1
       decoration
       visible when (1);
@@ -648,7 +648,7 @@
     }
     itemDef
     {
-      text "@MENU_NVG_WATCH"
+      text "@MENU_NVG_WATCH_CAPS"
       rect -64 268 336 20 1 1
       decoration
       visible when (1);
@@ -697,7 +697,7 @@
     }
     itemDef
     {
-      text "@MENU_SHOW_OBJECTIVES_SCORES"
+      text "@MENU_SHOW_OBJECTIVES_SCORES_CAPS"
       rect -64 308 336 20 1 1
       decoration
       visible when (1);
