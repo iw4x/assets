@@ -485,6 +485,7 @@
       {
         play mouse_click;
         open pc_options_brightness;
+        close self;
       }
     }
     itemDef
@@ -588,6 +589,7 @@
       action
       {
         open pc_options_advanced_video;
+        close self;
       }
       onFocus
       {

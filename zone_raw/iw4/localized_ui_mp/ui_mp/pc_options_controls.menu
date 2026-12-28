@@ -256,6 +256,7 @@
       {
         play mouse_click;
         open pc_options_movement;
+        close self;
       }
     }
     itemDef
@@ -284,6 +285,7 @@
       {
         play mouse_click;
         open pc_options_actions;
+        close self;
       }
     }
     itemDef
@@ -312,6 +314,7 @@
       {
         play mouse_click;
         open pc_options_look;
+        close self;
       }
     }
     itemDef
@@ -341,6 +344,7 @@
       {
         play mouse_click;
         open controls_multi;
+        close self;
       }
     }
     itemDef

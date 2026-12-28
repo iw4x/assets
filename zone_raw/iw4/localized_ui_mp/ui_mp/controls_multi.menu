@@ -3,6 +3,7 @@
   {
     name "controls_multi"
     rect 0 0 640 480 0 0
+    blurWorld 7
     focuscolor 1 1 1 1
     fadeClamp 1
     fadeCycle 1
@@ -15,6 +16,7 @@
     onClose
     {
       setLocalVarBool ui_hideBack 0;
+      open pc_options_controls;
     }
     onESC
     {
