@@ -529,9 +529,70 @@
     }
     itemDef
     {
-      text "@MENU_VOICE_CAPS"
+      text "@MENU_GAMEPAD_CAPS"
       group "mw2_button"
       rect -64 88 280 20 1 1
+      style 1
+      type 1
+      visible when (1);
+      textalign 6
+      textalignx -4
+      textscale 0.375
+      textfont 3
+      disablecolor 0.6 0.55 0.55 1
+      background "popup_button_selection_bar"
+      onFocus
+      {
+        play mouse_over;
+        if (dvarstring (gameMode) != "mp")
+        {
+          setItemColor mw2_button backcolor 0 0 0 0;
+        }
+        setItemColor self backcolor 0 0 0 1;
+        setLocalVarBool ui_menuAButton 1;
+        setLocalVarFloat ui_popupYPos getfocuseditemy ();
+      }
+      leaveFocus
+      {
+        setItemColor self backcolor 0 0 0 0.0;
+        setLocalVarString ui_hint_text "@NULL_EMPTY";
+        setLocalVarBool ui_menuAButton 0;
+      }
+      action
+      {
+        play mouse_click;
+        close pc_options_video;
+        close pc_options_voice;
+        close pc_options_advanced_video;
+        close options_texture_quality;
+        close pc_options_audio;
+        close pc_options_movement;
+        close pc_options_controls;
+        close options_look;
+        close options_move;
+        close options_shoot;
+        close options_misc;
+        close options_sound;
+        close options_game;
+        close options_view;
+        close options_defaults;
+        close options_driverinfo;
+        close options_credits;
+        close options_graphics_defaults;
+        close options_control_defaults;
+        close controls_multi;
+        close pc_options_audio;
+        close pc_options_video;
+        close pc_options_chat;
+        close main_options;
+        open pc_options_gamepad;
+      }
+    }
+    itemDef
+    {
+      text "@MENU_VOICE_CAPS"
+      group "mw2_button"
+      rect -64 108 280 20 1 1
       style 1
       type 1
       visible when (1);
@@ -593,7 +654,7 @@
     {
       text "@MENU_CHAT_CAPS"
       group "mw2_button"
-      rect -64 108 280 20 1 1
+      rect -64 128 280 20 1 1
       style 1
       type 1
       visible when (1);
@@ -653,7 +714,7 @@
     }
     itemDef
     {
-      rect 0 128 216 1 1 1
+      rect 0 148 216 1 1 1
       style 3
       decoration
       visible when (1);
@@ -665,7 +726,7 @@
     {
       text "@MENU_RESET_SYSTEM_DEFAULTS_CAPS"
       group "mw2_button"
-      rect -64 128 280 20 1 1
+      rect -64 148 280 20 1 1
       style 1
       type 1
       visible when (1);

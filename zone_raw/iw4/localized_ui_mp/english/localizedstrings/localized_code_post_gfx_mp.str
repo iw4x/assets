@@ -614,10 +614,14 @@ LANG_ENGLISH        "Losing Ground"
 REFERENCE           MENU_NOMAD_ALT
 LANG_ENGLISH        "N0M4D Flipped"
 
+REFERENCE           MENU_NOMAD_ALT_CAPS
+LANG_ENGLISH        "N0M4D FLIPPED"
 
 REFERENCE           MENU_NOMAD
 LANG_ENGLISH        "N0M4D"
 
+REFERENCE           MENU_NOMAD_CAPS
+LANG_ENGLISH        "N0M4D"
 
 REFERENCE           MENU_POPUP_INVITE_SENT
 LANG_ENGLISH        "Invite Sent"
@@ -1222,14 +1226,20 @@ LANG_ENGLISH        ">>>"
 REFERENCE           MENU_TACTICAL_ALT
 LANG_ENGLISH        "Tactical Flipped"
 
+REFERENCE           MENU_TACTICAL_ALT_CAPS
+LANG_ENGLISH        "TACTICAL FLIPPED"
 
 REFERENCE           MENU_LEFTY_ALT
 LANG_ENGLISH        "Lefty Flipped"
 
+REFERENCE           MENU_LEFTY_ALT_CAPS
+LANG_ENGLISH        "LEFTY FLIPPED"
 
 REFERENCE           MENU_DEFAULT_ALT
 LANG_ENGLISH        "Default Flipped"
 
+REFERENCE           MENU_DEFAULT_ALT_CAPS
+LANG_ENGLISH        "DEFAULT FLIPPED"
 
 REFERENCE           MENU_PRESS_START_TO_SKIP
 LANG_ENGLISH        "Press START button to skip"
@@ -2164,6 +2174,8 @@ LANG_ENGLISH        "Done"
 REFERENCE           MENU_SOUTHPAW
 LANG_ENGLISH        "Southpaw"
 
+REFERENCE           MENU_SOUTHPAW_CAPS
+LANG_ENGLISH        "SOUTHPAW"
 
 REFERENCE           MENU_BUTTON_LAYOUT
 LANG_ENGLISH        "Button Layout"
@@ -2171,6 +2183,8 @@ LANG_ENGLISH        "Button Layout"
 REFERENCE           MENU_LEFTY
 LANG_ENGLISH        "Lefty"
 
+REFERENCE           MENU_LEFTY_CAPS
+LANG_ENGLISH        "LEFTY"
 
 REFERENCE           MENU_CONTROLLER_VIBRATION
 LANG_ENGLISH        "Vibration"
@@ -3354,6 +3368,8 @@ LANG_ENGLISH        "Grudge Match"
 REFERENCE           MENU_LEGACY_SOUTHPAW
 LANG_ENGLISH        "Legacy Southpaw"
 
+REFERENCE           MENU_LEGACY_SOUTHPAW_CAPS
+LANG_ENGLISH        "LEGACY SOUTHPAW"
 
 REFERENCE           MP_OBJ_DM_ELIMINATE_OTHERS
 LANG_ENGLISH        "Gain points by eliminating other players."
@@ -4027,6 +4043,8 @@ LANG_ENGLISH        "RIOT SHIELD"
 REFERENCE           MENU_LEGACY
 LANG_ENGLISH        "Legacy"
 
+REFERENCE           MENU_LEGACY_CAPS
+LANG_ENGLISH        "LEGACY"
 
 REFERENCE           PLAYERCARDS_TITLE_EXTRA_CRISPY
 LANG_ENGLISH        "3xt4 cr1zby"
@@ -8653,6 +8671,8 @@ LANG_ENGLISH        "Protect targets A and B from being destroyed."
 REFERENCE           MENU_DEFAULT
 LANG_ENGLISH        "Default"
 
+REFERENCE           MENU_DEFAULT_CAPS
+LANG_ENGLISH        "DEFAULT"
 
 REFERENCE           MP_FINAL_KILLCAM
 LANG_ENGLISH        "GAME WINNING KILL"
@@ -11957,6 +11977,8 @@ LANG_ENGLISH        "AK-47 Red Dot Sight"
 REFERENCE           MENU_TACTICAL
 LANG_ENGLISH        "Tactical"
 
+REFERENCE           MENU_TACTICAL_CAPS
+LANG_ENGLISH        "TACTICAL"
 
 REFERENCE           WEAPON_SENTRY_GUN
 LANG_ENGLISH        "Sentry Gun"
@@ -19122,197 +19144,583 @@ LANG_ENGLISH        "Press START button"
 
 
 
+REFERENCE           MENU_AIM_ACCELERATION_CAPS
+LANG_ENGLISH        "ACCELERATION"
 
+REFERENCE           MENU_DESC_BUTTON_LAYOUT
+LANG_ENGLISH        "Change the button layout for the gamepad"
 
+REFERENCE           MENU_DESC_LOOK_SENSITIVITY_PRESET
+LANG_ENGLISH        "Choose different sensitivity presets"
 
+REFERENCE           MENU_DESC_THUMBSTICK_LAYOUT
+LANG_ENGLISH        "Change the thumbstick layout for the gamepad"
 
+REFERENCE           MENU_GAMEPAD
+LANG_ENGLISH        "Gamepad"
 
+REFERENCE           MENU_GAMEPAD_CAPS
+LANG_ENGLISH        "GAMEPAD"
 
+REFERENCE           MENU_GAMEPAD_ENABLED_CAPS
+LANG_ENGLISH        "CONTROLLER"
 
+REFERENCE           MENU_GPAD_ADV_ACCEL_RATE_CAPS
+LANG_ENGLISH        "RATE"
 
+REFERENCE           MENU_GPAD_ADV_ADAPTIVE_CAPS
+LANG_ENGLISH        "ADAPTIVE TRIGGERS"
 
+REFERENCE           MENU_GPAD_ADV_ADAPTIVE_ADS_CAPS
+LANG_ENGLISH        "ADS RESISTANCE"
 
+REFERENCE           MENU_GPAD_ADV_ADAPTIVE_HEAVY_CAPS
+LANG_ENGLISH        "HEAVY RESISTANCE"
 
+REFERENCE           MENU_GPAD_ADV_ADAPTIVE_HEAVY_END_CAPS
+LANG_ENGLISH        "HEAVY END"
 
+REFERENCE           MENU_GPAD_ADV_ADAPTIVE_HEAVY_START_CAPS
+LANG_ENGLISH        "HEAVY START"
 
+REFERENCE           MENU_GPAD_ADV_ADAPTIVE_LIGHT_CAPS
+LANG_ENGLISH        "LIGHT RESISTANCE"
 
+REFERENCE           MENU_GPAD_ADV_ADAPTIVE_LIGHT_END_CAPS
+LANG_ENGLISH        "LIGHT END"
 
+REFERENCE           MENU_GPAD_ADV_ADAPTIVE_LIGHT_START_CAPS
+LANG_ENGLISH        "LIGHT START"
 
+REFERENCE           MENU_GPAD_ADV_ADAPTIVE_STRENGTH_CAPS
+LANG_ENGLISH        "STRENGTH"
 
+REFERENCE           MENU_GPAD_ADV_CURVE
+LANG_ENGLISH        "Curve"
 
+REFERENCE           MENU_GPAD_ADV_CURVE_CAPS
+LANG_ENGLISH        "CURVE"
 
+REFERENCE           MENU_GPAD_ADV_CURVE_MODE_CAPS
+LANG_ENGLISH        "CURVE MODE"
 
+REFERENCE           MENU_GPAD_ADV_DEADZONE_ANTI_CAPS
+LANG_ENGLISH        "ANTI-DEADZONE"
 
+REFERENCE           MENU_GPAD_ADV_DEADZONE_INNER_CAPS
+LANG_ENGLISH        "INNER DEADZONE"
 
+REFERENCE           MENU_GPAD_ADV_DEADZONE_MODE_CAPS
+LANG_ENGLISH        "DEADZONE TYPE"
 
+REFERENCE           MENU_GPAD_ADV_DEADZONE_OUTER_CAPS
+LANG_ENGLISH        "OUTER DEADZONE"
 
+REFERENCE           MENU_GPAD_ADV_DEFAULTS_CAPS
+LANG_ENGLISH        "RESTORE DEFAULTS"
 
+REFERENCE           MENU_GPAD_ADV_GRAPH_CAPS
+LANG_ENGLISH        "AIM GRAPH"
 
+REFERENCE           MENU_GPAD_ADV_GRAPH_INDEX_CAPS
+LANG_ENGLISH        "AIM GRAPH SHAPE"
 
+REFERENCE           MENU_GPAD_ADV_HAPTIC_INTENSITY_CAPS
+LANG_ENGLISH        "INTENSITY"
 
+REFERENCE           MENU_GPAD_ADV_LIGHT_BAR_CAPS
+LANG_ENGLISH        "LIGHT BAR"
 
+REFERENCE           MENU_GPAD_ADV_LIGHT_BLUE_CAPS
+LANG_ENGLISH        "BLUE"
 
+REFERENCE           MENU_GPAD_ADV_LIGHT_BRIGHTNESS_CAPS
+LANG_ENGLISH        "BRIGHTNESS"
 
+REFERENCE           MENU_GPAD_ADV_LIGHT_GREEN_CAPS
+LANG_ENGLISH        "GREEN"
 
+REFERENCE           MENU_GPAD_ADV_LIGHT_RED_CAPS
+LANG_ENGLISH        "RED"
 
+REFERENCE           MENU_GPAD_ADV_OUTPUT_INTERVAL_CAPS
+LANG_ENGLISH        "OUTPUT INTERVAL (MS)"
 
+REFERENCE           MENU_GPAD_ADV_RELEASE_DELAY_CAPS
+LANG_ENGLISH        "TAP EXTENSION"
 
+REFERENCE           MENU_GPAD_ADV_RELEASE_DELAY_MIN_CAPS
+LANG_ENGLISH        "MINIMUM PRESS (MS)"
 
+REFERENCE           MENU_GPAD_ADV_RELEASE_DELAY_SCALE_CAPS
+LANG_ENGLISH        "PING SCALING"
 
+REFERENCE           MENU_GPAD_ADV_RELEASE_GRACE_CAPS
+LANG_ENGLISH        "RELEASE GRACE (MS)"
 
+REFERENCE           MENU_GPAD_ADV_RELEASE_SPRINT_ONLY_CAPS
+LANG_ENGLISH        "SPRINT ONLY"
 
+REFERENCE           MENU_GPAD_ADV_RUMBLE_HIGH_CAPS
+LANG_ENGLISH        "HIGH-FREQUENCY STRENGTH"
 
+REFERENCE           MENU_GPAD_ADV_RUMBLE_LOW_CAPS
+LANG_ENGLISH        "LOW-FREQUENCY STRENGTH"
 
+REFERENCE           MENU_GPAD_ADV_SCALE_VIEW_AXIS_CAPS
+LANG_ENGLISH        "AXIS SCALING"
 
+REFERENCE           MENU_GPAD_ADV_SCROLL_ACCEL_CAPS
+LANG_ENGLISH        "REPEAT RAMP TIME (MS)"
 
+REFERENCE           MENU_GPAD_ADV_SCROLL_FIRST_CAPS
+LANG_ENGLISH        "FIRST REPEAT DELAY (MS)"
 
+REFERENCE           MENU_GPAD_ADV_SCROLL_MIN_CAPS
+LANG_ENGLISH        "FASTEST REPEAT DELAY (MS)"
 
+REFERENCE           MENU_GPAD_ADV_SCROLL_REST_CAPS
+LANG_ENGLISH        "REPEAT DELAY (MS)"
 
+REFERENCE           MENU_GPAD_ADV_STICK_HYSTERESIS_CAPS
+LANG_ENGLISH        "RELEASE THRESHOLD"
 
+REFERENCE           MENU_GPAD_ADV_STICK_PRESSED_CAPS
+LANG_ENGLISH        "ACTIVATION THRESHOLD"
 
+REFERENCE           MENU_GPAD_ADV_TEST_RUMBLE_CAPS
+LANG_ENGLISH        "TEST VIBRATION"
 
+REFERENCE           MENU_GPAD_ADV_TRIGGER_DEADZONE_CAPS
+LANG_ENGLISH        "ACTIVATION THRESHOLD"
 
+REFERENCE           MENU_GPAD_ADV_TRIGGER_HYSTERESIS_CAPS
+LANG_ENGLISH        "RELEASE THRESHOLD"
 
+REFERENCE           MENU_GPAD_ADV_TURNRATE_PITCH_CAPS
+LANG_ENGLISH        "VERTICAL"
 
+REFERENCE           MENU_GPAD_ADV_TURNRATE_PITCH_ADS_CAPS
+LANG_ENGLISH        "ADS VERTICAL"
 
+REFERENCE           MENU_GPAD_ADV_TURNRATE_YAW_CAPS
+LANG_ENGLISH        "HORIZONTAL"
 
+REFERENCE           MENU_GPAD_ADV_TURNRATE_YAW_ADS_CAPS
+LANG_ENGLISH        "ADS HORIZONTAL"
 
+REFERENCE           MENU_GPAD_ADV_USE_HOLD_CAPS
+LANG_ENGLISH        "HOLD TIME (MS)"
 
+REFERENCE           MENU_GPAD_BUTTON_LAYOUT
+LANG_ENGLISH        "Button layout"
 
+REFERENCE           MENU_GPAD_BUTTON_LAYOUT_CAPS
+LANG_ENGLISH        "BUTTON LAYOUT"
 
+REFERENCE           MENU_GPAD_CAT_ACCELERATION
+LANG_ENGLISH        "Acceleration"
 
+REFERENCE           MENU_GPAD_CAT_ACCELERATION_CAPS
+LANG_ENGLISH        "ACCELERATION"
 
+REFERENCE           MENU_GPAD_CAT_ADAPTIVE
+LANG_ENGLISH        "Adaptive triggers"
 
+REFERENCE           MENU_GPAD_CAT_ADAPTIVE_CAPS
+LANG_ENGLISH        "ADAPTIVE TRIGGERS"
 
+REFERENCE           MENU_GPAD_CAT_ASSIST
+LANG_ENGLISH        "Aim assist"
 
+REFERENCE           MENU_GPAD_CAT_ASSIST_CAPS
+LANG_ENGLISH        "AIM ASSIST"
 
+REFERENCE           MENU_GPAD_CAT_CURVE
+LANG_ENGLISH        "Response curve"
 
+REFERENCE           MENU_GPAD_CAT_CURVE_CAPS
+LANG_ENGLISH        "RESPONSE CURVE"
 
+REFERENCE           MENU_GPAD_CAT_DEVICE
+LANG_ENGLISH        "Device"
 
+REFERENCE           MENU_GPAD_CAT_DEVICE_CAPS
+LANG_ENGLISH        "DEVICE"
 
+REFERENCE           MENU_GPAD_CAT_HAPTICS
+LANG_ENGLISH        "Haptics"
 
+REFERENCE           MENU_GPAD_CAT_HAPTICS_CAPS
+LANG_ENGLISH        "HAPTICS"
 
+REFERENCE           MENU_GPAD_CAT_LAYOUT
+LANG_ENGLISH        "Layout"
 
+REFERENCE           MENU_GPAD_CAT_LAYOUT_CAPS
+LANG_ENGLISH        "LAYOUT"
 
+REFERENCE           MENU_GPAD_CAT_LIGHTBAR
+LANG_ENGLISH        "Light bar"
 
+REFERENCE           MENU_GPAD_CAT_LIGHTBAR_CAPS
+LANG_ENGLISH        "LIGHT BAR"
 
+REFERENCE           MENU_GPAD_CAT_LOOK
+LANG_ENGLISH        "Look"
 
+REFERENCE           MENU_GPAD_CAT_LOOK_CAPS
+LANG_ENGLISH        "LOOK"
 
+REFERENCE           MENU_GPAD_CAT_MENU
+LANG_ENGLISH        "Menu"
 
+REFERENCE           MENU_GPAD_CAT_MENU_CAPS
+LANG_ENGLISH        "MENU"
 
+REFERENCE           MENU_GPAD_CAT_STICKS
+LANG_ENGLISH        "Sticks"
 
+REFERENCE           MENU_GPAD_CAT_STICKS_CAPS
+LANG_ENGLISH        "STICKS"
 
+REFERENCE           MENU_GPAD_CAT_TIMING
+LANG_ENGLISH        "Button timing"
 
+REFERENCE           MENU_GPAD_CAT_TIMING_CAPS
+LANG_ENGLISH        "BUTTON TIMING"
 
+REFERENCE           MENU_GPAD_CAT_TRIGGERS
+LANG_ENGLISH        "Triggers"
 
+REFERENCE           MENU_GPAD_CAT_TRIGGERS_CAPS
+LANG_ENGLISH        "TRIGGERS"
 
+REFERENCE           MENU_GPAD_CAT_TURNRATE
+LANG_ENGLISH        "Turn rate"
 
+REFERENCE           MENU_GPAD_CAT_TURNRATE_CAPS
+LANG_ENGLISH        "TURN RATE"
 
+REFERENCE           MENU_GPAD_CAT_VIBRATION
+LANG_ENGLISH        "Vibration"
 
+REFERENCE           MENU_GPAD_CAT_VIBRATION_CAPS
+LANG_ENGLISH        "VIBRATION"
 
+REFERENCE           MENU_GPAD_CAT_ZONES
+LANG_ENGLISH        "Resistance zones"
 
+REFERENCE           MENU_GPAD_CAT_ZONES_CAPS
+LANG_ENGLISH        "RESISTANCE ZONES"
 
+REFERENCE           MENU_GPAD_CURVE_CUBIC_CAPS
+LANG_ENGLISH        "CUBIC"
 
+REFERENCE           MENU_GPAD_CURVE_EASE_OUT_CUBIC_CAPS
+LANG_ENGLISH        "EASE-OUT CUBIC"
 
+REFERENCE           MENU_GPAD_CURVE_EASE_OUT_QUADRATIC_CAPS
+LANG_ENGLISH        "EASE-OUT QUADRATIC"
 
+REFERENCE           MENU_GPAD_CURVE_ENHANCED_PRECISION_CAPS
+LANG_ENGLISH        "ENHANCED PRECISION"
 
+REFERENCE           MENU_GPAD_CURVE_GRAPH_CAPS
+LANG_ENGLISH        "GRAPH"
 
+REFERENCE           MENU_GPAD_CURVE_LINEAR_CAPS
+LANG_ENGLISH        "LINEAR"
 
+REFERENCE           MENU_GPAD_CURVE_QUADRATIC_CAPS
+LANG_ENGLISH        "QUADRATIC"
 
+REFERENCE           MENU_GPAD_DEFAULTS_ALL_CAPS
+LANG_ENGLISH        "RESTORE ALL CONTROLLER DEFAULTS"
 
+REFERENCE           MENU_GPAD_FORCE_FEEDBACK_CAPS
+LANG_ENGLISH        "HAPTICS"
 
+REFERENCE           MENU_GPAD_INVERT_VERTICAL_CAPS
+LANG_ENGLISH        "INVERT VERTICAL"
 
+REFERENCE           MENU_GPAD_PS_CAPS
+LANG_ENGLISH        "PlayStation"
 
+REFERENCE           MENU_GPAD_RUMBLE_CAPS
+LANG_ENGLISH        "VIBRATION"
 
+REFERENCE           MENU_GPAD_SELECTED_CAPS
+LANG_ENGLISH        "SELECTED"
 
+REFERENCE           MENU_GPAD_SENSITIVITY_CAPS
+LANG_ENGLISH        "SENSITIVITY"
 
+REFERENCE           MENU_GPAD_STICK_LAYOUT
+LANG_ENGLISH        "Stick layout"
 
+REFERENCE           MENU_GPAD_STICK_LAYOUT_CAPS
+LANG_ENGLISH        "STICK LAYOUT"
 
+REFERENCE           MENU_GPAD_STYLE
+LANG_ENGLISH        "Button prompts"
 
+REFERENCE           MENU_GPAD_STYLE_CAPS
+LANG_ENGLISH        "BUTTON PROMPTS"
 
+REFERENCE           MENU_GPAD_XBOX_CAPS
+LANG_ENGLISH        "Xbox"
 
+REFERENCE           MENU_LOCKON_ENABLED_CAPS
+LANG_ENGLISH        "LOCK-ON"
 
+REFERENCE           MENU_LOOK_SENSITIVITY_PRESET_CAPS
+LANG_ENGLISH        "SENSITIVITY PRESET"
 
+REFERENCE           MENU_SENSITIVITY_HIGH_CAPS
+LANG_ENGLISH        "(High) 4"
 
+REFERENCE           MENU_SENSITIVITY_INSANE_CAPS
+LANG_ENGLISH        "(Insane) 10"
 
+REFERENCE           MENU_SENSITIVITY_LOW_CAPS
+LANG_ENGLISH        "(Low) 1"
 
+REFERENCE           MENU_SENSITIVITY_MEDIUM_CAPS
+LANG_ENGLISH        "(Medium) 2"
 
+REFERENCE           MENU_SENSITIVITY_VERY_HIGH_CAPS
+LANG_ENGLISH        "(Very High) 7"
 
+REFERENCE           MENU_SLOWDOWN_ENABLED_CAPS
+LANG_ENGLISH        "SLOWDOWN"
 
+REFERENCE           MPUI_DESC_AIM_ACCELERATION
+LANG_ENGLISH        "Ease the stick into its full turn rate instead of turning at that rate as soon as you push it. Off gives the stick a direct, 1:1 response; on makes a held direction start slow and speed up."
 
+REFERENCE           MPUI_DESC_GAMEPAD_ENABLED
+LANG_ENGLISH        "Turn accepting inputs from gamepads on/off"
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ACCEL_RATE
+LANG_ENGLISH        "How fast the turn rate ramps to full speed, in deg/s per second."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ADAPTIVE
+LANG_ENGLISH        "Resist the triggers according to the weapon held. Needs a DualSense."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ADAPTIVE_ADS
+LANG_ENGLISH        "Constant resistance on the trigger bound to aiming. Zero leaves it free."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ADAPTIVE_HEAVY
+LANG_ENGLISH        "Resistance of the rifle, shotgun, sniper and launcher effects."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ADAPTIVE_HEAVY_END
+LANG_ENGLISH        "Where a heavy break ends, in tenths of the trigger's travel."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ADAPTIVE_HEAVY_START
+LANG_ENGLISH        "Where a heavy break begins, in tenths of the trigger's travel."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ADAPTIVE_LIGHT
+LANG_ENGLISH        "Resistance of the submachine gun, pistol and grenade effects."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ADAPTIVE_LIGHT_END
+LANG_ENGLISH        "Where a light break ends, in tenths of the trigger's travel."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ADAPTIVE_LIGHT_START
+LANG_ENGLISH        "Where a light break begins, in tenths of the trigger's travel."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_ADAPTIVE_STRENGTH
+LANG_ENGLISH        "Scales every trigger effect. Zero leaves the triggers free."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_CURVE
+LANG_ENGLISH        "How stick deflection turns into aim."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_CURVE_MODE
+LANG_ENGLISH        "IW4x curves the turn rate, DS4 curves the stick."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_DEADZONE_ANTI
+LANG_ENGLISH        "Deflection the stick jumps to on leaving the inner deadzone."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_DEADZONE_INNER
+LANG_ENGLISH        "How far a stick must move from centre before it registers."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_DEADZONE_MODE
+LANG_ENGLISH        "IW4x measures the deadzone around the center, DS4 along each axis."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_DEADZONE_OUTER
+LANG_ENGLISH        "How far short of the edge a stick reads as fully deflected."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_DEFAULTS
+LANG_ENGLISH        "Put every setting on this page back to its default."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_GRAPH
+LANG_ENGLISH        "Shape the graph response curves through the game's aim graph."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_GRAPH_INDEX
+LANG_ENGLISH        "Which aim graph the graph response curves use. Higher holds more precision near centre."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_HAPTICS
+LANG_ENGLISH        "Play rumble on the controller's actuators rather than its motors."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_HAPTIC_INTENSITY
+LANG_ENGLISH        "Scales every haptic effect played on the actuators."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_LIGHT_BAR
+LANG_ENGLISH        "Light the controller's bar. Needs a DualShock 4 or DualSense."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_LIGHT_BLUE
+LANG_ENGLISH        "Blue component of the light bar colour."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_LIGHT_BRIGHTNESS
+LANG_ENGLISH        "Dims the light bar without changing its hue."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_LIGHT_GREEN
+LANG_ENGLISH        "Green component of the light bar colour."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_LIGHT_RED
+LANG_ENGLISH        "Red component of the light bar colour."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_OUTPUT_INTERVAL
+LANG_ENGLISH        "Shortest gap between rumble reports. Zero sends every change."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_RELEASE_DELAY
+LANG_ENGLISH        "Hold a tapped button long enough for the server to see it."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_RELEASE_DELAY_MIN
+LANG_ENGLISH        "Shortest press the server is shown, before the ping multiplier."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_RELEASE_DELAY_SCALE
+LANG_ENGLISH        "Delay is ping times this. Zero pins it at the shortest press."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_RELEASE_GRACE
+LANG_ENGLISH        "How long after release the button is still reported held."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_RELEASE_SPRINT_ONLY
+LANG_ENGLISH        "Only hold the sprint button, so firing stays immediate."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_RUMBLE_HIGH
+LANG_ENGLISH        "Scales the high-frequency (light) motor."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_RUMBLE_LOW
+LANG_ENGLISH        "Scales the low-frequency (heavy) motor."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_SCALE_VIEW_AXIS
+LANG_ENGLISH        "Scale both view axes by the dominant one."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_SCROLL_ACCEL
+LANG_ENGLISH        "How long a held direction takes to reach the fastest delay."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_SCROLL_FIRST
+LANG_ENGLISH        "How long a held direction waits before the second scroll."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_SCROLL_MIN
+LANG_ENGLISH        "Gap between scroll steps at full acceleration."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_SCROLL_REST
+LANG_ENGLISH        "Gap between scroll steps after the first repeat."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_SENSITIVITY
+LANG_ENGLISH        "Multiplies every turn rate set below."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_STICK_HYSTERESIS
+LANG_ENGLISH        "No-change band around the press threshold, against flicker."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_STICK_PRESSED
+LANG_ENGLISH        "Deflection at which a stick counts as pressed."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_TEST_RUMBLE
+LANG_ENGLISH        "Play a short effect at the current settings."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_TRIGGER_DEADZONE
+LANG_ENGLISH        "How far a trigger must be pulled before it counts as pressed."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_TRIGGER_HYSTERESIS
+LANG_ENGLISH        "How far a trigger must fall back before it counts as released."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_TURNRATE_PITCH
+LANG_ENGLISH        "Degrees per second the view turns vertically, from the hip."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_TURNRATE_PITCH_ADS
+LANG_ENGLISH        "Degrees per second the view turns vertically, aiming down sights."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_TURNRATE_YAW
+LANG_ENGLISH        "Degrees per second the view turns horizontally, from the hip."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_TURNRATE_YAW_ADS
+LANG_ENGLISH        "Degrees per second the view turns horizontally, aiming down sights."
 
+REFERENCE           MPUI_DESC_GPAD_ADV_USE_HOLD
+LANG_ENGLISH        "^3Private match only: ^7How long use/reload is held before it uses."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_ACCELERATION
+LANG_ENGLISH        "How the turn rate ramps up while the stick is held."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_ADAPTIVE
+LANG_ENGLISH        "DualSense trigger resistance."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_ASSIST
+LANG_ENGLISH        "Slowdown and lock-on."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_CURVE
+LANG_ENGLISH        "How stick deflection turns into aim."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_DEVICE
+LANG_ENGLISH        "Controller, button prompts and output interval."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_HAPTICS
+LANG_ENGLISH        "DualSense haptic feedback."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_LAYOUT
+LANG_ENGLISH        "Button and stick layouts."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_LIGHTBAR
+LANG_ENGLISH        "Brightness and color of the light bar."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_LOOK
+LANG_ENGLISH        "Sensitivity and vertical inversion."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_MENU
+LANG_ENGLISH        "How fast a held direction repeats in menus."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_STICKS
+LANG_ENGLISH        "Deadzones and press thresholds."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_TIMING
+LANG_ENGLISH        "Press lengths, menu repeat rate and latency compensation."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_TRIGGERS
+LANG_ENGLISH        "Trigger thresholds and DualSense trigger effects."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_TURNRATE
+LANG_ENGLISH        "How fast the view turns, from the hip and in ADS."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_VIBRATION
+LANG_ENGLISH        "Rumble strength of each motor."
 
+REFERENCE           MPUI_DESC_GPAD_CAT_ZONES
+LANG_ENGLISH        "Where each trigger effect starts and ends."
 
+REFERENCE           MPUI_DESC_GPAD_DEFAULTS_ALL
+LANG_ENGLISH        "Put every controller setting back to its default."
 
+REFERENCE           MPUI_DESC_GPAD_DEFAULTS_ALL_CONFIRM
+LANG_ENGLISH        "Every controller setting goes back to its default. This can't be undone."
 
+REFERENCE           MPUI_DESC_GPAD_STYLE
+LANG_ENGLISH        "Switch between Xbox and PlayStation HUDs."
 
+REFERENCE           MPUI_DESC_GPAD_VIBRATION
+LANG_ENGLISH        "Motor feedback on hits and explosions."
 
+REFERENCE           MPUI_DESC_LOCKON_ENABLED
+LANG_ENGLISH        "Turn lockon aim assist on/off. Lockon helps with keeping your crosshair on targets when moving. Servers can turn off aim assist with sv_allowAimAssist regardless of this setting."
 
+REFERENCE           MPUI_DESC_LOOK_INVERSION
+LANG_ENGLISH        "Inverts the gamepad pitch axis (up/down)"
 
+REFERENCE           MPUI_DESC_SLOWDOWN_ENABLED
+LANG_ENGLISH        "Turn slowdown aim assist on/off. Slowdown reduces the stick turnrate when hovering over a target. Servers can turn off aim assist with sv_allowAimAssist regardless of this setting."
 
+REFERENCE           MPUI_MOD_CAPS
+LANG_ENGLISH        "MOD:"
 
 ENDMARKER

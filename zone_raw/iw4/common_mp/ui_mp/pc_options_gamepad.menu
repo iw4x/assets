@@ -1,0 +1,969 @@
+{
+  menuDef
+  {
+    name "pc_options_gamepad"
+    rect 0 0 640 480 0 0
+    focuscolor 1 1 1 1
+    blurWorld 7
+    onOpen
+    {
+      close controls_multi;
+      close main_controls;
+      close main_options;
+      close options_control_defaults;
+      close options_graphics;
+      close options_graphics_defaults;
+      close options_graphics_texture;
+      close options_multi;
+      close options_voice;
+      close pc_options_actions;
+      close pc_options_advanced_video;
+      close pc_options_audio;
+      close pc_options_controls;
+      close pc_options_look;
+      close pc_options_movement;
+      close pc_options_multi;
+      close pc_options_video;
+      close pc_options_voice;
+      if (localvarfloat ("ui_row_gamepad") == 0)
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        if (dvarbool (gpad_in_use))
+        {
+          focusfirst;
+        }
+      }
+      else
+      {
+        setLocalVarFloat ui_optionRowY (localvarfloat ("ui_row_gamepad"))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+      }
+      exec "setfromdvar ui_name name";
+      setLocalVarString ui_hint_text "@NULL_EMPTY";
+      setLocalVarBool ui_hint_display 1;
+      execnow "profile_menuDvarsSetup; resetViewport";
+    }
+    onClose
+    {
+      ON_MENU_CLOSE
+    }
+    onESC
+    {
+      close self;
+      close pc_options_gamepad_device;
+      close pc_options_gamepad_layout;
+      close pc_options_gamepad_look;
+      close pc_options_gamepad_turnrate;
+      close pc_options_gamepad_acceleration;
+      close pc_options_gamepad_curve;
+      close pc_options_gamepad_assist;
+      close pc_options_gamepad_sticks;
+      close pc_options_gamepad_triggers;
+      close pc_options_gamepad_adaptive;
+      close pc_options_gamepad_zones;
+      close pc_options_gamepad_vibration;
+      close pc_options_gamepad_haptics;
+      close pc_options_gamepad_lightbar;
+      close pc_options_gamepad_timing;
+      close pc_options_gamepad_menu;
+      close pc_options_gamepad_pick_buttons;
+      close pc_options_gamepad_pick_sticks;
+      close pc_options_gamepad_pick_prompts;
+      close pc_options_gamepad_pick_curve;
+      close pc_options_gamepad_restore;
+      open main_options;
+      if (!(menuisopen ("main_options") || menuisopen ("pc_options_advanced_video") || menuisopen ("pc_options_video") || menuisopen ("pc_options_Audio") || menuisopen ("pc_options_controls") || menuisopen ("pc_options_voice")) && localvarbool ("ui_showPicApply") && !localvarbool ("ui_showApply") && !localvarbool ("ui_showAudioApply"))
+      {
+        execnow "setfromdvar r_picmip ui_r_picmip";
+        execnow "setfromdvar r_picmip_bump ui_r_picmip_bump";
+        execnow "setfromdvar r_picmip_spec ui_r_picmip_spec";
+        execnow "setfromdvar r_picmip_manual ui_r_picmip_manual";
+        exec "wait; wait; r_applyPicmip";
+        setLocalVarBool ui_showPicApply (0)
+        ;
+      }
+      if (!(menuisopen ("main_options") || menuisopen ("pc_options_advanced_video") || menuisopen ("pc_options_video") || menuisopen ("pc_options_Audio") || menuisopen ("pc_options_controls") || menuisopen ("pc_options_voice")) && (localvarbool ("ui_showApply") || localvarbool ("ui_showAudioApply")))
+      {
+        open all_restart_popmenu;
+      }
+      execnow "profile_menuDvarsFinish; resetViewport";
+      setLocalVarString ui_hint_text "@NULL_EMPTY";
+    }
+    itemDef
+    {
+      rect -427 -240 854 480 2 2
+      style 3
+      decoration
+      visible when (FUNC_29 () && (dvarstring (gameMode) == "mp" || (dvarstring (gameMode) == "so" && !dvarbool (solo_play))));
+      textscale 0.55
+      forecolor 0 0 0 0.4
+      background "white"
+    }
+    itemDef
+    {
+      rect 0 0 640 480 4 4
+      style 3
+      decoration
+      visible when (!FUNC_29 ());
+      textscale 0.55
+      background "mw2_main_background"
+    }
+    itemDef
+    {
+      rect 0 0 1708 480 0 0
+      style 3
+      decoration
+      visible when (!FUNC_29 ());
+      textscale 0.55
+      forecolor 1 1 1 0.5
+      background "mw2_main_cloud_overlay"
+      exp rect x (0 - 107) - ((float (milliseconds () % 60000) / 60000) * (854));
+    }
+    itemDef
+    {
+      rect 0 0 -1708 -480 0 0
+      style 3
+      decoration
+      visible when (!FUNC_29 ());
+      textscale 0.55
+      forecolor 1 1 1 0.5
+      background "mw2_main_cloud_overlay"
+      exp rect x (- 107 + 854) + ((float (milliseconds () % 50000) / 50000) * (854));
+    }
+    itemDef
+    {
+      rect -427 -240 854 480 2 2
+      style 3
+      decoration
+      visible when (dvarstring (gameMode) == "sp" && !FUNC_29 ());
+      textscale 0.55
+      background "mw2_main_sp_image"
+    }
+    itemDef
+    {
+      rect -427 -240 854 480 2 2
+      style 3
+      decoration
+      visible when (dvarstring (gameMode) == "so" && !FUNC_29 ());
+      textscale 0.55
+      background "mw2_main_co_image"
+    }
+    itemDef
+    {
+      rect -427 -240 854 480 2 2
+      style 3
+      decoration
+      visible when (dvarstring (gameMode) == "mp" && !FUNC_29 ());
+      textscale 0.55
+      background "mw2_main_mp_image"
+    }
+    itemDef
+    {
+      rect 0 0 640 480 4 4
+      style 3
+      decoration
+      visible when (!FUNC_29 ());
+      textscale 0.55
+      forecolor 1 1 1 0
+      background "mockup_bg_glow"
+      exp forecolor a ((sin (milliseconds () / 1500) + 1) * 0.25) + 0.25;
+    }
+    itemDef
+    {
+      rect 0 0 640 480 4 4
+      style 3
+      decoration
+      visible when (!FUNC_29 ());
+      textscale 0.55
+      forecolor 1 1 1 0
+      background "mockup_bg_glow"
+      exp forecolor a ((sin (milliseconds () / 480) + 1) * 0.25) + 0.25;
+    }
+    itemDef
+    {
+      rect -64 0 280 480 1 0
+      style 3
+      decoration
+      visible when (1);
+      textscale 0.55
+      forecolor 1 1 1 0.1
+      background "gradient_fadein_fadebottom"
+    }
+    itemDef
+    {
+      rect 0 0 640 480 4 4
+      style 3
+      decoration
+      visible when (!FUNC_29 ());
+      textscale 0.55
+      forecolor 0.25 0.25 0.25 0.75
+      background "gradient_fadein"
+    }
+    itemDef
+    {
+      rect 0 0 640 480 4 4
+      style 3
+      decoration
+      visible when (!FUNC_29 ());
+      textscale 0.55
+      forecolor 0.25 0.25 0.25 0.75
+      background "gradient_fadein"
+    }
+    itemDef
+    {
+      name "graphic_warning"
+      text "@MENU_GRAPHICS_WARNING"
+      rect 10 -120 206 200 1 3
+      decoration
+      autowrapped
+      visible when (!localvarbool ("ui_brightness_hint_display") && !localvarbool ("ui_hint_display") && menuisopen ("pc_options_video"));
+      textscale 0.375
+      forecolor 1 1 1 1
+    }
+    itemDef
+    {
+      name "brightness_hint"
+      text "@MENU_BRIGHTNESS_HINT_PC"
+      rect 10 -120 206 200 1 3
+      decoration
+      autowrapped
+      visible when (localvarbool ("ui_brightness_hint_display") && !localvarbool ("ui_hint_display"));
+      textscale 0.375
+      forecolor 1 0.8 0.4 1
+    }
+    itemDef
+    {
+      name "hint_area"
+      rect 10 338 206 130 1 1
+      decoration
+      autowrapped
+      visible when (localvarbool ("ui_hint_display"));
+      exp text (localvarstring ("ui_hint_text"));
+      textscale 0.375
+      forecolor 1 1 1 1
+    }
+    itemDef
+    {
+      text "@MENU_GAMEPAD"
+      rect 0 0 272 28 1 1
+      decoration
+      visible 1
+      textalign 6
+      textalignx -60
+      textscale 0.5
+      textfont 9
+      forecolor 1 1 1 1
+    }
+    itemDef
+    {
+      rect -64 0 280 20 1 1
+      style 3
+      decoration
+      visible when (localvarbool ("ui_optionRowShow"));
+      exp rect y (localvarfloat ("ui_optionRowY"));
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "popup_button_selection_bar"
+    }
+    itemDef
+    {
+      name "buttonDevice"
+      text "@MENU_GPAD_CAT_DEVICE_CAPS"
+      group "mw2_button"
+      rect -64 28 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (0 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (0 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_DEVICE")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_device;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonLayout"
+      text "@MENU_GPAD_CAT_LAYOUT_CAPS"
+      group "mw2_button"
+      rect -64 48 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (1 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (1 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_LAYOUT")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_layout;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonLook"
+      text "@MENU_GPAD_CAT_LOOK_CAPS"
+      group "mw2_button"
+      rect -64 68 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (2 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (2 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_LOOK")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_look;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonTurnRate"
+      text "@MENU_GPAD_CAT_TURNRATE_CAPS"
+      group "mw2_button"
+      rect -64 88 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (3 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (3 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_TURNRATE")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_turnrate;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonAcceleration"
+      text "@MENU_GPAD_CAT_ACCELERATION_CAPS"
+      group "mw2_button"
+      rect -64 108 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (4 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (4 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_ACCELERATION")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_acceleration;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonCurve"
+      text "@MENU_GPAD_CAT_CURVE_CAPS"
+      group "mw2_button"
+      rect -64 128 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (5 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (5 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_CURVE")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_curve;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonAssist"
+      text "@MENU_GPAD_CAT_ASSIST_CAPS"
+      group "mw2_button"
+      rect -64 148 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (6 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (6 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_ASSIST")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_assist;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonSticks"
+      text "@MENU_GPAD_CAT_STICKS_CAPS"
+      group "mw2_button"
+      rect -64 168 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (7 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (7 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_STICKS")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_sticks;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonTriggers"
+      text "@MENU_GPAD_CAT_TRIGGERS_CAPS"
+      group "mw2_button"
+      rect -64 188 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (8 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (8 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_TRIGGERS")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_triggers;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonVibration"
+      text "@MENU_GPAD_CAT_VIBRATION_CAPS"
+      group "mw2_button"
+      rect -64 208 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (9 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (9 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_VIBRATION")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_vibration;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonHaptics"
+      text "@MENU_GPAD_CAT_HAPTICS_CAPS"
+      group "mw2_button"
+      rect -64 228 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (10 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (10 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_HAPTICS")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_haptics;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonLightBar"
+      text "@MENU_GPAD_CAT_LIGHTBAR_CAPS"
+      group "mw2_button"
+      rect -64 248 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (11 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (11 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_LIGHTBAR")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_lightbar;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "buttonTiming"
+      text "@MENU_GPAD_CAT_TIMING_CAPS"
+      group "mw2_button"
+      rect -64 268 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (12 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (12 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_CAT_TIMING")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_timing;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      rect 0 287.5 216 1 1 1
+      style 3
+      decoration
+      type 0
+      visible 1
+      textscale 0.55
+      forecolor 1 1 1 0.65
+      background "line_horizontal"
+    }
+    itemDef
+    {
+      name "restoreDefaultsAll"
+      text "@MENU_GPAD_DEFAULTS_ALL_CAPS"
+      group "mw2_button"
+      rect -64 288 336 20 1 1
+      type 1
+      visible 1
+      disabled when (0);
+      onFocus
+      {
+        setLocalVarFloat ui_row_gamepad ((28 + (13 * 20)))
+        ;
+        setLocalVarFloat ui_optionRowY ((28 + (13 * 20)))
+        ;
+        setLocalVarBool ui_optionRowShow 1;
+        setLocalVarString ui_hint_text ("@MPUI_DESC_GPAD_DEFAULTS_ALL")
+        ;
+        setLocalVarFloat ui_popupYPos (getfocuseditemy ())
+        ;
+      }
+      leaveFocus
+      {
+        setLocalVarBool ui_optionRowShow 0;
+        setLocalVarString ui_hint_text ("@NULL_EMPTY")
+        ;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        open pc_options_gamepad_restore;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+    }
+    itemDef
+    {
+      name "back"
+      text "@PLATFORM_BACK_CAPS"
+      group "mw2_button"
+      rect -64 -20 280 20 1 3
+      style 1
+      type 1
+      visible 1
+      onFocus
+      {
+        setItemColor self backColor 0 0 0 1;
+        setLocalVarBool ui_optionRowShow 0;
+      }
+      leaveFocus
+      {
+        setItemColor self backColor 0 0 0 0;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        close self;
+        close pc_options_gamepad_device;
+        close pc_options_gamepad_layout;
+        close pc_options_gamepad_look;
+        close pc_options_gamepad_turnrate;
+        close pc_options_gamepad_acceleration;
+        close pc_options_gamepad_curve;
+        close pc_options_gamepad_assist;
+        close pc_options_gamepad_sticks;
+        close pc_options_gamepad_triggers;
+        close pc_options_gamepad_adaptive;
+        close pc_options_gamepad_zones;
+        close pc_options_gamepad_vibration;
+        close pc_options_gamepad_haptics;
+        close pc_options_gamepad_lightbar;
+        close pc_options_gamepad_timing;
+        close pc_options_gamepad_menu;
+        close pc_options_gamepad_pick_buttons;
+        close pc_options_gamepad_pick_sticks;
+        close pc_options_gamepad_pick_prompts;
+        close pc_options_gamepad_pick_curve;
+        close pc_options_gamepad_restore;
+        open main_options;
+        if (!(menuisopen ("main_options") || menuisopen ("pc_options_advanced_video") || menuisopen ("pc_options_video") || menuisopen ("pc_options_Audio") || menuisopen ("pc_options_controls") || menuisopen ("pc_options_voice")) && localvarbool ("ui_showPicApply") && !localvarbool ("ui_showApply") && !localvarbool ("ui_showAudioApply"))
+        {
+          execnow "setfromdvar r_picmip ui_r_picmip";
+          execnow "setfromdvar r_picmip_bump ui_r_picmip_bump";
+          execnow "setfromdvar r_picmip_spec ui_r_picmip_spec";
+          execnow "setfromdvar r_picmip_manual ui_r_picmip_manual";
+          exec "wait; wait; r_applyPicmip";
+          setLocalVarBool ui_showPicApply (0)
+          ;
+        }
+        if (!(menuisopen ("main_options") || menuisopen ("pc_options_advanced_video") || menuisopen ("pc_options_video") || menuisopen ("pc_options_Audio") || menuisopen ("pc_options_controls") || menuisopen ("pc_options_voice")) && (localvarbool ("ui_showApply") || localvarbool ("ui_showAudioApply")))
+        {
+          open all_restart_popmenu;
+        }
+        execnow "profile_menuDvarsFinish; resetViewport";
+        setLocalVarString ui_hint_text "@NULL_EMPTY";
+      }
+      textalign 6
+      textalignx -4
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+      background "popup_button_selection_bar"
+    }
+  }
+}

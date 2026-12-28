@@ -819,4 +819,26 @@
   loadMenu { "ui_mp/pc_options_look.menu" }
   loadMenu { "ui_mp/main_options.menu" }
   loadMenu { "ui_mp/pc_options_brightness.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_acceleration.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_adaptive.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_assist.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_curve.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_device.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_haptics.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_layout.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_lightbar.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_look.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_menu.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_pick_buttons.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_pick_curve.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_pick_prompts.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_pick_sticks.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_restore.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_sticks.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_timing.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_triggers.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_turnrate.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_vibration.menu" }
+  loadMenu { "ui_mp/pc_options_gamepad_zones.menu" }
 }
