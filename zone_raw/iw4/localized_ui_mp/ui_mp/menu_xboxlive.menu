@@ -186,7 +186,7 @@
       decoration
       visible 1
       textalign 6
-      textalignx -60
+      textalignx -62
       textscale 0.5
       textfont 9
       exp text getplatformspecificstring ("@XBOXLIVE_SERVICENAME");
