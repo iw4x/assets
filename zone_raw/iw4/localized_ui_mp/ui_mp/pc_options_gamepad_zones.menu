@@ -130,7 +130,7 @@
       rect 0 0 640 480 4 4
       style 3
       decoration
-      visible when (!FUNC_29 ());
+      visible 1
       textscale 0.55
       forecolor 1 1 1 0
       background "mockup_bg_glow"
@@ -141,7 +141,7 @@
       rect 0 0 640 480 4 4
       style 3
       decoration
-      visible when (!FUNC_29 ());
+      visible 1
       textscale 0.55
       forecolor 1 1 1 0
       background "mockup_bg_glow"
@@ -152,9 +152,19 @@
       rect -64 0 280 480 1 0
       style 3
       decoration
-      visible when (1);
+      visible when (!(dvarbool (cl_ingame) || dvarbool (sv_running)));
       textscale 0.55
       forecolor 1 1 1 0.1
+      background "gradient_fadein_fadebottom"
+    }
+    itemDef
+    {
+      rect -64 0 280 480 1 0
+      style 3
+      decoration
+      visible when ((dvarbool (cl_ingame) || dvarbool (sv_running)));
+      textscale 0.55
+      forecolor 0 0 0 0.25
       background "gradient_fadein_fadebottom"
     }
     itemDef

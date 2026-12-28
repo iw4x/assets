@@ -20,6 +20,10 @@
     onESC
     {
       close self;
+      if (dvarbool (cl_ingame))
+      {
+        open class;
+      }
       if (!(menuisopen ("pc_options_advanced_video") || menuisopen ("pc_options_video") || menuisopen ("pc_options_Audio") || menuisopen ("pc_options_controls") || menuisopen ("pc_options_voice") || menuisopen ("pc_options_chat")) && localvarbool ("ui_showPicApply") && !localvarbool ("ui_showApply") && !localvarbool ("ui_showAudioApply"))
       {
         execnow "setfromdvar r_picmip ui_r_picmip";
@@ -108,7 +112,7 @@
       rect 0 0 640 480 4 4
       style 3
       decoration
-      visible when (!FUNC_29 ());
+      visible 1
       textscale 0.55
       forecolor 1 1 1 0
       background "mockup_bg_glow"
@@ -119,7 +123,7 @@
       rect 0 0 640 480 4 4
       style 3
       decoration
-      visible when (!FUNC_29 ());
+      visible 1
       textscale 0.55
       forecolor 1 1 1 0
       background "mockup_bg_glow"
@@ -130,9 +134,19 @@
       rect -64 0 280 480 1 0
       style 3
       decoration
-      visible when (1);
+      visible when (!(dvarbool (cl_ingame) || dvarbool (sv_running)));
       textscale 0.55
       forecolor 1 1 1 0.1
+      background "gradient_fadein_fadebottom"
+    }
+    itemDef
+    {
+      rect -64 0 280 480 1 0
+      style 3
+      decoration
+      visible when ((dvarbool (cl_ingame) || dvarbool (sv_running)));
+      textscale 0.55
+      forecolor 0 0 0 0.25
       background "gradient_fadein_fadebottom"
     }
     itemDef
