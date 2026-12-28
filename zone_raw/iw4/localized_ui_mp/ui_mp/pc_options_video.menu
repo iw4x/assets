@@ -278,33 +278,30 @@
     }
     itemDef
     {
+      text "@MENU_BRIGHTNESS_CAPS"
       rect -64 68 280 20 1 1
-      style 3
-      decoration
-      visible when (localvarint ("ui_optionSliderRow") == 68);
-      textscale 0.55
-      forecolor 0 0 0 1
-      background "popup_button_selection_bar"
-    }
-    itemDef
-    {
-      rect -64 68 384 20 1 1
-      type 10
-      textalign 4
-      textalignx 292
-      textaligny 3
+      style 1
+      type 1
       visible when (!cantogglefullscreen ());
-      textscale 0.55
+      textalign 6
+      textalignx -4
+      textscale 0.375
+      textfont 3
+      background "popup_button_selection_bar"
       onFocus
       {
+        setItemColor self backcolor 0 0 0 1;
         play mouse_over;
-        setLocalVarInt ui_optionSliderRow 68;
       }
       leaveFocus
       {
-        setLocalVarInt ui_optionSliderRow 0;
+        setItemColor self backcolor 0 0 0 0;
       }
-      dvarFloat "r_gamma" 0.8 0.5 3
+      action
+      {
+        play mouse_click;
+        open pc_options_brightness;
+      }
     }
     itemDef
     {
@@ -398,17 +395,6 @@
       textscale 0.375
       textfont 3
       disablecolor 0.6 0.55 0.55 1
-    }
-    itemDef
-    {
-      text "@MENU_BRIGHTNESS_CAPS"
-      rect -64 68 336 20 1 1
-      decoration
-      visible when (!cantogglefullscreen ());
-      textalign 6
-      textalignx -60
-      textscale 0.375
-      textfont 3
     }
     itemDef
     {

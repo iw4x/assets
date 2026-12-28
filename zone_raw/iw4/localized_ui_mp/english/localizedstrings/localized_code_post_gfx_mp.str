@@ -614,8 +614,10 @@ LANG_ENGLISH        "Losing Ground"
 REFERENCE           MENU_NOMAD_ALT
 LANG_ENGLISH        "N0M4D Flipped"
 
+
 REFERENCE           MENU_NOMAD
 LANG_ENGLISH        "N0M4D"
+
 
 REFERENCE           MENU_POPUP_INVITE_SENT
 LANG_ENGLISH        "Invite Sent"
@@ -977,6 +979,21 @@ LANG_ENGLISH        "JOIN GAME"
 REFERENCE           MENU_BRIGHTNESS_CAPS
 LANG_ENGLISH        "BRIGHTNESS"
 
+REFERENCE           MENU_BRIGHTNESS_PRESET_CAPS
+LANG_ENGLISH        "PRESET"
+
+REFERENCE           MENU_BRIGHTNESS_ADVANCED_CAPS
+LANG_ENGLISH        "ADVANCED"
+
+REFERENCE           MENU_BRIGHTNESS_DEFAULT_CAPS
+LANG_ENGLISH        "DEFAULT"
+
+REFERENCE           MENU_BRIGHTNESS_CLASSIC_CAPS
+LANG_ENGLISH        "CLASSIC"
+
+REFERENCE           MENU_BRIGHTNESS_BRIGHT_CAPS
+LANG_ENGLISH        "BRIGHT"
+
 REFERENCE           MENU_VOICE_VOLUME_CAPS
 LANG_ENGLISH        "VOICE VOLUME"
 
@@ -1205,11 +1222,14 @@ LANG_ENGLISH        ">>>"
 REFERENCE           MENU_TACTICAL_ALT
 LANG_ENGLISH        "Tactical Flipped"
 
+
 REFERENCE           MENU_LEFTY_ALT
 LANG_ENGLISH        "Lefty Flipped"
 
+
 REFERENCE           MENU_DEFAULT_ALT
 LANG_ENGLISH        "Default Flipped"
+
 
 REFERENCE           MENU_PRESS_START_TO_SKIP
 LANG_ENGLISH        "Press START button to skip"
@@ -2144,11 +2164,13 @@ LANG_ENGLISH        "Done"
 REFERENCE           MENU_SOUTHPAW
 LANG_ENGLISH        "Southpaw"
 
+
 REFERENCE           MENU_BUTTON_LAYOUT
 LANG_ENGLISH        "Button Layout"
 
 REFERENCE           MENU_LEFTY
 LANG_ENGLISH        "Lefty"
+
 
 REFERENCE           MENU_CONTROLLER_VIBRATION
 LANG_ENGLISH        "Vibration"
@@ -3332,6 +3354,7 @@ LANG_ENGLISH        "Grudge Match"
 REFERENCE           MENU_LEGACY_SOUTHPAW
 LANG_ENGLISH        "Legacy Southpaw"
 
+
 REFERENCE           MP_OBJ_DM_ELIMINATE_OTHERS
 LANG_ENGLISH        "Gain points by eliminating other players."
 
@@ -3734,6 +3757,9 @@ LANG_ENGLISH        "Raises your rank and prestige to the highest level and comp
 REFERENCE           MENU_UNLOCK_ALL_WARNING
 LANG_ENGLISH        "Your current progress cannot be recovered."
 
+
+
+
 REFERENCE           MPUI_OVERKILL
 LANG_ENGLISH        "Overkill"
 
@@ -4000,6 +4026,7 @@ LANG_ENGLISH        "RIOT SHIELD"
 
 REFERENCE           MENU_LEGACY
 LANG_ENGLISH        "Legacy"
+
 
 REFERENCE           PLAYERCARDS_TITLE_EXTRA_CRISPY
 LANG_ENGLISH        "3xt4 cr1zby"
@@ -4756,6 +4783,7 @@ LANG_ENGLISH        "Continue your advancement."
 
 REFERENCE           MPUI_DESC_UNLOCK_ALL
 LANG_ENGLISH        "Unlock all weapons, perks, titles and emblems."
+
 
 REFERENCE           MPUI_MISSES
 LANG_ENGLISH        "Misses"
@@ -7493,6 +7521,7 @@ LANG_ENGLISH        "PRESTIGE MODE"
 REFERENCE           MPUI_UNLOCK_ALL_CAPS
 LANG_ENGLISH        "UNLOCK ALL"
 
+
 REFERENCE           MP_BOMB_HAS_BEEN_RECOVERED
 LANG_ENGLISH        "The bomb has been recovered."
 
@@ -7587,7 +7616,7 @@ REFERENCE           MP_STEALTH_AIRSTRIKE_PICKUP
 LANG_ENGLISH        "Press and hold ^3[{+activate}]^7 for a Stealth Bomber"
 
 REFERENCE           MPUI_DESC_FIND_GAME
-LANG_ENGLISH        "Pick a game mode and quickly join a game online."
+LANG_ENGLISH        "Browse servers and join a game online."
 
 REFERENCE           CHALLENGE_UMP45_MASTERY
 LANG_ENGLISH        "UMP45: Mastery"
@@ -7923,7 +7952,7 @@ REFERENCE           EXE_SV_INFO_KILLCAM
 LANG_ENGLISH        "Killcam"
 
 REFERENCE           XBOXLIVE_SERVICENAME
-LANG_ENGLISH        "IWNet"
+LANG_ENGLISH        "IW4x"
 
 REFERENCE           MPUI_HEALTH_REGEN_PRE
 LANG_ENGLISH        "Health Regeneration:"
@@ -8623,6 +8652,7 @@ LANG_ENGLISH        "Protect targets A and B from being destroyed."
 
 REFERENCE           MENU_DEFAULT
 LANG_ENGLISH        "Default"
+
 
 REFERENCE           MP_FINAL_KILLCAM
 LANG_ENGLISH        "GAME WINNING KILL"
@@ -10758,7 +10788,7 @@ REFERENCE           MP_FIRSTPLACE_NAME
 LANG_ENGLISH        "1st. &&1"
 
 REFERENCE           PLATFORM_DESC_FIND_GAME
-LANG_ENGLISH        "Pick a game mode and quickly join a game online."
+LANG_ENGLISH        "Browse servers and join a game online."
 
 REFERENCE           MP_ENEMY_HAS_TAKEN_THE_BOMB
 LANG_ENGLISH        "The enemy has taken the bomb."
@@ -11926,6 +11956,7 @@ LANG_ENGLISH        "AK-47 Red Dot Sight"
 
 REFERENCE           MENU_TACTICAL
 LANG_ENGLISH        "Tactical"
+
 
 REFERENCE           WEAPON_SENTRY_GUN
 LANG_ENGLISH        "Sentry Gun"
@@ -19075,5 +19106,213 @@ LANG_ENGLISH        "Allow Downloading"
 
 REFERENCE           MENU_PRESS_START
 LANG_ENGLISH        "Press START button"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ENDMARKER

@@ -1,3 +1,4 @@
 {
   loadMenu { "ui_mp/popup_unlock_all.menu" }
+  loadMenu { "ui_mp/pc_options_brightness.menu" }
 }

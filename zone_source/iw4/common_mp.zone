@@ -114,6 +114,7 @@ menu,pc_options_movement
 menu,pc_options_actions
 menu,pc_options_look
 menu,main_options
+menu,pc_options_brightness
 material,,splatter_alt
 material,,ac130_overlay_grain
 menu,hud_fullscreen
