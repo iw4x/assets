@@ -291,19 +291,13 @@
       onFocus
       {
         play mouse_over;
-        setLocalVarBool ui_brightness_hint_display 1;
         setLocalVarInt ui_optionSliderRow 68;
       }
       leaveFocus
       {
-        setLocalVarBool ui_brightness_hint_display 0;
         setLocalVarInt ui_optionSliderRow 0;
       }
-      action
-      {
-        ExecNow profile_menuDvarsFinish;
-      }
-      dvarFloat "profileMenuOption_Gamma" 1 0.5 1.5
+      dvarFloat "r_gamma" 0.8 0.5 3
     }
     itemDef
     {
