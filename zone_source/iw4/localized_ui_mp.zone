@@ -179,6 +179,7 @@ menu,menu_xboxlive_teams
 menu,menu_xboxlive_privatelobby
 menu,settings_map
 menu,settings_bonus_map
+menu,settings_bonus_modern_warfare_map
 menu,settings_gametype
 menu,settings_quick_war_@mpui_rules_time_limit
 menu,settings_quick_war_@mpui_rules_score_limit

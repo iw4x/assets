@@ -78,7 +78,7 @@
     }
     itemDef
     {
-      rect 0 28 640 356 4 1
+      rect 0 28 640 362 4 1
       style 3
       decoration
       visible 1
@@ -118,7 +118,7 @@
     }
     itemDef
     {
-      rect 640 28 32 356 4 1
+      rect 640 28 32 362 4 1
       style 3
       decoration
       visible when (1);
@@ -128,7 +128,7 @@
     }
     itemDef
     {
-      rect 640 384 32 32 4 1
+      rect 640 390 32 32 4 1
       style 3
       decoration
       visible when (1);
@@ -138,7 +138,7 @@
     }
     itemDef
     {
-      rect 0 384 640 32 4 1
+      rect 0 390 640 32 4 1
       style 3
       decoration
       visible when (1);
@@ -148,7 +148,7 @@
     }
     itemDef
     {
-      rect -32 384 32 32 4 1
+      rect -32 390 32 32 4 1
       style 3
       decoration
       visible when (1);
@@ -158,7 +158,7 @@
     }
     itemDef
     {
-      rect -32 28 32 356 4 1
+      rect -32 28 32 362 4 1
       style 3
       decoration
       visible when (1);
@@ -237,6 +237,55 @@
       textalignx -60
       textscale 0.375
       textfont 3
+      forecolor 0.55 0.93 0.56 1
+      disablecolor 0.6 0.55 0.55 1
+      background "menu_button_selection_bar"
+      onFocus
+      {
+        play mouse_over;
+        if (dvarstring (gameMode) != "mp")
+        {
+          setItemColor mw2_button backcolor 0 0 0 0;
+        }
+        setItemColor self backcolor 0 0 0 1;
+        setLocalVarBool ui_menuAButton 1;
+        setLocalVarFloat ui_popupYPos getfocuseditemy ();
+        setLocalVarString ui_info_name "PATCH_MODERN_WARFARE_PACK";
+        setLocalVarString ui_info_icon "loadscreen_mp_bonusmaps";
+        if (dvarbool (isDlcInstalled_4))
+        {
+          setLocalVarString ui_info_desc "PATCH_MODERN_WARFARE_PACK_DESC";
+        }
+        else
+        {
+          setLocalVarString ui_info_desc "PATCH_MODERN_WARFARE_PACK_DESC_LOCKED";
+        }
+      }
+      leaveFocus
+      {
+        setItemColor self backcolor 0 0 0 0.0;
+        setLocalVarString ui_hint_text "@NULL_EMPTY";
+        setLocalVarBool ui_menuAButton 0;
+      }
+      action
+      {
+        play mouse_click;
+        open settings_bonus_modern_warfare_map;
+      }
+      dvarTest "ui_mapname"
+      exp text "@PATCH_MODERN_WARFARE_PACK";
+    }
+    itemDef
+    {
+      group "mw2_button"
+      rect -64 68 336 20 1 1
+      style 1
+      type 1
+      visible 1
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
       disablecolor 0.6 0.55 0.55 1
       background "menu_button_selection_bar"
       onFocus
@@ -273,7 +322,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 68 336 20 1 1
+      rect -64 88 336 20 1 1
       style 1
       type 1
       visible 1
@@ -317,7 +366,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 88 336 20 1 1
+      rect -64 108 336 20 1 1
       style 1
       type 1
       visible 1
@@ -361,7 +410,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 108 336 20 1 1
+      rect -64 128 336 20 1 1
       style 1
       type 1
       visible 1
@@ -405,7 +454,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 128 336 20 1 1
+      rect -64 148 336 20 1 1
       style 1
       type 1
       visible 1
@@ -449,7 +498,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 148 336 20 1 1
+      rect -64 168 336 20 1 1
       style 1
       type 1
       visible 1
@@ -493,7 +542,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 168 336 20 1 1
+      rect -64 188 336 20 1 1
       style 1
       type 1
       visible 1
@@ -537,7 +586,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 188 336 20 1 1
+      rect -64 208 336 20 1 1
       style 1
       type 1
       visible 1
@@ -581,7 +630,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 208 336 20 1 1
+      rect -64 228 336 20 1 1
       style 1
       type 1
       visible 1
@@ -625,7 +674,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 228 336 20 1 1
+      rect -64 248 336 20 1 1
       style 1
       type 1
       visible 1
@@ -669,7 +718,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 248 336 20 1 1
+      rect -64 268 336 20 1 1
       style 1
       type 1
       visible 1
@@ -713,7 +762,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 268 336 20 1 1
+      rect -64 288 336 20 1 1
       style 1
       type 1
       visible 1
@@ -757,7 +806,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 288 336 20 1 1
+      rect -64 308 336 20 1 1
       style 1
       type 1
       visible 1
@@ -801,7 +850,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 308 336 20 1 1
+      rect -64 328 336 20 1 1
       style 1
       type 1
       visible 1
@@ -845,7 +894,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 328 336 20 1 1
+      rect -64 348 336 20 1 1
       style 1
       type 1
       visible 1
@@ -889,7 +938,7 @@
     itemDef
     {
       group "mw2_button"
-      rect -64 348 336 20 1 1
+      rect -64 368 336 20 1 1
       style 1
       type 1
       visible 1
@@ -1006,7 +1055,7 @@
     }
     itemDef
     {
-      rect -292 28 292 356 3 1
+      rect -292 28 292 362 3 1
       style 3
       decoration
       visible 1
