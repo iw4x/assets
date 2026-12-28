@@ -12,6 +12,17 @@ menulist,ui_mp/code.txt
 menu,default_menu
 material,,gradient_bottom
 material,,white
+techniqueset,,2d
+material,fonts/iw4x_gamefonts
+material,fonts/iw4x_gamefonts_glow
+font,fonts/iw4x/smallFont
+font,fonts/iw4x/normalFont
+font,fonts/iw4x/boldFont
+font,fonts/iw4x/objectiveFont
+font,fonts/iw4x/bigFont
+font,fonts/iw4x/extraBigFont
+font,fonts/iw4x/hudSmallFont
+font,fonts/iw4x/hudBigFont
 material,,popmenu_bg
 menu,error_popmenu
 material,,xpbar_stencilbase
