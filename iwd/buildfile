@@ -1,0 +1,46 @@
+# Iwds that we build straight from a directory tree, without a zone.
+#
+# The Linker only puts a file into an iwd if the zone it links references
+# it, which also makes the file an asset of the zone's fastfile. For a
+# set of files that the game should only ever find on disk (say, the
+# upscaled images that the client substitutes for the stock ones), that
+# would mean a fastfile that nobody loads, carrying an asset for every
+# file. So these we zip ourselves.
+#
+# Each iwd is a directory below its project (iw4/upscale/, say) whose
+# contents are laid out the way the game should see them in the archive
+# (images/pbrify/<name>.iwi).
+#
+iwds = iw4/upscale
+
+for n: $iwds
+{
+  # As in zone/, the project is also the directory and the rest is the
+  # name of the iwd.
+  #
+  p = $regex.replace($n, '^([^/]+)/.+$', '\1')
+  l = $regex.replace($n, '^[^/]+/(.+)$', '\1')
+
+  fsdir{$p/}: fsdir{./}
+
+  ./: $p/iwd{$l}: $n/file{**} fsdir{$p/}
+  {
+    tree = $src_base/$n
+
+    # As in zone/, the project's directory below main/ is what the client
+    # adds to its search path.
+    #
+    install = root/main/$p/
+  }
+  {{
+    diag zip ($>)
+
+    # Note that zip adds to an existing archive rather than replacing it,
+    # so start from scratch. We store paths relative to the tree and no
+    # directory entries or extra attributes, which the game has no use
+    # for.
+    #
+    rm -f $path($>)
+    env --cwd $tree -- zip -q -r -D -X $path($>) .
+  }}
+}
