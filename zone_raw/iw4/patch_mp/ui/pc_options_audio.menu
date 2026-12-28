@@ -508,11 +508,7 @@
         play mouse_over;
         setLocalVarInt ui_optionSliderRow 28;
       }
-      action
-      {
-        ExecNow profile_menuDvarsFinish;
-      }
-      dvarFloat "profileMenuOption_volume" 0.8 0 0.8
+      dvarFloat "snd_volume" 0.8 0 1
       leaveFocus
       {
         setLocalVarInt ui_optionSliderRow 0;
