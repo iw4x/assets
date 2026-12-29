@@ -5216,6 +5216,27 @@ LANG_ENGLISH        "Command"
 REFERENCE           MENU_BARRACKS_CAPS
 LANG_ENGLISH        "BARRACKS"
 
+REFERENCE           MENU_THEATER_CAPS
+LANG_ENGLISH        "THEATER"
+
+REFERENCE           MPUI_DESC_THEATER
+LANG_ENGLISH        "View your played matches."
+
+REFERENCE           MENU_PLAY
+LANG_ENGLISH        "Play"
+
+REFERENCE           MPUI_DEMO_AUTHOR
+LANG_ENGLISH        "Author:"
+
+REFERENCE           MPUI_DEMO_LENGTH
+LANG_ENGLISH        "Length:"
+
+REFERENCE           MPUI_DEMO_DATE
+LANG_ENGLISH        "Date:"
+
+REFERENCE           MPUI_MOD
+LANG_ENGLISH        "Mod:"
+
 REFERENCE           MPUI_PERK1
 LANG_ENGLISH        "Perk 1"
 

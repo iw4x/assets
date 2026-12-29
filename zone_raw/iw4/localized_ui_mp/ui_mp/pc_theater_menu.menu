@@ -1,0 +1,471 @@
+{
+  menuDef
+  {
+    name "pc_theater_menu"
+    fullscreen 1
+    rect 0 0 640 480 0 0
+    focuscolor 1 1 1 1
+    soundLoop "music_mainmenu_mp"
+    fadeClamp 1
+    fadeCycle 1
+    fadeAmount 0.1
+    onOpen
+    {
+      uiScript LoadArenas;
+      uiScript loadDemos;
+      setfocus demoList;
+    }
+    onESC
+    {
+      close self;
+    }
+    itemDef
+    {
+      rect -427 -240 854 480 2 2
+      style 3
+      decoration
+      visible when (dvarbool (cl_ingame) || dvarbool (sv_running));
+      textscale 0.55
+      forecolor 0 0 0 0.4
+      background "white"
+    }
+    itemDef
+    {
+      rect 0 0 640 480 4 4
+      style 3
+      decoration
+      visible when (dvarstring (fs_game) == "" && !(dvarbool (cl_ingame) || dvarbool (sv_running)));
+      textscale 0.55
+      forecolor 1 1 1 1
+      background "mw2_main_background"
+    }
+    itemDef
+    {
+      rect 0 0 1708 480 0 0
+      style 3
+      decoration
+      visible when (!(dvarbool (cl_ingame) || dvarbool (sv_running)));
+      exp rect x ((0 - 107) - ((float (milliseconds () % 60000) / 60000) * (854)));
+      textscale 0.55
+      forecolor 1 1 1 0.5
+      background "mw2_main_cloud_overlay"
+    }
+    itemDef
+    {
+      rect 0 0 -1708 -480 0 0
+      style 3
+      decoration
+      visible when (!(dvarbool (cl_ingame) || dvarbool (sv_running)));
+      exp rect x ((0 - 107 + 854) + ((float (milliseconds () % 50000) / 50000) * (854)));
+      textscale 0.55
+      forecolor 1 1 1 0.5
+      background "mw2_main_cloud_overlay"
+    }
+    itemDef
+    {
+      rect 0 0 640 480 4 4
+      style 3
+      decoration
+      visible when (!(dvarbool (cl_ingame) || dvarbool (sv_running)));
+      exp forecolor a (((sin (milliseconds () / 1500) + 1) * 0.25) + 0.25);
+      textscale 0.55
+      forecolor 1 1 1 0.523696
+      background "mockup_bg_glow"
+    }
+    itemDef
+    {
+      rect 0 0 640 480 4 4
+      style 3
+      decoration
+      visible when (!(dvarbool (cl_ingame) || dvarbool (sv_running)));
+      exp forecolor a (((sin (milliseconds () / 480) + 1) * 0.25) + 0.25);
+      textscale 0.55
+      forecolor 1 1 1 0.476023
+      background "mockup_bg_glow"
+    }
+    itemDef
+    {
+      text "@MPUI_MOD"
+      rect -40 0 300 20 0 1
+      decoration
+      visible when ((dvarstring (fs_game) != "") && (dvarint (cl_ingame) == 0));
+      textaligny -4
+      textscale 0.2
+      forecolor 1 1 1 0.8
+    }
+    itemDef
+    {
+      name "mod"
+      rect -40 0 300 20 0 1
+      decoration
+      visible when ((dvarstring (fs_game) != "") && (dvarint (cl_ingame) == 0));
+      exp text dvarstring (fs_game);
+      textalignx 16
+      textaligny -4
+      textscale 0.2
+      forecolor 1 1 1 0.8
+    }
+    itemDef
+    {
+      text "@MENU_THEATER_CAPS"
+      rect 0 4 260 28 1 1
+      decoration
+      visible 1
+      exp rect x (-90);
+      textalign 6
+      textalignx -60
+      textscale 0.5
+      textfont 9
+      forecolor 1 1 1 1
+    }
+    itemDef
+    {
+      rect 0 28 640 356 4 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 1 1 1 0.15
+      background "white"
+    }
+    itemDef
+    {
+      rect -32 -4 32 32 4 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_tl"
+    }
+    itemDef
+    {
+      rect 0 -4 640 32 4 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_t"
+    }
+    itemDef
+    {
+      rect 640 -4 32 32 4 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_tr"
+    }
+    itemDef
+    {
+      rect 640 28 32 356 4 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_r"
+    }
+    itemDef
+    {
+      rect 640 384 32 32 4 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_br"
+    }
+    itemDef
+    {
+      rect 0 384 640 32 4 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_b"
+    }
+    itemDef
+    {
+      rect -32 384 32 32 4 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_bl"
+    }
+    itemDef
+    {
+      rect -32 28 32 356 4 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0 0 0 1
+      background "drop_shadow_l"
+    }
+    itemDef
+    {
+      rect -242 28 242 356 3 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 0 0 0 0.7
+      background "black"
+    }
+    itemDef
+    {
+      name "image"
+      rect -232 50 222 127 3 1
+      style 3
+      decoration
+      visible when (dvarstring (ui_demo_mapname) != "");
+      exp material ("preview_" + dvarstring (ui_demo_mapname));
+      textscale 0.55
+      forecolor 1 1 1 1
+    }
+    itemDef
+    {
+      name "image"
+      rect -232 50 222 127 3 1
+      style 3
+      decoration
+      visible when (dvarstring (ui_demo_mapname) == "");
+      exp material ("loadscreen_mp_bonusmaps");
+      textscale 0.55
+      forecolor 1 1 1 1
+    }
+    itemDef
+    {
+      name "mapname"
+      rect -232 28 222 22 3 1
+      decoration
+      visible 1
+      exp text (dvarstring (ui_demo_mapname_localized));
+      textalign 4
+      textscale 0.375
+      textfont 9
+      forecolor 1 1 1 1
+    }
+    itemDef
+    {
+      name "gametype"
+      rect -232 180 222 20 3 1
+      decoration
+      autowrapped
+      visible 1
+      exp text (dvarstring (ui_demo_gametype));
+      textalign 4
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      name "author_label"
+      text "@MPUI_DEMO_AUTHOR"
+      rect -232 200 222 20 3 1
+      decoration
+      autowrapped
+      visible 1
+      textalign 4
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      name "author"
+      rect -232 200 222 20 3 1
+      decoration
+      autowrapped
+      visible 1
+      exp text (" " + dvarstring (ui_demo_author));
+      textalign 6
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      name "length_label"
+      text "@MPUI_DEMO_LENGTH"
+      rect -232 220 222 20 3 1
+      decoration
+      autowrapped
+      visible 1
+      textalign 4
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      name "length"
+      rect -232 220 222 20 3 1
+      decoration
+      autowrapped
+      visible 1
+      exp text (" " + dvarstring (ui_demo_length));
+      textalign 6
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      name "date_label"
+      text "@MPUI_DEMO_DATE"
+      rect -232 240 222 20 3 1
+      decoration
+      autowrapped
+      visible 1
+      textalign 4
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      name "date"
+      rect -232 240 222 20 3 1
+      decoration
+      autowrapped
+      visible 1
+      exp text (" " + dvarstring (ui_demo_date));
+      textalign 6
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 0.65
+    }
+    itemDef
+    {
+      name "play"
+      text "@MENU_PLAY"
+      group "mw2_button"
+      rect -242 -68 242 20 3 3
+      style 1
+      type 1
+      visible 1
+      onFocus
+      {
+        play mouse_over;
+        setItemColor self backColor 0 0 0 1;
+      }
+      leaveFocus
+      {
+        setItemColor self backColor 0.6 0.55 0.55 0.2;
+      }
+      action
+      {
+        play mouse_click;
+        uiScript launchDemo
+      }
+      textalign 6
+      textalignx -30
+      textscale 0.375
+      textfont 1
+      backcolor 0.6 0.55 0.55 0.2
+      forecolor 1 1 1 1
+      background "menu_setting_selection_bar"
+    }
+    itemDef
+    {
+      name "delete"
+      text "@MENU_DELETE"
+      group "mw2_button"
+      rect -242 -48 242 20 3 3
+      style 1
+      type 1
+      visible 1
+      onFocus
+      {
+        play mouse_over;
+        setItemColor self backColor 0 0 0 1;
+      }
+      leaveFocus
+      {
+        setItemColor self backColor 0.6 0.55 0.55 0.2;
+      }
+      action
+      {
+        play mouse_click;
+        uiScript deleteDemo
+      }
+      textalign 6
+      textalignx -30
+      textscale 0.375
+      textfont 1
+      backcolor 0.6 0.55 0.55 0.2
+      forecolor 1 1 1 1
+      background "menu_setting_selection_bar"
+    }
+    itemDef
+    {
+      name "demoList"
+      rect 0 28 260 356 1 1
+      style 1
+      type 6
+      visible 1
+      execKeyInt 13
+      {
+        uiScript launchDemo;
+      }
+      textalignx 6
+      textscale 0.3
+      textfont 1
+      backcolor 0 0 0 0.5
+      forecolor 1 1 1 1
+      outlinecolor 0 0 0 0.6
+      elementwidth 260
+      elementheight 16
+      feeder 10
+      columns 1
+                    8 260 80 0
+      doubleclick
+      {
+        uiScript launchDemo;
+      }
+    }
+    itemDef
+    {
+      name "back"
+      text "@PLATFORM_BACK_CAPS"
+      group "mw2_button"
+      rect -64 -4 336 20 1 3
+      style 1
+      type 1
+      visible 1
+      onFocus
+      {
+        setItemColor self backColor 0 0 0 1;
+      }
+      leaveFocus
+      {
+        setItemColor self backColor 0 0 0 0;
+      }
+      mouseEnter
+      {
+        play mouse_over;
+      }
+      action
+      {
+        play mouse_click;
+        close self;
+      }
+      textalign 6
+      textalignx -60
+      textscale 0.375
+      textfont 3
+      forecolor 1 1 1 1
+      disablecolor 0.6 0.55 0.55 1
+      background "menu_button_selection_bar"
+    }
+  }
+}
+
