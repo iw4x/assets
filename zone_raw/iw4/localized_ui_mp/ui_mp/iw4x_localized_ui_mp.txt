@@ -24,6 +24,7 @@
   loadMenu { "ui_mp/pc_options_gamepad_vibration.menu" }
   loadMenu { "ui_mp/pc_options_gamepad_zones.menu" }
   loadMenu { "ui_mp/popup_reset_stats.menu" }
+  loadMenu { "ui_mp/security_increase_popmenu.menu" }
   loadMenu { "ui_mp/settings_bonus_modern_warfare_map.menu" }
   loadMenu { "ui_mp/main_selection.menu" }
 }

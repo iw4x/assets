@@ -311,4 +311,5 @@ menu,password_popmenu
 menu,serverinfo_popmenu
 menu,popup_unlock_all
 menu,popup_reset_stats
+menu,security_increase_popmenu
 localize,localized_code_post_gfx_mp

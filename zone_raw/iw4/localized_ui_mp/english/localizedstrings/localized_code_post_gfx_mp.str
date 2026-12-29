@@ -19773,4 +19773,13 @@ LANG_ENGLISH        "Turn slowdown aim assist on/off. Slowdown reduces the stick
 REFERENCE           MPUI_MOD_CAPS
 LANG_ENGLISH        "MOD:"
 
+REFERENCE           MENU_SECURITY_INCREASE
+LANG_ENGLISH        "Increasing Security Level"
+
+REFERENCE           MPUI_PLEASE_WAIT
+LANG_ENGLISH        "Please wait"
+
+REFERENCE           MPUI_SECURITY_INCREASE_MESSAGE
+LANG_ENGLISH        "Increasing security level from %d to %d (est. %s)"
+
 ENDMARKER
