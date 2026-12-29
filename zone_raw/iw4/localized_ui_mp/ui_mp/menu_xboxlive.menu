@@ -606,6 +606,16 @@
     }
     itemDef
     {
+      rect 0 168 216 1 1 1
+      style 3
+      decoration
+      visible 1
+      textscale 0.55
+      forecolor 1 1 1 0.65
+      background "gradient_fadein"
+    }
+    itemDef
+    {
       name "last_in_list"
       text "@MENU_INVITE_CAPS"
       group "mw2_button"
