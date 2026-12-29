@@ -5237,6 +5237,30 @@ LANG_ENGLISH        "Date:"
 REFERENCE           MPUI_MOD
 LANG_ENGLISH        "Mod:"
 
+REFERENCE           MENU_MODS_CAPS
+LANG_ENGLISH        "MODS"
+
+REFERENCE           MPUI_DESC_MODS
+LANG_ENGLISH        "Browse your mods."
+
+REFERENCE           MPUI_DOWNLOADING
+LANG_ENGLISH        "Downloading"
+
+REFERENCE           EXE_PROGRESS
+LANG_ENGLISH        "Progress:"
+
+REFERENCE           MENU_MODDED_STATS_WARNING_TITLE
+LANG_ENGLISH        "Setup stats?"
+
+REFERENCE           MENU_MODDED_STATS_WARNING
+LANG_ENGLISH        "You are joining a modded server for the first time, ^1you will start at rank 1 with default classes ^7unless you set them up now.\n\nLater you can edit your classes by loading the servers mod from ^4Mods ^7on the main menu, or using the ^4Load Mod ^7button."
+
+REFERENCE           MENU_MODDED_STATS_WARNING_YES
+LANG_ENGLISH        "Yes, take me to the main menu"
+
+REFERENCE           MENU_MODDED_STATS_WARNING_NO
+LANG_ENGLISH        "No, continue with default stats"
+
 REFERENCE           MPUI_PERK1
 LANG_ENGLISH        "Perk 1"
 

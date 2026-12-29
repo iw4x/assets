@@ -25,6 +25,9 @@
   loadMenu { "ui_mp/pc_options_gamepad_zones.menu" }
   loadMenu { "ui_mp/popup_reset_stats.menu" }
   loadMenu { "ui_mp/pc_theater_menu.menu" }
+  loadMenu { "ui_mp/mods_menu.menu" }
+  loadMenu { "ui_mp/mod_download_popmenu.menu" }
+  loadMenu { "ui_mp/stats_mod_warning.menu" }
   loadMenu { "ui_mp/security_increase_popmenu.menu" }
   loadMenu { "ui_mp/settings_bonus_modern_warfare_map.menu" }
   loadMenu { "ui_mp/main_selection.menu" }
