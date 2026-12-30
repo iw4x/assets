@@ -7,7 +7,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -20,7 +20,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -33,7 +33,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -46,7 +46,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -59,7 +59,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_urban"
 	axischar	"iw3_spetsnaz_urban"
-	environment	"urban"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -72,7 +72,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -85,7 +85,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -98,7 +98,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -111,7 +111,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -124,7 +124,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -137,7 +137,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -150,7 +150,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -163,7 +163,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -176,7 +176,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -189,7 +189,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -202,7 +202,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -215,7 +215,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -228,7 +228,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -241,7 +241,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -254,7 +254,7 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_usmc_desert"
 	axischar	"iw3_opfor_desert"
-	environment	"desert"
+	environment	"iw3"
 	useteamzones	"true"
 }
 
@@ -267,6 +267,6 @@
 	mapoverlay	"compass_overlay_map_blank"
 	allieschar	"iw3_sas_woodland"
 	axischar	"iw3_spetsnaz_woodland"
-	environment	"forest"
+	environment	"iw3"
 	useteamzones	"true"
 }
