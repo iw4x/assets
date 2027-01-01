@@ -3,6 +3,7 @@
 >iwd,patch_mp
 
 rawfile,iw3/basemaps.arena
+stringtable,mp/factiontable.csv
 
 techniqueset,,2d
 image,preview_mp_iw3_backlot
