@@ -255,7 +255,7 @@
       rect 0 88 216 1 1 1
       style 3
       decoration
-      visible 1
+      visible when ((getplayerdata ("prestige") < int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1)) && getplayerdata ("experience") >= int (tablelookup ("mp/rankTable.csv", 0, int (tablelookup ("mp/rankTable.csv", 0, "maxrank", 1)), 7))));
       textscale 0.55
       forecolor 1 1 1 0.65
       background "gradient_fadein"
@@ -267,8 +267,7 @@
       rect -64 88 336 20 1 1
       style 1
       type 1
-      visible when (!(getplayerdata ("prestige") == int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1))));
-      disabled when (!(getplayerdata ("prestige") < int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1)) && getplayerdata ("experience") >= int (tablelookup ("mp/rankTable.csv", 0, int (tablelookup ("mp/rankTable.csv", 0, "maxrank", 1)), 7))) && !(getplayerdata ("prestige") == int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1))));
+      visible when ((getplayerdata ("prestige") < int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1)) && getplayerdata ("experience") >= int (tablelookup ("mp/rankTable.csv", 0, int (tablelookup ("mp/rankTable.csv", 0, "maxrank", 1)), 7))));
       textalign 6
       textalignx -60
       textscale 0.375
@@ -318,13 +317,14 @@
     }
     itemDef
     {
-      rect 0 108 216 1 1 1
+      rect 0 128 216 1 1 1
       style 3
       decoration
-      visible when (!(getplayerdata ("prestige") == int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1))));
+      visible when (dvarbool (ui_canUnlockStats));
       textscale 0.55
       forecolor 1 1 1 0.65
       background "gradient_fadein"
+      exp rect y (108 + 20 * (getplayerdata ("prestige") < int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1)) && getplayerdata ("experience") >= int (tablelookup ("mp/rankTable.csv", 0, int (tablelookup ("mp/rankTable.csv", 0, "maxrank", 1)), 7))));
     }
     itemDef
     {
@@ -334,7 +334,7 @@
       style 1
       type 1
       visible when (dvarbool (ui_canUnlockStats));
-      exp rect y (88 + 20 * !(getplayerdata ("prestige") == int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1))));
+      exp rect y (108 + 20 * (getplayerdata ("prestige") < int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1)) && getplayerdata ("experience") >= int (tablelookup ("mp/rankTable.csv", 0, int (tablelookup ("mp/rankTable.csv", 0, "maxrank", 1)), 7))));
       textalign 6
       textalignx -60
       textscale 0.375
@@ -367,13 +367,24 @@
     }
     itemDef
     {
+      rect 0 148 216 1 1 1
+      style 3
+      decoration
+      visible when (getplayerdata ("experience") > 0 || getplayerdata ("prestige") > 0);
+      textscale 0.55
+      forecolor 1 1 1 0.65
+      background "gradient_fadein"
+      exp rect y (88 + 20 * (getplayerdata ("prestige") < int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1)) && getplayerdata ("experience") >= int (tablelookup ("mp/rankTable.csv", 0, int (tablelookup ("mp/rankTable.csv", 0, "maxrank", 1)), 7))) + 20 * dvarbool (ui_canUnlockStats)) + 20;
+    }
+    itemDef
+    {
       text "@MPUI_RESET_STATS_CAPS"
       group "mw2_button"
-      rect -64 128 336 20 1 1
+      rect -64 148 336 20 1 1
       style 1
       type 1
-      visible 1
-      exp rect y (88 + 20 * !(getplayerdata ("prestige") == int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1))) + 20 * dvarbool (ui_canUnlockStats));
+      visible when (getplayerdata ("experience") > 0 || getplayerdata ("prestige") > 0);
+      exp rect y (88 + 20 * (getplayerdata ("prestige") < int (tablelookup ("mp/rankIconTable.csv", 0, "maxprestige", 1)) && getplayerdata ("experience") >= int (tablelookup ("mp/rankTable.csv", 0, int (tablelookup ("mp/rankTable.csv", 0, "maxrank", 1)), 7))) + 20 * dvarbool (ui_canUnlockStats)) + 20;
       textalign 6
       textalignx -60
       textscale 0.375
