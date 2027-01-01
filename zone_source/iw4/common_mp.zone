@@ -137,6 +137,7 @@ menu,pc_options_gamepad_triggers
 menu,pc_options_gamepad_turnrate
 menu,pc_options_gamepad_vibration
 menu,pc_options_gamepad_zones
+menu,pc_options_multi
 material,,splatter_alt
 material,,ac130_overlay_grain
 menu,hud_fullscreen

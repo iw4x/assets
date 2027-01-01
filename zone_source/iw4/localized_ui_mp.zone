@@ -81,6 +81,7 @@ menu,pc_options_gamepad_triggers
 menu,pc_options_gamepad_turnrate
 menu,pc_options_gamepad_vibration
 menu,pc_options_gamepad_zones
+menu,pc_options_multi
 menu,options_control_defaults
 menu,options_graphics_defaults
 material,,gradient_slow_fadein

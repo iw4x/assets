@@ -841,4 +841,5 @@
   loadMenu { "ui_mp/pc_options_gamepad_turnrate.menu" }
   loadMenu { "ui_mp/pc_options_gamepad_vibration.menu" }
   loadMenu { "ui_mp/pc_options_gamepad_zones.menu" }
+  loadMenu { "ui_mp/pc_options_multi.menu" }
 }

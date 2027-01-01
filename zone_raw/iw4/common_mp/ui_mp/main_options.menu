@@ -486,13 +486,12 @@
     }
     itemDef
     {
-      text "@MENU_CHAT_CAPS"
+      text "@MENU_MULTIPLAYER_CAPS"
       group "mw2_button"
       rect -64 128 280 20 1 1
       style 1
       type 1
       visible when (1);
-      disabled when (dvarstring (gameMode) == "sp" || dvarstring (gameMode) == "so");
       textalign 6
       textalignx -4
       textscale 0.375
@@ -542,8 +541,9 @@
         close pc_options_audio;
         close pc_options_video;
         close pc_options_chat;
+        close pc_options_multi;
         close main_options;
-        open pc_options_chat;
+        open pc_options_multi;
       }
     }
     itemDef

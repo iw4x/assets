@@ -23,6 +23,7 @@
   loadMenu { "ui_mp/pc_options_gamepad_turnrate.menu" }
   loadMenu { "ui_mp/pc_options_gamepad_vibration.menu" }
   loadMenu { "ui_mp/pc_options_gamepad_zones.menu" }
+  loadMenu { "ui_mp/pc_options_multi.menu" }
   loadMenu { "ui_mp/popup_reset_stats.menu" }
   loadMenu { "ui_mp/pc_theater_menu.menu" }
   loadMenu { "ui_mp/mods_menu.menu" }

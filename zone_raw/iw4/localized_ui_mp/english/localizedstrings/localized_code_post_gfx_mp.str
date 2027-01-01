@@ -19827,4 +19827,25 @@ LANG_ENGLISH        "Please wait"
 REFERENCE           MPUI_SECURITY_INCREASE_MESSAGE
 LANG_ENGLISH        "Increasing security level from %d to %d (est. %s)"
 
+REFERENCE           MENU_MAXPACKETS_CAPS
+LANG_ENGLISH        "MAX PACKETS PER SECOND"
+
+REFERENCE           MENU_DESC_MAXPACKETS
+LANG_ENGLISH        "How many times a second, at most, the game sends your input to the server. Fewer packets use less upload, but the server sees your movement and shots a little later. The game never sends more than one packet per frame, so your frame rate also limits it."
+
+REFERENCE           MENU_SNAPS_CAPS
+LANG_ENGLISH        "SNAPSHOT RATE"
+
+REFERENCE           MENU_DESC_SNAPS
+LANG_ENGLISH        "How many updates a second you ask the server for. Fewer updates use less download, but you see other players a little later. The server can send fewer than this."
+
+REFERENCE           MPUI_DESC_PLAYER_NAME
+LANG_ENGLISH        "The name other players see on the scoreboard and in chat."
+
+REFERENCE           MENU_MUTE_TEXT_CHAT_CAPS
+LANG_ENGLISH        "MUTE TEXT CHAT"
+
+REFERENCE           MPUI_DESC_MUTE_TEXT_CHAT
+LANG_ENGLISH        "Hides the chat messages of other players."
+
 ENDMARKER

@@ -313,6 +313,7 @@
   loadMenu { "ui_mp/pc_options_gamepad_turnrate.menu" }
   loadMenu { "ui_mp/pc_options_gamepad_vibration.menu" }
   loadMenu { "ui_mp/pc_options_gamepad_zones.menu" }
+  loadMenu { "ui_mp/pc_options_multi.menu" }
   loadMenu { "ui_mp/options_control_defaults.menu" }
   loadMenu { "ui_mp/options_graphics_defaults.menu" }
   loadMenu { "ui_mp/cac_popup.menu" }
