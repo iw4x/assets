@@ -30,5 +30,4 @@
   loadMenu { "ui_mp/stats_mod_warning.menu" }
   loadMenu { "ui_mp/security_increase_popmenu.menu" }
   loadMenu { "ui_mp/settings_bonus_modern_warfare_map.menu" }
-  loadMenu { "ui_mp/main_selection.menu" }
 }

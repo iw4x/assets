@@ -227,7 +227,6 @@ image,iw5_cardtitle_xray_specs
 image,iw5_cardtitle_zombie_3
 image,iw5_cardtitle_zombie_hunger
 image,mockup_bgglow
-image,mockup_bgglow_original
 
 techniqueset,,2d
 stringtable,mp/cardicontable.csv
